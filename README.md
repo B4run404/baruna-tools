@@ -42,6 +42,19 @@ Menyusun **Laporan Atensi Pimpinan** pagi & sore dalam hitungan detik.
 **Struktur laporan:** hanya *uraian kegiatan* (nomor 1) dan *pelaksana* (nomor 2)
 yang berubah tiap hari — sisanya kop tetap yang terisi otomatis.
 
+### 2. Jadwal Piket — `tools/jadwal-piket.html`
+
+Menyusun **pengumuman jadwal piket harian** (perwira piket, penggeledahan
+barang & orang, pendaftaran, pengawasan wartelsuspas, piket penggeledahan WBP).
+
+| Fitur | Keterangan |
+|---|---|
+| 6 kategori tetap | Isi nama **satu per baris** — otomatis bernomor (1., 2., 3.) |
+| Kategori kosong dilewati | Tidak ada namanya = kategori tidak ikut dikirim |
+| Tanggal cerdas | Nama hari + tanggal otomatis (huruf besar, format pengumuman) |
+| Catatan & judul tetap | 4 catatan + judul + penutup diatur sekali di *Data tetap* |
+| Kirim via WA | wa.me sekali klik + riwayat + cadangan/impor data |
+
 ## Menjalankan
 
 - **Lokal:** buka `index.html` di browser (dobel-klik). Tidak butuh internet.
