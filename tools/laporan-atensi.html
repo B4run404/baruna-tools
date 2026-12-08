@@ -182,6 +182,8 @@
   .btn.primary:hover{filter:brightness(1.07)}
   .btn.small{height:28px; padding:0 12px; font-size:12px}
   .btn.small svg{width:13px; height:13px}
+  .backbtn{flex:none; text-decoration:none}
+  @media (max-width:600px){ .backbtn .backlabel{display:none} }
   .btn.wa{
     background:#25D366; border-color:#1FBE5C; color:#07130B;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.28);
@@ -323,6 +325,10 @@
 <body>
 
 <header class="topbar">
+  <a class="btn small backbtn" href="../index.html#tools" title="Kembali ke menu tools">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+    <span class="backlabel">Menu tools</span>
+  </a>
   <a class="brand" href="../index.html" title="Kembali ke Beranda Baruna tools">
     <svg class="brandlogo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="var(--accent)"/><path d="M19 47 L32 16 L45 47 L38.2 47 L32 31.5 L25.8 47 Z" fill="var(--accent-text)"/></svg>
     <span class="name">Laporan<span class="accent">Atensi</span></span>

@@ -17,6 +17,9 @@ Dibuat oleh **Baruna Bagus Sadjiwo**.
 lalu muncul daftar tool yang tersedia. Tool baru didaftarkan di array `TOOLS`
 di dalam `index.html`.
 
+Tombol "Menu tools" di dalam tiap tool mengarah ke `index.html#tools` —
+langsung ke daftar tool tanpa melewati splash.
+
 ## Tools
 
 ### 1. Laporan Atensi — `tools/laporan-atensi.html`

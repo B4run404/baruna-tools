@@ -270,6 +270,15 @@
   }
 
   $("startBtn").addEventListener("click", enterTools);
+
+  /* Datang dari tombol kembali tool: ../index.html#tools → langsung menu, tanpa splash */
+  if(location.hash === "#tools" || location.search === "?tools"){
+    $("splash").hidden = true;
+    $("tools").hidden = false;
+    renderTools();
+    $("tools").classList.add("show");
+  }
+
   document.addEventListener("keydown", function(e){
     if(e.key === "Enter" && !$("splash").hidden && document.activeElement.tagName !== "A"){
       enterTools();
