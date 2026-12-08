@@ -122,6 +122,30 @@
   .hint{font-size:11.5px; color:var(--muted); margin-top:6px; line-height:1.5}
   .daylabel{font-size:12.5px; color:var(--accent); font-weight:600; margin-top:6px}
   .katefield textarea{min-height:64px; font-size:13px}
+  .autofill{
+    width:100%; margin-top:8px; font-weight:700;
+    background:var(--accent-soft); border-color:color-mix(in srgb, var(--accent) 45%, var(--border2));
+    color:var(--accent);
+  }
+  .autofill:hover{border-color:var(--accent)}
+  .chips{display:flex; flex-wrap:wrap; gap:6px}
+  .chips:empty{margin:0}
+  .katefield .chips{margin-bottom:8px}
+  .chipname{
+    display:inline-flex; align-items:center; gap:4px;
+    background:var(--panel2); border:1px solid var(--border2); border-radius:99px;
+    padding:4px 6px 4px 12px; font-size:12.5px; font-weight:600;
+    animation:chipIn 200ms var(--ease) both;
+  }
+  @keyframes chipIn{from{opacity:0; transform:scale(0.9)} to{opacity:1; transform:none}}
+  .chipname button{
+    border:0; background:none; color:var(--muted); cursor:pointer;
+    font-size:12px; padding:2px 6px; line-height:1; border-radius:99px;
+    transition:color var(--dur) var(--ease);
+  }
+  .chipname button:hover{color:var(--danger)}
+  .chipname button:focus-visible{outline:2px solid var(--accent); outline-offset:1px}
+  .katefield input{font-size:12.5px}
 
   details{margin-top:4px; border-top:1px solid var(--border); padding-top:12px}
   summary{
@@ -276,6 +300,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2.5v3.5M8 2.5v3.5M3 9.5h18"/></svg>
         Set ke hari ini
       </button>
+      <button type="button" class="btn small autofill" id="autoBtn" title="Isi semua kategori dari jadwal piket Desember 2026 sesuai tanggal">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13h6L11 22l8.5-11h-6L13 2z"/></svg>
+        Isi otomatis dari jadwal (Des 2026)
+      </button>
     </div>
 
     <div id="kategoriFields"></div>
@@ -346,6 +374,8 @@
 
 <textarea class="copyfallback" id="fallback" aria-hidden="true" tabindex="-1"></textarea>
 
+<datalist id="namaList"></datalist>
+
 <!-- ======== RIWAYAT ======== -->
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Riwayat jadwal">
@@ -373,6 +403,8 @@
     {id:"wbp",     judul:"Piket penggeledahan WBP"}
   ];
 
+  var ROSTER = {"perwira":{"1":["MUHAMMAD HAFIZ, SH"],"2":["HANIF BUDI NUGROHO, S.Tr.Pas"],"3":["JERI GUNTARA, SH"],"4":["NOVRIADY, SH"],"5":["INDRA FIRDAUS, AMd, SH"],"6":["DESI ANWAR, SH"],"7":["ADEKA FITRIA, SH"],"8":["MUHAMMAD HAFIZ, SH"],"9":["HANIF BUDI NUGROHO, S.Tr.Pas"],"10":["JERI GUNTARA, SH"],"11":["NOVRIADY, SH"],"12":["INDRA FIRDAUS, AMd, SH"],"13":["DESI ANWAR, SH"],"14":["ADEKA FITRIA, SH"],"15":["MUHAMMAD HAFIZ, SH"],"16":["HANIF BUDI NUGROHO, S.Tr.Pas"],"17":["JERI GUNTARA, SH"],"18":["NOVRIADY, SH"],"19":["INDRA FIRDAUS, AMd, SH"],"20":["DESI ANWAR, SH"],"21":["ADEKA FITRIA, SH"],"22":["MUHAMMAD HAFIZ, SH"],"23":["HANIF BUDI NUGROHO, S.Tr.Pas"],"24":["JERI GUNTARA, SH"],"25":["NOVRIADY, SH"],"26":["INDRA FIRDAUS, AMd, SH"],"27":["DESI ANWAR, SH"],"28":["ADEKA FITRIA, SH"],"29":["MUHAMMAD HAFIZ, SH"],"30":["HANIF BUDI NUGROHO, S.Tr.Pas"],"31":["JERI GUNTARA, SH"]},"pb":{"2":["HANDOKO","AULIA ANUGRAH","KURNIA GHATYB HERIYANTO"],"7":["HANDOKO","AULIA ANUGRAH","KURNIA GHATYB HERIYANTO"],"12":["HANDOKO","AULIA ANUGRAH","KURNIA GHATYB HERIYANTO"],"16":["HANDOKO","AULIA ANUGRAH","KURNIA GHATYB HERIYANTO"],"22":["HANDOKO","AULIA ANUGRAH","KURNIA GHATYB HERIYANTO"],"25":["HANDOKO","AULIA ANUGRAH","KURNIA GHATYB HERIYANTO"],"30":["HANDOKO","AULIA ANUGRAH","KURNIA GHATYB HERIYANTO"],"3":["DANIEL J.W. SIHOMBING","ANJANI DWIKI KURNIAWAN","RAHMAT HIDAYAT"],"8":["DANIEL J.W. SIHOMBING","ANJANI DWIKI KURNIAWAN","RAHMAT HIDAYAT"],"11":["DANIEL J.W. SIHOMBING","ANJANI DWIKI KURNIAWAN","RAHMAT HIDAYAT"],"17":["DANIEL J.W. SIHOMBING","ANJANI DWIKI KURNIAWAN","RAHMAT HIDAYAT"],"23":["DANIEL J.W. SIHOMBING","ANJANI DWIKI KURNIAWAN","RAHMAT HIDAYAT"],"28":["DANIEL J.W. SIHOMBING","ANJANI DWIKI KURNIAWAN","RAHMAT HIDAYAT"],"4":["TEDI SEPDIAN, SH","JEFFY GUSHENDRA, AMd","HABIB NUGRAHA PUTRA"],"9":["TEDI SEPDIAN, SH","JEFFY GUSHENDRA, AMd","HABIB NUGRAHA PUTRA"],"15":["TEDI SEPDIAN, SH","JEFFY GUSHENDRA, AMd","HABIB NUGRAHA PUTRA"],"19":["TEDI SEPDIAN, SH","JEFFY GUSHENDRA, AMd","HABIB NUGRAHA PUTRA"],"21":["TEDI SEPDIAN, SH","JEFFY GUSHENDRA, AMd","HABIB NUGRAHA PUTRA"],"24":["TEDI SEPDIAN, SH","JEFFY GUSHENDRA, AMd","HABIB NUGRAHA PUTRA"],"31":["TEDI SEPDIAN, SH","JEFFY GUSHENDRA, AMd","HABIB NUGRAHA PUTRA"],"1":["FUAD MHD THAUFIK, SH","YOSHANANDA","RAFIF AIMI"],"5":["FUAD MHD THAUFIK, SH","YOSHANANDA","RAFIF AIMI"],"10":["FUAD MHD THAUFIK, SH","YOSHANANDA","RAFIF AIMI"],"14":["FUAD MHD THAUFIK, SH","YOSHANANDA","RAFIF AIMI"],"18":["FUAD MHD THAUFIK, SH","YOSHANANDA","RAFIF AIMI"],"26":["FUAD MHD THAUFIK, SH","YOSHANANDA","RAFIF AIMI"],"29":["FUAD MHD THAUFIK, SH","YOSHANANDA","RAFIF AIMI"]},"po":{"11":["RIDHA IKHWANUS","PUTRI LAVENA, AMd.Kt"],"22":["RIDHA IKHWANUS","PUTRI LAVENA, AMd.Kt"],"31":["RIDHA IKHWANUS","DWI FITRIA YENI"],"4":["RIDOWAN KOTIF","NAZWA AZIZAH"],"9":["RIDOWAN KOTIF","DWI FITRIA YENI"],"24":["RIDOWAN KOTIF","WIKA NISWATUL HUSNI"],"8":["ROMAIDIL FITRA","RESTIARA AZARAH, S.KEP, NERS"],"17":["ROMAIDIL FITRA","ANNISA PUTRI RIANDINI"],"30":["ROMAIDIL FITRA","NAZWA AZIZAH"],"7":["M. TAUFIT HIDAYAT","ANNISA PUTRI RIANDINI"],"18":["M. TAUFIT HIDAYAT","NAZWA AZIZAH"],"29":["M. TAUFIT HIDAYAT","ANNISA PUTRI RIANDINI"],"3":["ZIO ATHADI","WIKA NISWATUL HUSNI"],"15":["ZIO ATHADI","WIKA NISWATUL HUSNI"],"21":["ZIO ATHADI","DWI FITRIA YENI"],"1":["SEPTIA WANDRA","PUTRI LAVENA, AMd.Kt"],"10":["SEPTIA WANDRA","NOVELTA RAHMI, AMd.Keb"],"25":["SEPTIA WANDRA","KEZZIA PUTRI WAZANE"],"2":["FATIH ABDURRAHMAN","KEZZIA PUTRI WAZANE"],"14":["FATIH ABDURRAHMAN","KEZZIA PUTRI WAZANE"],"23":["FATIH ABDURRAHMAN","NOVELTA RAHMI, AMd.Keb"],"16":["BARUNA BAGUS SADJIWO","RESTIARA AZARAH, S.KEP, NERS"],"28":["BARUNA BAGUS SADJIWO","RESTIARA AZARAH, S.KEP, NERS"]},"pd":{"3":["RIDHA IKHWANUS"],"15":["RIDHA IKHWANUS"],"28":["RIDHA IKHWANUS"],"16":["RIDOWAN KOTIF"],"21":["RIDOWAN KOTIF"],"2":["ROMAIDIL FITRA"],"14":["ROMAIDIL FITRA"],"23":["ROMAIDIL FITRA"],"1":["M. TAUFIT HIDAYAT"],"10":["M. TAUFIT HIDAYAT"],"25":["M. TAUFIT HIDAYAT"],"9":["ZIO ATHADI"],"24":["ZIO ATHADI"],"7":["SEPTIA WANDRA"],"18":["SEPTIA WANDRA"],"29":["SEPTIA WANDRA"],"8":["FATIH ABDURRAHMAN"],"17":["FATIH ABDURRAHMAN"],"30":["FATIH ABDURRAHMAN"],"4":["BARUNA BAGUS SADJIWO"],"11":["BARUNA BAGUS SADJIWO"],"22":["BARUNA BAGUS SADJIWO"],"31":["BARUNA BAGUS SADJIWO"]},"wbp":{"2":["SEPTIA WANDRA"],"11":["SEPTIA WANDRA"],"20":["SEPTIA WANDRA"],"3":["FATIH ABDURRAHMAN"],"10":["FATIH ABDURRAHMAN"],"18":["FATIH ABDURRAHMAN"],"7":["HABIB NUGRAHA PUTRA"],"13":["HABIB NUGRAHA PUTRA"],"16":["HABIB NUGRAHA PUTRA"],"22":["HABIB NUGRAHA PUTRA"],"30":["HABIB NUGRAHA PUTRA"],"4":["KURNIA GHATYB HERIYANTO"],"24":["KURNIA GHATYB HERIYANTO"],"31":["KURNIA GHATYB HERIYANTO"],"9":["RAHMAT HIDAYAT"],"15":["RAHMAT HIDAYAT"],"25":["RAHMAT HIDAYAT"],"8":["BARUNA BAGUS SADJIWO"],"17":["BARUNA BAGUS SADJIWO"],"23":["BARUNA BAGUS SADJIWO"]}};
+  var NAMA_LIST = ["MUHAMMAD HAFIZ, SH","HANIF BUDI NUGROHO, S.Tr.Pas","JERI GUNTARA, SH","NOVRIADY, SH","INDRA FIRDAUS, AMd, SH","DESI ANWAR, SH","ADEKA FITRIA, SH","HANDOKO","AULIA ANUGRAH","KURNIA GHATYB HERIYANTO","DANIEL J.W. SIHOMBING","ANJANI DWIKI KURNIAWAN","RAHMAT HIDAYAT","TEDI SEPDIAN, SH","JEFFY GUSHENDRA, AMd","HABIB NUGRAHA PUTRA","FUAD MHD THAUFIK, SH","YOSHANANDA","RAFIF AIMI","RIDHA IKHWANUS","PUTRI LAVENA, AMd.Kt","DWI FITRIA YENI","RIDOWAN KOTIF","NAZWA AZIZAH","WIKA NISWATUL HUSNI","ROMAIDIL FITRA","RESTIARA AZARAH, S.KEP, NERS","ANNISA PUTRI RIANDINI","M. TAUFIT HIDAYAT","ZIO ATHADI","SEPTIA WANDRA","NOVELTA RAHMI, AMd.Keb","KEZZIA PUTRI WAZANE","FATIH ABDURRAHMAN","BARUNA BAGUS SADJIWO","AFRUL","KOLIF","MHD THAUFIK, SH"];
   var HARI  = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
   var BULAN = ["Januari","Februari","Maret","April","Mei","Juni","Juli",
                "Agustus","September","Oktober","November","Desember"];
@@ -413,7 +445,7 @@
   }
   function newDraft(){
     var names = {};
-    KATEGORI.forEach(function(k){ names[k.id] = ""; });
+    KATEGORI.forEach(function(k){ names[k.id] = []; });
     return { tanggal: todayISO(), names: names };
   }
   function loadDraft(){
@@ -422,7 +454,11 @@
     if(!d) return base;
     if(!d.names) d.names = {};
     for(var k in base){ if(!(k in d)) d[k] = base[k]; }
-    KATEGORI.forEach(function(k){ if(!(k.id in d.names)) d.names[k.id] = ""; });
+    KATEGORI.forEach(function(k){
+      var v = d.names[k.id];
+      if(typeof v === "string") d.names[k.id] = parseNames(v);   // migrasi draft lama
+      else if(!Array.isArray(v)) d.names[k.id] = [];
+    });
     if(d.tanggal !== todayISO()) d.tanggal = todayISO();
     return d;
   }
@@ -440,7 +476,7 @@
     return t.toUpperCase();
   }
 
-  /* ---------- Nama → daftar bernomor ---------- */
+  /* ---------- Nama → daftar ---------- */
   function parseNames(text){
     var lines = (text || "").split(/\r?\n/), out = [];
     for(var i=0; i<lines.length; i++){
@@ -457,7 +493,7 @@
     var tgl = formatTanggal($("tanggal").value);
     var out = settings.judul + "\n\n" + tgl + "\n";
     KATEGORI.forEach(function(k){
-      var names = parseNames(draft.names[k.id]);
+      var names = (draft.names[k.id] || []);
       if(!names.length) return;
       out += "\n" + k.judul + "\n";
       names.forEach(function(n, i){ out += (i+1) + ". " + n + "\n"; });
@@ -489,21 +525,103 @@
       var f = document.createElement("div");
       f.className = "field katefield";
       var lbl = document.createElement("label");
-      lbl.setAttribute("for", "kat-" + k.id);
+      lbl.setAttribute("for", "add-" + k.id);
       lbl.textContent = k.judul;
-      var ta = document.createElement("textarea");
-      ta.id = "kat-" + k.id;
-      ta.spellcheck = false;
-      ta.placeholder = "satu nama per baris";
-      ta.value = draft.names[k.id];
-      ta.addEventListener("input", function(){
-        draft.names[k.id] = ta.value;
-        renderDebounced();
+      var chips = document.createElement("div");
+      chips.className = "chips";
+      chips.id = "chips-" + k.id;
+      var inp = document.createElement("input");
+      inp.type = "text"; inp.id = "add-" + k.id;
+      inp.setAttribute("list", "namaList");
+      inp.placeholder = "+ ketik / pilih nama…";
+      inp.spellcheck = false; inp.autocomplete = "off";
+      inp.addEventListener("keydown", function(e){
+        if(e.key === "Enter" || e.key === ","){
+          e.preventDefault();
+          addName(k.id, inp.value); inp.value = "";
+        }
       });
-      f.appendChild(lbl);
-      f.appendChild(ta);
+      inp.addEventListener("change", function(){
+        if(inp.value.trim()){ addName(k.id, inp.value); inp.value = ""; }
+      });
+      inp.addEventListener("paste", function(e){
+        var txt = (e.clipboardData || window.clipboardData).getData("text");
+        if(/\r|\n/.test(txt)){
+          e.preventDefault();
+          parseNames(txt).forEach(function(l){ addName(k.id, l, true); });
+          save(LS.draft, draft); renderChips(k.id); render();
+        }
+      });
+      f.appendChild(lbl); f.appendChild(chips); f.appendChild(inp);
       wrap.appendChild(f);
+      renderChips(k.id);
     });
+  }
+  function addName(id, raw, silent){
+    var n = String(raw || "").trim()
+      .replace(/^[-–—*•·▪o]\s+/,"").replace(/^\d+[.)]\s+/,"").trim();
+    if(!n) return;
+    var arr = draft.names[id];
+    if(arr.indexOf(n) !== -1){
+      if(!silent) toast("Nama sudah ada di kategori ini");
+      return;
+    }
+    arr.push(n);
+    if(!silent){ save(LS.draft, draft); renderChips(id); render(); }
+  }
+  function renderChips(id){
+    var box = $("chips-" + id);
+    if(!box) return;
+    box.innerHTML = "";
+    (draft.names[id] || []).forEach(function(n, i){
+      var c = document.createElement("span");
+      c.className = "chipname";
+      var t = document.createElement("span");
+      t.textContent = n;
+      var x = document.createElement("button");
+      x.type = "button";
+      x.textContent = "✕";
+      x.setAttribute("aria-label", "Hapus " + n);
+      x.addEventListener("click", function(){
+        draft.names[id].splice(i, 1);
+        save(LS.draft, draft);
+        renderChips(id); render();
+      });
+      c.appendChild(t); c.appendChild(x);
+      box.appendChild(c);
+    });
+  }
+  function buildNamaList(){
+    var dl = $("namaList");
+    dl.innerHTML = "";
+    NAMA_LIST.forEach(function(n){
+      var o = document.createElement("option");
+      o.value = n;
+      dl.appendChild(o);
+    });
+  }
+
+  /* ---------- Isi otomatis dari jadwal ---------- */
+  function autoIsi(){
+    var iso = $("tanggal").value || todayISO();
+    if(iso.indexOf("2026-12") !== 0){
+      toast("Jadwal ter-embed hanya Desember 2026 — isi manual ya");
+      return;
+    }
+    var d = parseInt(iso.split("-")[2], 10);
+    var peta = { perwira:"perwira", pb:"pb", po:"po", sdp:"pd", wbp:"wbp" };
+    var n = 0, ada = false;
+    Object.keys(peta).forEach(function(kat){
+      var key = peta[kat];
+      var list = (ROSTER[key] && ROSTER[key][d]) ? ROSTER[key][d].slice() : null;
+      draft.names[kat] = list || [];
+      if(list){ n += list.length; ada = true; }
+      renderChips(kat);
+    });
+    save(LS.draft, draft); render();
+    toast(ada
+      ? "Hari ke-" + d + " terisi otomatis (" + n + " nama) — Wartelsuspas isi manual"
+      : "Tidak ada jadwal ter-embed untuk hari ke-" + d + " — isi manual");
   }
   function fillSettings(){
     $("sJudul").value = settings.judul;
@@ -665,6 +783,7 @@
   function init(){
     applyTheme(localStorage.getItem(LS.theme) || "dark");
     fillSettings();
+    buildNamaList();
     buildKategoriFields();
     $("tanggal").value = draft.tanggal;
     render();
@@ -679,6 +798,7 @@
       $("tanggal").value = draft.tanggal;
       save(LS.draft, draft); render();
     });
+    $("autoBtn").addEventListener("click", autoIsi);
 
     $("sJudul").addEventListener("input", function(){ settings.judul = $("sJudul").value; save(LS.settings, settings); render(); });
     $("sPenutup").addEventListener("input", function(){ settings.penutup = $("sPenutup").value; save(LS.settings, settings); render(); });
