@@ -48,37 +48,52 @@
   ::-webkit-scrollbar-track{background:transparent}
 
   /* ---------- Splash ---------- */
+  @keyframes riseIn{from{opacity:0; transform:translateY(0.32em)} to{opacity:1; transform:translateY(0)}}
+  @keyframes dropIn{from{opacity:0; transform:translateY(-16px) scale(0.82)} to{opacity:1; transform:none}}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+  @keyframes breathe{0%,100%{opacity:.72} 50%{opacity:1}}
   .splash{
     position:fixed; inset:0; z-index:20;
     display:flex; flex-direction:column; align-items:center; justify-content:center;
     padding:24px; text-align:center;
-    background:
-      radial-gradient(640px circle at 50% 36%, var(--accent-soft), transparent 68%),
-      var(--bg);
-    transition:opacity 380ms var(--ease), transform 380ms var(--ease);
+    background:var(--bg);
+    transition:opacity 480ms var(--ease), transform 520ms var(--ease), filter 480ms var(--ease);
   }
-  .splash.leave{opacity:0; transform:scale(1.035); pointer-events:none}
+  .splash::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(720px circle at 50% 36%, var(--accent-soft), transparent 68%);
+    animation:breathe 7s ease-in-out 1.4s infinite;
+  }
+  .splash.leave{opacity:0; transform:scale(1.6); filter:blur(16px); pointer-events:none}
   .splash[hidden]{display:none}
-  .mark{width:64px; height:64px; border-radius:15px; margin-bottom:26px;
-        box-shadow:0 14px 34px -14px color-mix(in srgb, var(--accent) 70%, transparent)}
+  .splash-inner{display:flex; flex-direction:column; align-items:center; will-change:transform;
+                transition:transform 520ms var(--ease)}
+  .mark{width:68px; height:68px; border-radius:16px; margin-bottom:30px;
+        box-shadow:0 14px 34px -14px color-mix(in srgb, var(--accent) 70%, transparent);
+        animation:dropIn 620ms var(--ease) both}
   .wordmark{
-    margin:0; font-size:clamp(2.9rem, 9vw, 5.2rem); line-height:1.02;
-    letter-spacing:-0.03em; font-weight:800; font-family:var(--font-ui);
+    margin:0; font-size:clamp(3.5rem, 13vw, 8.5rem); line-height:1;
+    letter-spacing:-0.035em; font-weight:800; font-family:var(--font-ui);
+    white-space:nowrap;
   }
+  .wordmark .w{display:inline-block; animation:riseIn 620ms var(--ease) both}
   .wordmark .mono{
-    font-family:var(--font-mono); font-weight:400; font-size:0.42em;
-    color:var(--accent); letter-spacing:-0.01em; margin-left:0.35em;
-    position:relative; top:-0.18em; text-transform:lowercase;
+    display:inline-block;
+    font-family:var(--font-mono); font-weight:400; font-size:0.4em;
+    color:var(--accent); letter-spacing:-0.01em;
+    margin-left:0.35em; position:relative; top:-0.22em; text-transform:lowercase;
+    animation:riseIn 620ms var(--ease) both;
   }
-  .tagline{margin:16px 0 0; color:var(--muted); font-size:14.5px; letter-spacing:.01em}
+  .tagline{margin:22px 0 0; color:var(--muted); font-size:15px; letter-spacing:.01em}
+  .fadeup{animation:fadeUp 650ms var(--ease) both}
   .startbtn{
-    margin-top:44px; height:46px; padding:0 30px; gap:10px;
+    margin-top:46px; height:52px; padding:0 36px; gap:10px;
     display:inline-flex; align-items:center; justify-content:center;
     border-radius:99px; cursor:pointer; user-select:none;
-    font:700 15px var(--font-ui); letter-spacing:.01em;
+    font:700 15.5px var(--font-ui); letter-spacing:.01em;
     background:var(--accent); border:1px solid var(--accent); color:var(--accent-text);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.22),
-               0 10px 26px -10px color-mix(in srgb, var(--accent) 70%, transparent);
+               0 12px 30px -10px color-mix(in srgb, var(--accent) 70%, transparent);
     transition:filter var(--dur) var(--ease), transform 100ms var(--ease);
   }
   .startbtn:hover{filter:brightness(1.07)}
@@ -93,8 +108,8 @@
   /* ---------- Tools view ---------- */
   .tools{
     min-height:100vh;
-    opacity:0; transform:translateY(14px);
-    transition:opacity 380ms var(--ease) 120ms, transform 380ms var(--ease) 120ms;
+    opacity:0; transform:translateY(36px) scale(0.985);
+    transition:opacity 520ms var(--ease) 60ms, transform 520ms var(--ease) 60ms;
   }
   .tools.show{opacity:1; transform:none}
   .toolsbar{
@@ -142,11 +157,6 @@
   .tc-arrow{color:var(--muted); flex:none; transition:color var(--dur) var(--ease), transform var(--dur) var(--ease)}
   .toolcard:hover .tc-arrow{color:var(--accent); transform:translateX(3px)}
   .tc-arrow svg{width:17px; height:17px; display:block}
-  .roadmap{
-    margin-top:26px; color:var(--muted); font:500 12px var(--font-mono);
-    text-align:center; letter-spacing:.01em;
-  }
-  .roadmap b{color:var(--text); font-weight:700}
 
   @media (max-width:560px){
     .toolswrap{padding:30px 16px 70px}
@@ -154,7 +164,11 @@
     .toolcard .tc-icon{width:38px; height:38px}
   }
   @media (prefers-reduced-motion: reduce){
-    *, *::before, *::after{transition-duration:0.01ms !important; transition-delay:0ms !important}
+    *, *::before, *::after{
+      transition-duration:0.01ms !important; transition-delay:0ms !important;
+      animation-duration:0.01ms !important; animation-delay:0ms !important;
+      animation-iteration-count:1 !important;
+    }
   }
 </style>
 </head>
@@ -162,17 +176,19 @@
 
 <!-- ======== SPLASH ======== -->
 <section class="splash" id="splash">
-  <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
-    <rect width="64" height="64" rx="15" fill="var(--accent)"/>
-    <text x="32" y="46" text-anchor="middle" style="font-family:var(--font-ui)" font-size="38" font-weight="800" fill="var(--accent-text)">B</text>
-  </svg>
-  <h1 class="wordmark">Baruna<span class="mono">tools</span></h1>
-  <p class="tagline">Perkakas kerja harian — dibuat sendiri, untuk kebutuhan sendiri</p>
-  <button type="button" class="startbtn" id="startBtn">
-    Mulai
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-  </button>
-  <div class="splashfoot">© 2026 · Baruna Bagus Sadjiwo · v1</div>
+  <div class="splash-inner" id="splashInner">
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+      <rect width="64" height="64" rx="15" fill="var(--accent)"/>
+      <text x="32" y="46" text-anchor="middle" style="font-family:var(--font-ui)" font-size="38" font-weight="800" fill="var(--accent-text)">B</text>
+    </svg>
+    <h1 class="wordmark" aria-label="Baruna tools"><span class="w" aria-hidden="true" style="animation-delay:.10s">B</span><span class="w" aria-hidden="true" style="animation-delay:.15s">a</span><span class="w" aria-hidden="true" style="animation-delay:.20s">r</span><span class="w" aria-hidden="true" style="animation-delay:.25s">u</span><span class="w" aria-hidden="true" style="animation-delay:.30s">n</span><span class="w" aria-hidden="true" style="animation-delay:.35s">a</span><span class="mono" aria-hidden="true" style="animation-delay:.48s">tools</span></h1>
+    <p class="tagline fadeup" style="animation-delay:.60s">Perkakas kerja harian — dibuat sendiri, untuk kebutuhan sendiri</p>
+    <button type="button" class="startbtn fadeup" style="animation-delay:.72s" id="startBtn">
+      Mulai
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+  <div class="splashfoot fadeup" style="animation-delay:.95s">© 2026 · Baruna Bagus Sadjiwo · v1</div>
 </section>
 
 <!-- ======== TOOLS ======== -->
@@ -189,7 +205,6 @@
   <div class="toolswrap">
     <h2>Tools</h2>
     <div class="grid" id="toolGrid"></div>
-    <p class="roadmap"><b>Menyusul:</b> Registri WBP · Export Word · Rekap Bulanan · Backup lintas perangkat</p>
   </div>
 </main>
 
@@ -220,6 +235,7 @@
       a.href = t.url;
       a.setAttribute("aria-label", t.name + " — " + t.desc);
       a.style.opacity = "0";
+      a.style.transform = "translateY(18px)";
       a.innerHTML =
         '<span class="tc-icon">' + t.icon + "</span>" +
         '<span class="tc-body">' +
@@ -230,7 +246,13 @@
         "</span>" +
         '<span class="tc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>';
       grid.appendChild(a);
-      setTimeout(function(){ a.style.transition = "opacity 300ms var(--ease)"; a.style.opacity = "1"; }, 160 + i * 60);
+      (function(el, delay){
+        setTimeout(function(){
+          el.style.transition = "opacity 420ms var(--ease), transform 420ms var(--ease)";
+          el.style.opacity = "1";
+          el.style.transform = "none";
+        }, delay);
+      })(a, 180 + i * 90);
     });
   }
 
@@ -253,6 +275,17 @@
       enterTools();
     }
   });
+
+  /* Parallax halus mengikuti mouse — hanya pointer presisi & tanpa reduced-motion */
+  var inner = $("splashInner");
+  if(inner && matchMedia("(pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+    document.addEventListener("mousemove", function(e){
+      if($("splash").hidden) return;
+      var dx = e.clientX / window.innerWidth - 0.5;
+      var dy = e.clientY / window.innerHeight - 0.5;
+      inner.style.transform = "translate(" + (dx * 12) + "px," + (dy * 9) + "px)";
+    });
+  }
 })();
 </script>
 </body>
