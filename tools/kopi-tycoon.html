@@ -457,6 +457,122 @@
   .pilihbiji .ps{font:600 10px var(--font-mono); color:var(--muted)}
   .pilihbiji .pdipakai{margin-left:auto; font:700 9px var(--font-mono); color:var(--accent)}
 
+  /* ---------- News ticker ---------- */
+  .newsbar{
+    max-width:1200px; margin:10px auto 0; padding:0 16px; overflow:hidden; position:relative;
+  }
+  .newsinner{
+    white-space:nowrap; font:500 11.5px/1.6 var(--font-mono); color:var(--muted);
+    border-bottom:1px dashed var(--border); padding-bottom:5px;
+    display:block; animation:newsMasuk 500ms var(--ease);
+  }
+  .newsinner b{color:var(--accent)}
+  @keyframes newsMasuk{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+
+  /* ---------- Tiket ---------- */
+  .tiketchip{
+    display:flex; align-items:center; gap:6px;
+    background:var(--panel); border:1px solid color-mix(in srgb, var(--kS) 45%, var(--border));
+    border-radius:99px; padding:4px 12px; font:700 12px var(--font-mono); color:var(--kS);
+  }
+
+  /* ---------- Tab Harian ---------- */
+  .streak{
+    display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:12px;
+    font:700 12px var(--font-ui); color:var(--muted);
+  }
+  .streak .flame{font-size:20px}
+  .streak b{color:var(--accent); font-size:14px}
+  .streak small{display:block; font-weight:600; text-size-adjust:none; font-size:10px; color:var(--muted)}
+  .misilist{display:flex; flex-direction:column; gap:8px}
+  .misi{
+    background:var(--field); border:1px solid var(--border); border-radius:var(--radius-s);
+    padding:9px 11px; display:flex; align-items:center; gap:10px;
+  }
+  .misi .mteks{flex:1}
+  .misi .mteks b{font-size:12px}
+  .misi .mbar{height:4px; border-radius:99px; background:var(--border2); margin-top:5px; overflow:hidden}
+  .misi .mfill{height:100%; width:0%; background:var(--accent); border-radius:99px; transition:width 300ms var(--ease)}
+  .misi .mprog{font:600 9.5px var(--font-mono); color:var(--muted); margin-top:3px}
+  .misi.selesai{border-color:color-mix(in srgb, var(--kS) 55%, var(--border))}
+  .btn.klaim{background:var(--kS); border-color:var(--kS); color:#141210; font-weight:800}
+  .btn.klaim:disabled{opacity:.35; pointer-events:none}
+
+  /* ---------- Roda ---------- */
+  .rodawrap{position:relative; width:186px; height:186px; margin:4px auto 2px}
+  .roda{
+    width:170px; height:170px; border-radius:50%; position:absolute; left:8px; top:8px;
+    background:conic-gradient(
+      var(--accent) 0 45deg, var(--panel2) 45deg 90deg,
+      var(--accent) 90deg 135deg, var(--panel2) 135deg 180deg,
+      var(--accent) 180deg 225deg, var(--panel2) 225deg 270deg,
+      var(--accent) 270deg 315deg, var(--panel2) 315deg 360deg);
+    border:6px solid var(--border2);
+    box-shadow:0 1px 0 rgba(255,255,255,.1) inset, 0 14px 30px -10px rgba(0,0,0,.5);
+    transition:transform 4200ms cubic-bezier(0.12, 0.8, 0.16, 1);
+  }
+  .roda .hub{
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    width:44px; height:44px; border-radius:50%; background:var(--panel);
+    border:2px solid var(--border2); display:flex; align-items:center; justify-content:center; font-size:20px; z-index:2;
+  }
+  .rlabel{position:absolute; left:50%; top:50%; font-size:16px; z-index:1}
+  .jarum{position:absolute; left:50%; top:-6px; transform:translateX(-50%); font-size:20px; z-index:3;
+         filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+  .rodabtn{width:100%; margin-top:10px}
+  .rodabtn.miskin{opacity:.4; pointer-events:none}
+  .rodafoot{text-align:center; font:600 10px var(--font-mono); color:var(--muted); margin-top:6px}
+
+  /* ---------- Skill ---------- */
+  .skills{display:flex; gap:8px; margin-top:10px; justify-content:center; flex-wrap:wrap}
+  .skill{
+    display:inline-flex; align-items:center; gap:6px; cursor:pointer;
+    border:1px solid var(--border2); background:var(--field); color:var(--text);
+    border-radius:99px; padding:6px 13px; font:700 11px var(--font-ui);
+    transition:all var(--dur) var(--ease); position:relative; overflow:hidden;
+  }
+  .skill:hover{border-color:var(--accent)}
+  .skill:active{transform:scale(0.96)}
+  .skill .cdshade{
+    position:absolute; inset:0; background:color-mix(in srgb, var(--bg) 70%, transparent);
+    display:flex; align-items:center; justify-content:center;
+    font:800 10px var(--font-mono); color:var(--muted);
+    pointer-events:none; opacity:0; transition:opacity 200ms;
+  }
+  .skill.cd{pointer-events:none; opacity:.75}
+  .skill.cd .cdshade{opacity:1}
+  .skill.aktip{border-color:var(--accent); color:var(--accent); animation:skillNyalanya 800ms ease-in-out infinite alternate}
+  @keyframes skillNyalanya{to{box-shadow:0 0 14px color-mix(in srgb, var(--accent) 45%, transparent)}}
+
+  /* ---------- Bos ---------- */
+  .bos{
+    position:absolute; inset:0; z-index:8; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:10px; cursor:pointer; user-select:none;
+    background:color-mix(in srgb, var(--bg) 30%, transparent); backdrop-filter:blur(2px);
+  }
+  .bos .bosBadan{font-size:96px; line-height:1; animation:bosLoncat 700ms ease-in-out infinite alternate;
+    filter:drop-shadow(0 14px 26px rgba(0,0,0,.5))}
+  @keyframes bosLoncat{from{transform:translateY(-8px) rotate(-3deg)} to{transform:translateY(6px) rotate(3deg)}}
+  .bos .bosNama{font:800 13px var(--font-ui); letter-spacing:.03em}
+  .bos .bosHpwrap{width:220px; height:10px; border-radius:99px; background:var(--border2); overflow:hidden}
+  .bos .bosHp{height:100%; width:100%; background:linear-gradient(90deg, var(--danger), var(--accent)); transition:width 120ms linear}
+  .bos .bosWaktu{font:700 10px var(--font-mono); color:var(--danger)}
+  .bos .bosHit{position:absolute; font:800 17px var(--font-ui); color:var(--danger); pointer-events:none;
+    animation:popNaik 800ms var(--ease) forwards}
+
+  /* ---------- Banner & event ---------- */
+  .banner{
+    border:1px dashed color-mix(in srgb, var(--kS) 55%, var(--border)); border-radius:var(--radius-s);
+    padding:8px 10px; margin-bottom:8px; text-align:center;
+    background:radial-gradient(140px circle at 30% 0%, color-mix(in srgb, var(--kS) 12%, transparent), transparent 70%);
+  }
+  .banner b{font-size:12.5px}
+  .banner small{display:block; color:var(--muted); font-size:10px; margin-top:2px}
+  .evJudul{font-size:14px; font-weight:800; margin-bottom:6px}
+  .evTeks{color:var(--muted); font-size:12.5px; line-height:1.55; margin-bottom:12px}
+  .gtiket{margin-top:8px}
+  .btn.tiket{background:color-mix(in srgb, var(--kS) 16%, transparent); border-color:var(--kS); color:var(--kS)}
+
   /* ---------- Toast ---------- */
   #toast{
     position:fixed; top:16px; left:50%; z-index:90;
@@ -498,6 +614,7 @@
   <div class="spacer"></div>
   <button type="button" class="btn small" id="soundBtn" title="Suara nyala/mati">🔊</button>
   <button type="button" class="btn small prestige" id="prestigeBtn" hidden></button>
+  <button type="button" class="btn small" id="treeBtn" title="Pohon Prestige — beli upgrade permanen dengan biji" hidden>🌟</button>
   <button type="button" class="btn small danger" id="resetBtn" title="Mulai kerajaan kopi dari nol">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M6 6l1 14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-14"/></svg>
     Ulang
@@ -515,11 +632,13 @@
       <div class="pxpbar"><div class="pxp" id="pxp"></div></div>
     </div>
   </div>
+  <div class="tiketchip">🎟️ <span id="tiket">0</span> tiket</div>
 </div>
 <div class="combobar" id="comboBar">
   <div class="combotrack"><div class="combofill" id="comboFill"></div></div>
   <span class="combolabel" id="comboLabel"></span>
 </div>
+<div class="newsbar"><span class="newsinner" id="news">☕ Kopi Tycoon News — memuat…</span></div>
 
 <main class="shell">
   <section class="arena" id="arena" aria-label="Area klik kopi">
@@ -544,8 +663,17 @@
       <div>
         <div class="slotoke">TIM SEDUH — pilih 3 biji terbaikmu</div>
         <div class="slots" id="slots"></div>
+        <div class="skills" id="skills"></div>
       </div>
       <span class="setbonus" id="setBonus">★ SET TIPE AKTIF +25%</span>
+    </div>
+
+    <div class="bos" id="bos" hidden>
+      <div class="bosNama">👹 BOS KOPI KENYANG</div>
+      <div class="bosBadan">☕</div>
+      <div class="bosHpwrap"><div class="bosHp" id="bosHp"></div></div>
+      <div class="bosWaktu" id="bosWaktu">30</div>
+      <div style="font:600 10px var(--font-mono); color:var(--muted)">klik cepat! dia tumpahkan kopinya!</div>
     </div>
   </section>
 
@@ -554,6 +682,7 @@
       <button type="button" class="tab active" data-tab="toko" id="tabToko">Kedai</button>
       <button type="button" class="tab" data-tab="gacha" id="tabGacha">Gacha</button>
       <button type="button" class="tab" data-tab="biji" id="tabBiji">Buku Biji <span class="bdg" id="bdgBiji">0</span></button>
+      <button type="button" class="tab" data-tab="harian" id="tabHarian">Harian</button>
     </div>
 
     <div id="pane-toko">
@@ -569,6 +698,7 @@
         <h3>SEDUH TAKDIR</h3>
         <p>Setiap seduhan meneteskan satu biji legendaris…<br>atau sekadar kopi kantin. Nasib menentukan.</p>
       </div>
+      <div class="banner" id="bannerMinggu"></div>
       <div class="grates">
         <span style="color:var(--kD)"><b>48%</b>D</span>
         <span style="color:var(--kC)"><b>30%</b>C</span>
@@ -581,6 +711,10 @@
         <button type="button" class="gbtn" id="pull1">Seduh 1×<br><span style="font-size:10px">400 kopi</span></button>
         <button type="button" class="gbtn" id="pull10">Seduh 10×<br><span style="font-size:10px">3.600 kopi — min. satu B</span></button>
       </div>
+      <div class="gbtns gtiket">
+        <button type="button" class="gbtn tiket" id="pullT1">🎟️ Tarik 1×<br><span style="font-size:10px">1 tiket</span></button>
+        <button type="button" class="gbtn tiket" id="pullT10">🎟️ Tarik 10×<br><span style="font-size:10px">10 tiket — min. satu B</span></button>
+      </div>
       <div class="pityrow" id="pityRow"></div>
     </div>
 
@@ -590,6 +724,23 @@
         <div class="kfillwrap"><div class="kfill" id="koleksiFill"></div></div>
       </div>
       <div class="bgrid" id="bGrid"></div>
+    </div>
+
+    <div id="pane-harian" hidden>
+      <div class="streak" id="streakBox">
+        <span class="flame">🔥</span>
+        <div>
+          <b id="streakN">1</b> hari beruntun
+          <small>selesaikan semua misi = streak +1, hadiah makin besar</small>
+        </div>
+      </div>
+      <div class="misilist" id="misiList"></div>
+      <div class="rodawrap">
+        <div class="jarum">▼</div>
+        <div class="roda" id="roda"><div class="hub">☕</div></div>
+      </div>
+      <button type="button" class="btn rodabtn" id="rodaBtn">🎡 Putar Roda Keberuntungan</button>
+      <div class="rodafoot" id="rodaFoot">gratis 1× per hari</div>
     </div>
   </section>
 </main>
@@ -782,9 +933,10 @@
   var UPG_TERBELI = [];
   function stateBaru(){
     return { kopi:0, total:0, hTotal:0, klik:0, klikPoin:1, punya:{}, mst:0,
-             biji:0, prestige:0, emas:0, frenzy:0, comboMax:0,
-             beans:{}, squad:[null,null,null], pityN:0, pityA:0, pull:0,
-             ach:[], suara:true, lastSeen:Date.now() };
+             biji:0, bijiTotal:0, prestige:0, emas:0, frenzy:0, comboMax:0,
+             beans:{}, squad:[null,null,null], pityN:0, pull:0,
+             ach:[], suara:true, lastSeen:Date.now(),
+             tiket:0, spinDate:"", daily:null, cd:{}, bosKill:0, tree:[], kolNotif:0 };
   }
   function muat(){
     try{
@@ -796,6 +948,9 @@
       if(!d.squad) d.squad = [null,null,null];
       while(d.squad.length < 3) d.squad.push(null);
       if(!d.hTotal) d.hTotal = d.total || 0;
+      if(!d.bijiTotal) d.bijiTotal = d.biji || 0;
+      if(!d.tree) d.tree = [];
+      if(!d.cd) d.cd = {};
       return d;
     }catch(e){ return stateBaru(); }
   }
@@ -828,7 +983,9 @@
     var b = bijiCari(nama); if(!b) return 0;
     var K = KELAS[b.kelas];
     var base = jenis === "klik" ? K.k : K.c;
-    return base * (1 + 0.15 * (bijiLv(nama) - 1));
+    var m = base * (1 + 0.15 * (bijiLv(nama) - 1));
+    if(S.beans[nama] && S.beans[nama].star) m *= 1.3;
+    return m;
   }
   function squadBonus(jenis){
     var t = 0;
@@ -853,16 +1010,29 @@
     });
     return sama && S.squad.filter(Boolean).length === 3;
   }
-  function multGlobal(){ return 1 + playerLv()*0.01 + S.biji*0.02; }
+  function koleksiTier(){
+    var t = 0;
+    [25,50,75,104].forEach(function(x){ if(jumlahKoleksi() >= x) t++; });
+    return t;
+  }
+  function multGlobal(){
+    var m = 1 + playerLv()*0.01 + S.bijiTotal*0.02 + S.ach.length*0.005;
+    if(S.tree.indexOf("subur") !== -1) m *= 1.25;
+    m *= 1 + 0.05 * koleksiTier();
+    return m;
+  }
   function cpsTotal(){
     var t = 0;
     GENS.forEach(function(g){ t += (S.punya[g.id] || 0) * g.cps; });
     t *= multGlobal() * (1 + squadBonus("c")/100);
     if(frenzyAktif()) t *= 7;
+    if(Date.now() < (S.tempUntil || 0)) t *= (S.tempMult || 1);
     return t;
   }
   function klikTotal(){
-    return S.klikPoin * multGlobal() * (1 + squadBonus("k")/100) * comboMult();
+    var m = S.klikPoin * multGlobal() * (1 + squadBonus("k")/100) * comboMult();
+    if(S.tree.indexOf("sendok") !== -1) m *= 1.6;
+    return m;
   }
   function bijiPrestige(){ return Math.floor(S.total / 1e6); }
 
@@ -975,6 +1145,7 @@
     $("comboLabel").textContent = "combo ×" + comboMult().toFixed(2).replace(".", ",") + " (" + combo + ")";
     $("comboBar").classList.add("comboon");
     $("cup").classList.toggle("panas", combo >= 15);
+    progMisi("combo", combo, true);
     if(combo === 20) toast("⚡ Combo panas! Kopimu menyala.");
   }
   function jujurCombo(){
@@ -998,6 +1169,7 @@
     var dpt = klikTotal();
     S.kopi += dpt; S.total += dpt; S.hTotal += dpt; S.klik++;
     comboNaik();
+    progMisi("klik", 1);
     pop(x, y, "+" + fmt(dpt));
     ledakKlik(x, y, 8);
     suaraKlik();
@@ -1023,7 +1195,7 @@
     t.addEventListener("click", function(){
       Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(x){ x.classList.remove("active"); });
       t.classList.add("active");
-      ["toko","gacha","biji"].forEach(function(p){
+      ["toko","gacha","biji","harian"].forEach(function(p){
         $("pane-" + p).hidden = (t.dataset.tab !== p);
       });
     });
@@ -1081,6 +1253,7 @@
     if(S.kopi < h) return;
     S.kopi -= h;
     S.punya[g.id] = (S.punya[g.id] || 0) + 1;
+    progMisi("beli", 1);
     simpan(); renderToko(); renderSkor();
     var r = b.getBoundingClientRect();
     ledakKlik(r.left + 30, r.top + r.height/2, 14);
@@ -1114,6 +1287,12 @@
   }
   function acakBiji(kelas){
     var pool = BEANS.filter(function(b){ return b.kelas === kelas; });
+    if(!pool.length) pool = BEANS.filter(function(b){ return b.kelas === "D"; });
+    /* banner mingguan: biji bertipe banner 3× peluang */
+    if(Math.random() < 0.35){
+      var unggul = pool.filter(function(b){ return b.tipe === bannerTipe(); });
+      if(unggul.length) pool = unggul;
+    }
     return pool[Math.floor(Math.random()*pool.length)];
   }
   function tarikSatu(forceKelas){
@@ -1180,10 +1359,17 @@
       '<div class="gc-status">' + (sudah ? "Duplikat → poin naik level" : "BIJI BARU!") + "</div>" +
       "</div>";
   }
-  function gacha(n){
+  function gacha(n, pakaiTiket){
     var biaya = n === 10 ? 3600 : 400;
-    if(S.kopi < biaya){ toast("Kopi kurang — butuh " + fmt(biaya) + " kopi"); return; }
-    S.kopi -= biaya;
+    if(pakaiTiket){
+      if(S.tiket < n){ toast("Tiket kurang"); return; }
+      S.tiket -= n;
+    }else{
+      if(S.kopi < biaya){ toast("Kopi kurang — butuh " + fmt(biaya) + " kopi"); return; }
+      S.kopi -= biaya;
+    }
+    renderTiket();
+    progMisi("gacha", n);
     var hasil = [];
     for(var i=0;i<n;i++) hasil.push(tarikSatu(RIG && i === 0 ? RIG.kelas : null));
     if(n === 10){
@@ -1249,6 +1435,8 @@
   }
   $("pull1").addEventListener("click", function(){ gacha(1); });
   $("pull10").addEventListener("click", function(){ gacha(10); });
+  $("pullT1").addEventListener("click", function(){ gacha(1, true); });
+  $("pullT10").addEventListener("click", function(){ gacha(10, true); });
   $("gSelesai").addEventListener("click", tutupGacha);
   $("gov").addEventListener("click", function(e){
     if(e.target === $("gov")) tutupGacha();
@@ -1281,7 +1469,7 @@
       div.innerHTML =
         '<span class="be">' + (own ? b.ikon : "❔") + "</span>" +
         '<span class="bn">' + (own ? b.nama : "???") + "</span>" +
-        (own ? '<span class="bl">Lv' + own.lv + "</span>" : "") +
+        (own ? '<span class="bl">Lv' + own.lv + (own.star ? "⭐" : "") + "</span>" : "") +
         (own && own.n > 1 ? '<span class="cnt">×' + own.n + "</span>" : "");
       if(own) div.addEventListener("click", function(){ bukaDetail(b.nama); });
       grid.appendChild(div);
@@ -1328,16 +1516,18 @@
     var dipakai = S.squad.indexOf(nama) !== -1;
     var html =
       '<div class="mhead"><span class="me">' + b.ikon + "</span><div>" +
-      "<h3>" + b.nama + "</h3>" +
+      "<h3>" + b.nama + (own.star ? " ⭐" : "") + "</h3>" +
       '<div class="mk" style="color:var(--k' + b.kelas + ')">KELAS ' + b.kelas + " · TIPE " + b.tipe.toUpperCase() + "</div></div></div>" +
       '<div class="mstat">' +
       '<div class="st"><b>Lv ' + own.lv + "</b><span>level biji</span></div>" +
       '<div class="st"><b>×' + own.n + "</b><span>duplikat</span></div>" +
-      '<div class="st"><b>+' + (K.k*(1+0.15*(own.lv-1))).toFixed(1).replace(".", ",") + '%</b><span>klik</span></div>' +
-      '<div class="st"><b>+' + (K.c*(1+0.15*(own.lv-1))).toFixed(1).replace(".", ",") + '%</b><span>produksi</span></div>' +
+      '<div class="st"><b>+' + (bonusBiji(nama,"k")).toFixed(1).replace(".", ",") + '%</b><span>klik</span></div>' +
+      '<div class="st"><b>+' + (bonusBiji(nama,"c")).toFixed(1).replace(".", ",") + '%</b><span>produksi</span></div>' +
       "</div>" +
       '<div class="mlucu">“' + b.lucu + "”</div>" +
       '<div class="mbtns">' +
+      (own.lv >= 20 && !own.star
+        ? '<button type="button" class="btn small klaim" id="mEvo"' + (own.poin < 40 ? " disabled" : "") + '>⭐ Evolusi (40 poin)</button>' : "") +
       (dipakai
         ? '<button type="button" class="btn small" id="mAksi">Lepas dari tim</button>'
         : '<button type="button" class="btn small primary" style="background:var(--accent);border-color:var(--accent);color:var(--accent-text)" id="mAksi">Masukkan ke tim</button>') +
@@ -1345,6 +1535,15 @@
       "</div>";
     bukaModal(html);
     $("mTutup").addEventListener("click", tutupModal);
+    var evo = $("mEvo");
+    if(evo) evo.addEventListener("click", function(){
+      if(own.lv < 20 || own.star || own.poin < 40) return;
+      own.poin -= 40; own.star = true;
+      ledakWarna(innerWidth/2, innerHeight/2, "#FFB020", 60);
+      suaraEmas(); getarArena(true);
+      toast("⭐ " + b.nama + " berevolusi! Stat +30%", 3600);
+      simpan(); renderBiji(); renderSquad(); renderSkor(); tutupModal(); cekAch();
+    });
     $("mAksi").addEventListener("click", function(){
       if(dipakai){
         var idx = S.squad.indexOf(nama);
@@ -1356,7 +1555,7 @@
         S.squad[kosong] = nama;
         toast(b.ikon + " masuk Tim Seduh!");
       }
-      simpan(); renderSquad(); renderSkor(); tutupModal(); cekAch();
+      simpan(); renderSquad(); renderSkills(); renderSkor(); tutupModal(); cekAch();
     });
   }
   function bukaPilih(slotIdx){
@@ -1384,7 +1583,7 @@
       el.addEventListener("click", function(){
         if(dipakai){ var idx = S.squad.indexOf(nama); S.squad[idx] = null; }
         S.squad[slotIdx] = nama;
-        simpan(); renderSquad(); renderSkor(); tutupModal(); cekAch();
+        simpan(); renderSquad(); renderSkills(); renderSkor(); tutupModal(); cekAch();
         toast(b.ikon + " masuk Tim Seduh!");
       });
       $("daftarPilih").appendChild(el);
@@ -1405,6 +1604,7 @@
       ledakWarna(r.left + 29, r.top + 29, "#F5B841", 40);
       suaraEmas();
       S.emas++;
+      progMisi("emas", 1);
       if(Math.random() < 0.22){
         S.frenzy++;
         S.frenzyUntil = Date.now() + 20000;
@@ -1430,13 +1630,14 @@
       btn.hidden = false;
       btn.textContent = "🌱 Prestige +" + fmt(dapat) + " biji";
     }else{ btn.hidden = true; }
+    $("treeBtn").hidden = S.biji < 1;
   }
   $("prestigeBtn").addEventListener("click", function(){
     var btn = $("prestigeBtn");
     var dapat = bijiPrestige();
     if(btn.dataset.armed){
       delete btn.dataset.armed;
-      S.biji += dapat; S.prestige++;
+      S.biji += dapat; S.bijiTotal += dapat; S.prestige++;
       S.kopi = 0; S.total = 0; S.punya = {}; S.klikPoin = 1; S.mst = 0;
       UPG_TERBELI = [];
       try{ localStorage.setItem("kt.upg", "[]"); }catch(e){}
@@ -1451,6 +1652,413 @@
       setTimeout(function(){ delete btn.dataset.armed; }, 5000);
     }
   });
+
+  /* ================= BANNER MINGGUAN ================= */
+  var BANNERS = ["Pekan Arabika","Pekan Robusta","Pekan Jawa","Pekan Lokal","Pekan Liberika","Pekan Sorga"];
+  function pekanN(){ return Math.floor(Date.now() / (86400*1000*7)); }
+  function bannerMinggu(){ return BANNERS[((pekanN() % BANNERS.length) + BANNERS.length) % BANNERS.length]; }
+  function bannerTipe(){ return bannerMinggu().replace("Pekan ", ""); }
+  function renderBanner(){
+    var el = $("bannerMinggu");
+    el.innerHTML = "<b>🎪 " + bannerMinggu() + "</b>" +
+      "<small>biji bertipe " + bannerTipe() + " punya peluang 3× lebih besar minggu ini — ganti tiap pekan</small>";
+  }
+
+  /* ================= TIKET ================= */
+  function renderTiket(){
+    $("tiket").textContent = S.tiket;
+    $("pullT1").classList.toggle("miskin", S.tiket < 1);
+    $("pullT10").classList.toggle("miskin", S.tiket < 10);
+    $("pullT1").style.display = S.tiket >= 1 ? "" : "none";
+    $("pullT10").style.display = S.tiket >= 10 ? "" : "none";
+  }
+
+  /* ================= MISI HARIAN ================= */
+  var MISI_POOL = [
+    {id:"klik",  buat:function(n){ return "Klik kopi " + n + "×"; },            p:[120,250,400]},
+    {id:"gacha", buat:function(n){ return "Tarik gacha " + n + "×"; },          p:[2,4]},
+    {id:"beli",  buat:function(n){ return "Beli " + n + " perluasan kedai"; },  p:[3,5]},
+    {id:"emas",  buat:function(n){ return "Dapatkan " + n + " biji emas"; },    p:[1,2]},
+    {id:"combo", buat:function(n){ return "Capai combo ×" + n; },               p:[15,25]},
+    {id:"bos",   buat:function(n){ return "Kalahkan " + n + " Bos Kopi"; },     p:[1,2]},
+    {id:"roda",  buat:function(n){ return "Putar Roda Keberuntungan"; },        p:[1,1]},
+    {id:"skor",  buat:function(n){ return "Hasilkan " + fmt(n) + " kopi hari ini"; }, p:[3000,12000]}
+  ];
+  function hariIni(){
+    var d = new Date();
+    return d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate();
+  }
+  function seedDari(s){
+    var h = 0;
+    for(var i=0;i<s.length;i++) h = (h*31 + s.charCodeAt(i)) | 0;
+    return function(){ h = (h*1103515245 + 12345) | 0; return ((h >>> 16) % 1000) / 1000; };
+  }
+  function cekGantiHarian(){
+    var h = hariIni();
+    if(S.daily && S.daily.date === h) return;
+    var streak = (S.daily && S.daily.selesaiSemua) ? S.daily.streak + 1 : (S.daily && S.daily.date ? 1 : 1);
+    if(!S.daily) streak = 1;
+    var rnd = seedDari(h + "kopi");
+    var idxs = [];
+    while(idxs.length < 3){
+      var i = Math.floor(rnd() * MISI_POOL.length);
+      if(idxs.indexOf(i) === -1) idxs.push(i);
+    }
+    S.daily = { date:h, streak:streak, selesaiSemua:false, misi: idxs.map(function(i){
+      var m = MISI_POOL[i];
+      var n = m.p[Math.floor(rnd() * m.p.length)];
+      return { id:m.id, n:n, prog:0, claimed:false };
+    })};
+    simpan();
+    renderMisi(true);
+  }
+  function progMisi(id, add, isMax){
+    if(!S.daily) return;
+    var ubah = false;
+    S.daily.misi.forEach(function(m){
+      if(m.id !== id || m.claimed) return;
+      var baru = isMax ? Math.max(m.prog, add) : m.prog + add;
+      if(baru !== m.prog){ m.prog = baru; ubah = true; }
+    });
+    if(ubah) renderMisi();
+  }
+  function hadiahMisi(){
+    var bonusStreak = Math.min(5, Math.floor((S.daily.streak - 1) / 3));
+    var tiket = 1 + bonusStreak + (S.tree.indexOf("rejeki") !== -1 ? 1 : 0);
+    var kopi = 400 * playerLv() * (1 + Math.min(S.daily.streak, 15) * 0.1);
+    return { tiket:tiket, kopi:kopi };
+  }
+  function renderMisi(paksa){
+    if($("pane-harian").hidden && !paksa) return;
+    var box = $("misiList");
+    box.innerHTML = "";
+    if(!S.daily) return;
+    $("streakN").textContent = S.daily.streak;
+    S.daily.misi.forEach(function(m, i){
+      var pool = MISI_POOL.filter(function(x){ return x.id === m.id; })[0];
+      var row = document.createElement("div");
+      row.className = "misi" + (m.prog >= m.n ? " selesai" : "");
+      var h = hadiahMisi();
+      row.innerHTML =
+        '<div class="mteks"><b>📋 ' + pool.buat(m.n) + "</b>" +
+        '<div class="mbar"><div class="mfill" style="width:' + Math.min(100, m.prog/m.n*100) + '%"></div></div>' +
+        '<div class="mprog">' + fmt(Math.min(m.prog, m.n)) + "/" + fmt(m.n) + " — hadiah 🎟️" + h.tiket + " + " + fmt(h.kopi) + " kopi</div></div>";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn small" + (m.prog >= m.n && !m.claimed ? " klaim" : "");
+      btn.textContent = m.claimed ? "✓" : "Klaim";
+      btn.disabled = m.claimed || m.prog < m.n;
+      btn.addEventListener("click", function(){
+        if(m.claimed || m.prog < m.n) return;
+        m.claimed = true;
+        var hh = hadiahMisi();
+        S.tiket += hh.tiket; S.kopi += hh.kopi; S.total += hh.kopi; S.hTotal += hh.kopi;
+        suaraBeli(); toast("🎁 Misi selesai: +" + hh.tiket + " tiket, +" + fmt(hh.kopi) + " kopi");
+        if(S.daily.misi.every(function(x){ return x.claimed; })) S.daily.selesaiSemua = true;
+        simpan(); renderTiket(); renderSkor(); renderMisi(true); cekAch();
+      });
+      row.appendChild(btn);
+      box.appendChild(row);
+    });
+  }
+
+  /* ================= RODA ================= */
+  var RODA_SEG = [
+    {e:"🎟️", w:"1 tiket", run:function(){ S.tiket += 1; return "1 tiket gacha!"; }},
+    {e:"💰", w:"kopi 300", run:function(){ S.kopi += 300; S.total += 300; S.hTotal += 300; return "300 kopi!"; }},
+    {e:"🎟️", w:"3 tiket", run:function(){ S.tiket += 3; return "3 tiket gacha!"; }},
+    {e:"💰", w:"kopi 1000", run:function(){ var k=1000; S.kopi += k; S.total += k; S.hTotal += k; return "1.000 kopi!"; }},
+    {e:"🔥", w:"frenzy 10", run:function(){ S.frenzyUntil = Math.max(S.frenzyUntil||0, Date.now()+10000); document.body.classList.add("frenzy"); return "mini-frenzy 10 detik!"; }},
+    {e:"💎", w:"kopi 5000", run:function(){ var k=5000; S.kopi += k; S.total += k; S.hTotal += k; return "5.000 kopi!"; }},
+    {e:"🍬", w:"zonk", run:function(){ var k=50; S.kopi += k; S.total += k; S.hTotal += k; return "zonk: gula habis, 50 kopi saja."; }},
+    {e:"🎟️", w:"5 tiket", run:function(){ S.tiket += 5; return "5 TIKET! Rezeki roda!"; }}
+  ];
+  function bikinLabelRoda(){
+    RODA_SEG.forEach(function(s, i){
+      var el = document.createElement("span");
+      el.className = "rlabel";
+      el.textContent = s.e;
+      el.style.transform = "rotate(" + (i*45) + "deg) translateY(-68px) rotate(" + (-i*45) + "deg)";
+      $("roda").appendChild(el);
+    });
+  }
+  function bisaPutar(){ return S.spinDate !== hariIni(); }
+  function renderRoda(){
+    var btn = $("rodaBtn");
+    btn.classList.toggle("miskin", !bisaPutar());
+    $("rodaFoot").textContent = bisaPutar() ? "gratis 1× per hari" : "sudah diputar — kembali besok 🌙";
+  }
+  var rodaSudut = 0;
+  $("rodaBtn").addEventListener("click", function(){
+    if(!bisaPutar()) return;
+    var pilih = Math.floor(Math.random() * RODA_SEG.length);
+    var target = 360*5 + (360 - (pilih*45 + 22.5));
+    rodaSudut += target;
+    $("roda").style.transform = "rotate(" + rodaSudut + "deg)";
+    bunyi(300, 0.4, "triangle", 0.06);
+    setTimeout(function(){
+      S.spinDate = hariIni();
+      var hasil = RODA_SEG[pilih].run();
+      progMisi("roda", 1);
+      simpan(); renderTiket(); renderRoda(); renderSkor();
+      suaraEmas();
+      toast("🎡 " + hasil, 3400);
+      cekAch();
+    }, 4400);
+  });
+
+  /* ================= BOS ================= */
+  var bosState = null, bosTerakhir = Date.now();
+  function spawnBos(){
+    if(bosState || document.hidden) return;
+    var max = Math.max(800, cpsTotal() * 95 + playerLv() * 160);
+    bosState = { hp:max, max:max, until: Date.now() + 30000 };
+    $("bos").hidden = false;
+    renderBos();
+    toast("👹 BOS KOPI KENYANG muncul! Hajar dalam 30 detik!", 3200);
+    bunyi(150, 0.35, "sawtooth", 0.09);
+  }
+  function renderBos(){
+    if(!bosState) return;
+    $("bosHp").style.width = Math.max(0, bosState.hp / bosState.max * 100) + "%";
+    $("bosWaktu").textContent = Math.max(0, Math.ceil((bosState.until - Date.now())/1000)) + " detik";
+  }
+  function bosKalah(){
+    var tiket = 1 + (Math.random() < 0.3 ? 1 : 0);
+    var kopi = Math.max(500, cpsTotal() * 130 + 400);
+    S.tiket += tiket; S.kopi += kopi; S.total += kopi; S.hTotal += kopi; S.bosKill++;
+    progMisi("bos", 1);
+    ledakWarna(innerWidth/2, innerHeight/2, "#FF4D6D", 50);
+    getarArena(true); suaraEmas();
+    toast("👹 Bos tumpah! 🎟️+" + tiket + " tiket, +" + fmt(kopi) + " kopi", 3400);
+    bosState = null; $("bos").hidden = true;
+    simpan(); renderTiket(); renderSkor(); cekAch();
+  }
+  $("bos").addEventListener("pointerdown", function(e){
+    if(!bosState) return;
+    var dmg = klikTotal() * 4 * (Math.random() < 0.12 ? 5 : 1);
+    bosState.hp -= dmg;
+    var arena = $("arena").getBoundingClientRect();
+    var el = document.createElement("span");
+    el.className = "bosHit";
+    el.textContent = "-" + fmt(dmg);
+    el.style.left = (e.clientX - arena.left) + "px";
+    el.style.top = (e.clientY - arena.top - 20) + "px";
+    $("bos").appendChild(el);
+    setTimeout(function(){ el.remove(); }, 800);
+    bunyi(220 + Math.random()*80, 0.06, "square", 0.05);
+    getarArena();
+    renderBos();
+    if(bosState.hp <= 0) bosKalah();
+  });
+  setInterval(function(){
+    if(bosState){
+      bosState.hp -= cpsTotal() * 0.35;
+      renderBos();
+      if(bosState.hp <= 0){ bosKalah(); return; }
+      if(Date.now() > bosState.until){
+        bosState = null; $("bos").hidden = true;
+        toast("👹 Bos kabur sambil bawa gelasmu…");
+      }
+    }else if(Date.now() - bosTerakhir > 8*60*1000 && !document.hidden){
+      bosTerakhir = Date.now();
+      spawnBos();
+    }
+  }, 500);
+
+  /* ================= SKILL TIM SEDUH ================= */
+  var SKILLS = {
+    Arabika:{nama:"Auto-Seduh", ikon:"🤖", cd:180, efek:"auto", ket:"klik otomatis 15 detik"},
+    Robusta:{nama:"Kukuh", ikon:"💪", cd:240, efek:"cpsx3", ket:"produksi ×3 selama 20 dtk"},
+    Lokal:{nama:"Titip Tetangga", ikon:"🍛", cd:150, efek:"instan", ket:"kopi instan dari tetangga baik"},
+    Jawa:{nama:"Suguhan", ikon:"🥠", cd:300, efek:"tiket", ket:"+1 tiket gacha"},
+    Liberika:{nama:"Hujan Emas", ikon:"🌧", cd:300, efek:"emas", ket:"3 biji emas turun serentak"},
+    Sorga:{nama:"Restu Langit", ikon:"🙏", cd:420, efek:"frenzy", ket:"frenzy ×7 selama 12 dtk"}
+  };
+  function renderSkills(){
+    var box = $("skills");
+    box.innerHTML = "";
+    var tipeDipakai = {};
+    S.squad.forEach(function(nama){
+      if(!nama) return;
+      var b = bijiCari(nama);
+      if(!b || tipeDipakai[b.tipe]) return;
+      tipeDipakai[b.tipe] = 1;
+      var sk = SKILLS[b.tipe];
+      if(!sk) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "skill";
+      btn.dataset.tipe = b.tipe;
+      btn.innerHTML = "<span>" + sk.ikon + " " + sk.nama + "</span><span class='cdshade'></span>";
+      btn.title = sk.ket;
+      btn.addEventListener("click", function(){ pakaiSkill(b.tipe); });
+      box.appendChild(btn);
+    });
+    segarkanCdSkill();
+  }
+  function tipeDipaki(t){ return tipeDipakai[t]; }
+  function pakaiSkill(tipe){    var sk = SKILLS[tipe];
+    if((S.cd[tipe] || 0) > Date.now()) return;
+    S.cd[tipe] = Date.now() + sk.cd*1000;
+    bunyi(620, 0.14, "triangle", 0.09);
+    if(sk.efek === "auto"){
+      toast("🤖 Auto-Seduh: jempolmu cuti 15 detik");
+      var akhir = Date.now() + 15000;
+      var iv = setInterval(function(){
+        if(Date.now() > akhir){ clearInterval(iv); return; }
+        var r = $("cup").getBoundingClientRect();
+        klikKopi(r.left + r.width/2 + (Math.random()-0.5)*60, r.top + r.height/2);
+      }, 130);
+    }
+    if(sk.efek === "cpsx3"){ S.tempUntil = Date.now() + 20000; S.tempMult = 3; toast("💪 Kukuh: produksi ×3 selama 20 dtk"); }
+    if(sk.efek === "instan"){
+      var d = 400 * playerLv();
+      S.kopi += d; S.total += d; S.hTotal += d;
+      var r = $("cup").getBoundingClientRect();
+      pop(r.left + r.width/2, r.top + 20, "+" + fmt(d));
+      toast("🍛 Tetangga balas budi: +" + fmt(d) + " kopi");
+    }
+    if(sk.efek === "tiket"){ S.tiket++; renderTiket(); toast("🥠 Suguhan: +1 tiket gacha"); }
+    if(sk.efek === "emas"){ for(var i=0;i<3;i++) setTimeout(spawnBiji, i*650); toast("🌧 Hujan Emas!"); }
+    if(sk.efek === "frenzy"){ S.frenzyUntil = Math.max(S.frenzyUntil||0, Date.now()+12000); document.body.classList.add("frenzy"); toast("🙏 Restu Langit: ×7 selama 12 dtk"); }
+    simpan(); segarkanCdSkill(); renderSkor();
+  }
+  function segarkanCdSkill(){
+    Array.prototype.forEach.call(document.querySelectorAll(".skill"), function(btn){
+      var tipe = btn.dataset.tipe;
+      if(!tipe) return;
+      var sisa = (S.cd[tipe] || 0) - Date.now();
+      if(sisa > 0){
+        btn.classList.add("cd");
+        btn.querySelector(".cdshade").textContent = Math.ceil(sisa/1000) + "s";
+      }else{
+        btn.classList.remove("cd");
+        btn.querySelector(".cdshade").textContent = "";
+      }
+    });
+  }
+  setInterval(segarkanCdSkill, 1000);
+
+  /* ================= NEWS TICKER ================= */
+  var NEWS = [
+    "Stok gula kantor dinyatakan darurat nasional.",
+    "Saksi melihat seseorang mengeklik cangkir tanpa henti. Motif: investigasi lanjut.",
+    "Tim forensik menyimpulkan: kopi sore itu memang beda kelas.",
+    "Ditemukan gelas berisi sejak pagi. Pelaku kabur lewat pintu belakang.",
+    "Pak RT: 'Kalau titip kopi, titip dua. Satu buat saya.'",
+    "Kucing kedai resmi menjabat Direktur Pelayanan. Tugas: tidur.",
+    "Kabar: biji emas terlihat di dekat sini. Tetap waspada.",
+    "Sinyal Wi-Fi lemah. Rasa kopi tetap kuat.",
+    "Bos Kopi Kenyang dilaporkan kebal setrika.",
+    "Para ekonom: 'klik-klik kopi makin menguat sejak pagi.'",
+    "Nutrisi: kalau hitam, itu kopi. Kalau manis, itu dessert.",
+    "Lomba aduk cepat dibatalkan — sendoknya kalah cepat.",
+    "Mbah berkata: 'Sendok kayu, dipakai jujur, awet.'",
+    "Rumor: kelas SS itu nyata. Percaya atau seduh saja.",
+    "Kopi instan menuntut kesetaraan rasa. Sidang ditunda.",
+    "Kantin mengumumkan: harga seduh naik. Kopi klik tetap gratis.",
+    "Ahli tidur: 'Kopi jam 9 malam itu keputusan, bukan kebutuhan.'",
+    "Palang merah siaga di lokasi kehabisan kopi pagi."
+  ];
+  function gantiNews(){
+    var pool = NEWS.slice();
+    pool.push("Ekonom bersatu mengapresiasi kopimu: " + fmt(S.kopi) + " dan terus naik.");
+    pool.push("Koleksi bijimu " + jumlahKoleksi() + "/104. Museum mulai cemburu.");
+    pool.push("Produksi " + fmt(cpsTotal()) + " kopi/dtk membuat petani tersenyum lebar.");
+    pool.push("🔥 Streak harianmu: " + (S.daily ? S.daily.streak : 1) + " hari. Pertahankan!");
+    pool.push("🎪 Banner minggu ini: " + bannerMinggu() + " — seduh sekarang!");
+    pool.push("🏆 Medali: " + S.ach.length + " — tiap medali +0,5% produksi.");
+    $("news").innerHTML = "☕ <b>KOPI NEWS</b> — " + pool[Math.floor(Math.random()*pool.length)];
+  }
+  setInterval(gantiNews, 9000);
+
+  /* ================= EVENT NARATIF ================= */
+  var EVENTS = [
+    {j:"🧕 Tamu Tak Terduga", t:"Pak Haji mampir ke kedaimu: 'Titip dua gelas ya. Nanti besok dibalas, insyaAllah.'",
+      pil:[
+        {l:"Seduhkan dengan sepenuh hati", run:function(){ var k = 900 + Math.random()*600|0; S.kopi += k; S.total += k; S.hTotal += k; return "+" + fmt(k) + " kopi — dibalas kebaikan berlipat."; }},
+        {l:"Minta resep sebagai gantinya", run:function(){ S.tiket += 1; return "+1 tiket gacha — resep rahasia keluarga!"; }}
+      ]},
+    {j:"🐱 Kucing Kedai", t:"Kucing kedai duduk di keyboard-mu. Dia tampak tahu sesuatu yang kamu tidak.",
+      pil:[
+        {l:"Biarkan memimpin", run:function(){ if(Math.random()<0.35){ S.tiket += 1; return "+1 tiket — si kucing ternyata pawang hoki!"; } var k=300; S.kopi+=k; S.total+=k; S.hTotal+=k; return "+300 kopi — dia cuma duduk manis."; }},
+        {l:"Usir halus", run:function(){ var k=600; S.kopi+=k; S.total+=k; S.hTotal+=k; return "+600 kopi — keyboard kembali aman."; }}
+      ]},
+    {j:"🏛️ Kurator Museum", t:"Kurator museum ingin membeli cangkir legendarismu untuk pameran 'Artefak Kafein Nusantara'.",
+      pil:[
+        {l:"Jual mahal", run:function(){ var k = 3000 + cpsTotal()*40|0; S.kopi+=k; S.total+=k; S.hTotal+=k; return "+" + fmt(k) + " kopi — sejarah tak ternilai, tapi bisa dinego."; }},
+        {l:"Cangkir ini warisan", run:function(){ S.tiket += 2; return "+2 tiket — museum kasih tiket pengganti harga diri."; }}
+      ]},
+    {j:"🌧️ Hujan Angin", t:"Tetes hujan masuk ke pintu kedai. Konon hujan pertama membawa rezeki.",
+      pil:[
+        {l:"Pasang tangki penampung", run:function(){ var k = 1200; S.kopi+=k; S.total+=k; S.hTotal+=k; return "+" + fmt(k) + " kopi — air hujan, rezeki darurat."; }},
+        {l:"Tutup kedai, ngopi sendiri", run:function(){ progMisi("combo", 10, true); return "Ketenangan mendapat combo bonus +10. Kadang itu hadiah terbaik."; }}
+      ]}
+  ];
+  function acaraMuncul(){
+    if(document.hidden || bosState) return;
+    var ev = EVENTS[Math.floor(Math.random()*EVENTS.length)];
+    var html = '<div class="evJudul">' + ev.j + "</div>" +
+      '<div class="evTeks">' + ev.t + "</div>" +
+      '<div class="mbtns">' +
+      '<button type="button" class="btn small" id="evA">' + ev.pil[0].l + "</button>" +
+      '<button type="button" class="btn small" id="evB">' + ev.pil[1].l + "</button>" +
+      "</div>";
+    bukaModal(html);
+    bunyi(700, 0.12, "triangle", 0.07);
+    var tutupOto = setTimeout(tutupModal, 15000);
+    function jawab(i){
+      clearTimeout(tutupOto);
+      var hasil = ev.pil[i].run();
+      tutupModal();
+      simpan(); renderTiket(); renderSkor(); renderMisi();
+      toast("🎬 " + hasil, 3600);
+    }
+    $("evA").addEventListener("click", function(){ jawab(0); });
+    $("evB").addEventListener("click", function(){ jawab(1); });
+  }
+  setInterval(function(){ if(!document.hidden && Math.random() < 0.5) acaraMuncul(); }, 7*60*1000);
+
+  /* ================= POHON PRESTIGE ================= */
+  var TREE = [
+    {id:"subur",   nama:"🌱 Kopi Subur",      biaya:2,  d:"+25% produksi permanen"},
+    {id:"sendok",  nama:"🥄 Sendok Antik",     biaya:4,  d:"+60% klik permanen"},
+    {id:"rejeki",  nama:"🎁 Rejeki Nominee",   biaya:6,  d:"+1 tiket di tiap misi harian"},
+    {id:"adat",    nama:"🏺 Peradaban Kopi",   biaya:10, d:"Progres offline 100% (dari 50%)"}
+  ];
+  function bukaTree(){
+    var html = '<div class="evJudul">🌟 Pohon Prestige</div>' +
+      '<div class="evTeks">Biji pengalaman: <b style="color:var(--gold)">' + S.biji + "</b> — beli upgrade permanen (tidak hilang saat prestige).</div>" +
+      '<div class="daftarbiji">' + TREE.map(function(u){
+        var punya = S.tree.indexOf(u.id) !== -1;
+        return '<div class="pilihbiji" style="cursor:default"><span class="pe">' + u.nama.split(" ")[0] +
+          '</span><span><span class="pn">' + u.nama.slice(u.nama.indexOf(" ")+1) + "</span><br>" +
+          '<span class="ps">' + u.d + (punya ? " — ✔ DIMILIKI" : " — biaya " + u.biaya + " biji") + "</span></span></div>";
+      }).join("") + "</div>" +
+      '<div class="mbtns">' + TREE.map(function(u, i){
+        var punya = S.tree.indexOf(u.id) !== -1;
+        var bisa = !punya && S.biji >= u.biaya;
+        return '<button type="button" class="btn small' + (bisa ? " klaim" : "") + '" id="tBeli' + i + '"' + (punya || !bisa ? " disabled" : "") + ">" +
+          (punya ? "✔" : "Beli (" + u.biaya + " biji)") + "</button>";
+      }).join("") +
+      '<button type="button" class="btn small" id="tTutup">Tutup</button></div>';
+    bukaModal(html);
+    $("tTutup").addEventListener("click", tutupModal);
+    TREE.forEach(function(u, i){
+      var el = $("tBeli" + i);
+      if(!el) return;
+      el.addEventListener("click", function(){
+        if(S.tree.indexOf(u.id) !== -1 || S.biji < u.biaya) return;
+        S.biji -= u.biaya;
+        S.tree.push(u.id);
+        suaraEmas();
+        toast("🌟 " + u.nama + " aktif: " + u.d, 3200);
+        simpan(); renderSkor(); bukaTree();
+      });
+    });
+  }
+  $("treeBtn").addEventListener("click", bukaTree);
 
   /* ================= PENCAPAIAN ================= */
   var ACH = [
@@ -1573,7 +2181,8 @@
     var lama = (Date.now() - (S.lastSeen || Date.now()))/1000;
     var cps = cpsTotal();
     if(lama > 60 && cps > 0){
-      var dapat = cps * lama * 0.5;
+      var rate = S.tree.indexOf("adat") !== -1 ? 1 : 0.5;
+      var dapat = cps * lama * rate;
       S.kopi += dapat; S.total += dapat; S.hTotal += dapat;
       setTimeout(function(){ toast("☕ Sementara kamu perang kerja, kedai jalan terus: +" + fmt(dapat) + " kopi"); }, 700);
     }
@@ -1600,7 +2209,26 @@
     }
   });
 
-  window.__kt = { spawnBiji: spawnBiji, state: S, rig: function(k){ RIG = {kelas:k}; } };
+  window.__kt = { spawnBiji: spawnBiji, spawnBos: spawnBos, state: S, rig: function(k){ RIG = {kelas:k}; } };
+
+  /* init v4 */
+  cekGantiHarian();
+  bikinLabelRoda();
+  renderBanner(); renderTiket(); renderRoda(); renderMisi(true);
+  renderSkills(); gantiNews();
+  setInterval(function(){
+    cekGantiHarian();
+    var cps = cpsTotal();
+    if(cps > 0) progMisi("skor", cps * 0.25);
+  }, 250);
+  setInterval(function(){
+    var tier = koleksiTier();
+    if(tier > (S.kolNotif || 0)){
+      S.kolNotif = tier;
+      toast("🏆 Koleksi " + ["25","50","75","104"][tier-1] + " biji! Bonus permanen +5%", 3400);
+      simpan();
+    }
+  }, 2000);
 
   renderToko(); renderBiji(); renderSquad(); renderAch(); renderPity(); renderSkor(); cekAch();
 })();

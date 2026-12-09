@@ -58,16 +58,18 @@ barang & orang, pendaftaran, pengawasan wartelsuspas, piket penggeledahan WBP).
 ### 3. Kopi Tycoon — `tools/kopi-tycoon.html`
 
 **Idle game penghilang stres** (mode: santai 🎮). Klik cangkir kopi → bangun
-kerajaan kopi dari *Kopi Sachet* kantor sampai *Imperium Kopi Nasional*.
+kerajaan kopi, kumpulkan biji lewat gacha, dan balik tiap hari untuk misi.
 
 | Fitur | Keterangan |
 |---|---|
-| 10 generator kopi | Tiap punya penghasil/detik; harga naik 15% tiap pembelian |
-| 4 upgrade klik | Sendok Kayu Resli → Pergelangan Hebat → Gelagat Kopi Anget |
-| Biji emas | Muncul acak, klik = bonus besar |
-| Progres offline | Ditutup pun kedai jalan (50% laju) — pulang kerja, kopi numpuk |
-| Milestone & slogan jahil | Pencapaian + kalau klik terus muncul pissing honesty kantor |
-| Skor tersimpan | localStorage; tombol Ulang dua-klik untuk mulai nol |
+| 104 biji kopi | 6 kelas (D–SS), 6 tipe, bisa naik level (duplikat) & **berevolusi ⭐** |
+| Gacha "Seduh Takdir" | ×1/×10, pity jamin A/S, **banner rate-up berganti tiap pekan**, tarik pakai kopi atau 🎟️ tiket |
+| Tim Seduh 3 slot | Bonus klik & produksi, set 1 tipe +25%, tiap tipe punya **skill aktif** (Auto-Seduh, Kukuh, Hujan Emas, dst) |
+| Misi harian + streak | 3 misi per tanggal, selesaikan semua = streak naik = hadiah makin besar |
+| Roda Keberuntungan | 1 putaran gratis/hari |
+| Bos Kopi Kenyang | Muncul tiap ±8 menit, hajar 30 detik → tiket & kopi |
+| Prestige + Pohon Prestige | Biji pengalaman: pasif +2%/biji + beli upgrade permanen |
+| Lainnya | Combo, frenzy ×7, biji emas, news ticker, event naratif, 26 medali (+0,5% produksi/medali), level pemain + gelar, progres offline |
 
 ## Menjalankan
 
