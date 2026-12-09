@@ -55,6 +55,20 @@ barang & orang, pendaftaran, pengawasan wartelsuspas, piket penggeledahan WBP).
 | Catatan & judul tetap | 4 catatan + judul + penutup diatur sekali di *Data tetap* |
 | Kirim via WA | wa.me sekali klik + riwayat + cadangan/impor data |
 
+### 3. Kopi Tycoon — `tools/kopi-tycoon.html`
+
+**Idle game penghilang stres** (mode: santai 🎮). Klik cangkir kopi → bangun
+kerajaan kopi dari *Kopi Sachet* kantor sampai *Imperium Kopi Nasional*.
+
+| Fitur | Keterangan |
+|---|---|
+| 10 generator kopi | Tiap punya penghasil/detik; harga naik 15% tiap pembelian |
+| 4 upgrade klik | Sendok Kayu Resli → Pergelangan Hebat → Gelagat Kopi Anget |
+| Biji emas | Muncul acak, klik = bonus besar |
+| Progres offline | Ditutup pun kedai jalan (50% laju) — pulang kerja, kopi numpuk |
+| Milestone & slogan jahil | Pencapaian + kalau klik terus muncul pissing honesty kantor |
+| Skor tersimpan | localStorage; tombol Ulang dua-klik untuk mulai nol |
+
 ## Menjalankan
 
 - **Lokal:** buka `index.html` di browser (dobel-klik). Tidak butuh internet.
