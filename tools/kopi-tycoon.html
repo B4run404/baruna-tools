@@ -589,6 +589,129 @@
   }
   .toastItem.show{opacity:1; transform:none}
 
+  /* ================= V5 ================= */
+  .sk{margin:14px 0 10px; font:700 10.5px var(--font-ui); color:var(--muted);
+      letter-spacing:.08em; text-transform:uppercase; display:flex; align-items:center; gap:7px}
+  .sk::after{content:""; flex:1; height:1px; background:var(--border)}
+
+  .cuacachip{display:flex; align-items:center; gap:7px; background:var(--panel);
+    border:1px solid var(--border); border-radius:99px; padding:4px 12px;
+    font:600 11.5px var(--font-ui); color:var(--muted)}
+  .cuacachip b{color:var(--accent); font-size:12px}
+  .cuacachip .ci{font-size:16px; animation:cuacaBob 2.6s ease-in-out infinite}
+  @keyframes cuacaBob{0%,100%{transform:translateY(0)} 50%{transform:translateY(-2px)}}
+
+  .pesan{background:var(--field); border:1px solid var(--border); border-radius:var(--radius-s); padding:10px 12px}
+  .pesan .pj{display:flex; align-items:center; gap:9px}
+  .pesan .pj .pe{font-size:20px}
+  .pesan .pj b{font-size:12.5px}
+  .pesan .pd{color:var(--muted); font-size:10.5px; margin-top:3px}
+  .pesan .pbar{height:4px; border-radius:99px; background:var(--border2); margin-top:8px; overflow:hidden}
+  .pesan .pfill{height:100%; width:0%; background:var(--accent); border-radius:99px; transition:width 400ms var(--ease)}
+  .pesan .prow{display:flex; align-items:center; gap:8px; margin-top:8px}
+  .pesan .pdtk{font:700 10px var(--font-mono); color:var(--danger); margin-left:auto}
+  .pesan.habis{opacity:.55}
+
+  .eksp{background:var(--field); border:1px solid var(--border); border-radius:var(--radius-s); padding:10px 12px}
+  .eksp .edest{display:flex; gap:6px; flex-wrap:wrap}
+  .eksp .dbtn{
+    flex:1; min-width:88px; border:1px solid var(--border2); background:var(--panel2);
+    color:var(--text); border-radius:var(--radius-s); padding:7px 6px; cursor:pointer;
+    font:600 10.5px var(--font-ui); text-align:center; line-height:1.35;
+    transition:border-color var(--dur) var(--ease), transform 100ms var(--ease);
+  }
+  .eksp .dbtn:hover{border-color:var(--accent)}
+  .eksp .dbtn:active{transform:scale(0.97)}
+  .eksp .dbtn.pilih{border-color:var(--accent); background:var(--accent-soft); color:var(--accent)}
+  .eksp .dbtn .de{font-size:17px; display:block}
+  .eksp .einfo{font:600 10px var(--font-mono); color:var(--muted); margin-top:8px; text-align:center}
+  .eksp .ebar{height:5px; border-radius:99px; background:var(--border2); margin-top:8px; overflow:hidden}
+  .eksp .efill{height:100%; width:0%; background:linear-gradient(90deg, var(--accent), var(--gold));
+    border-radius:99px; transition:width 600ms linear}
+
+  .loyal{background:var(--field); border:1px solid var(--border); border-radius:var(--radius-s); padding:10px 12px; margin-bottom:12px}
+  .loyal .lh{display:flex; align-items:center; gap:8px; font:700 11.5px var(--font-ui)}
+  .loyal .lh .lt{margin-left:auto; font:800 11px var(--font-mono); color:var(--gold)}
+  .loyal .lxp{height:5px; border-radius:99px; background:var(--border2); margin-top:8px; overflow:hidden}
+  .loyal .lfill{height:100%; width:0%; background:linear-gradient(90deg, var(--gold), var(--accent));
+    border-radius:99px; transition:width 500ms var(--ease)}
+  .loyal .lsub{font:600 9.5px var(--font-mono); color:var(--muted); margin-top:5px}
+
+  .menaraBox{background:var(--field); border:1px solid var(--border); border-radius:var(--radius-s); padding:12px; text-align:center}
+  .menaraBox .mlantai{font:800 30px/1 var(--font-ui); letter-spacing:-0.02em}
+  .menaraBox .mlantai small{font-size:12px; color:var(--muted); font-weight:600; letter-spacing:0}
+  .menaraBox .mpower{font:600 10.5px var(--font-mono); color:var(--muted); margin-top:6px}
+  .menaraBox .mpower b{color:var(--accent)}
+  .menaraBox .mbar{height:6px; border-radius:99px; background:var(--border2); margin:10px 0; overflow:hidden}
+  .menaraBox .mfill{height:100%; width:0%; background:linear-gradient(90deg, var(--accent), var(--gold));
+    border-radius:99px; transition:width 800ms var(--ease)}
+  .menaraBox .mbuff{font:600 10px var(--font-mono); color:var(--gold)}
+
+  .duelbarwrap{margin:10px 0}
+  .duelbar{height:14px; border-radius:99px; overflow:hidden; display:flex; border:1px solid var(--border2)}
+  .duelbar .dk{height:100%; width:50%; background:var(--accent); transition:width 120ms linear}
+  .duelbar .dr{flex:1; background:var(--danger); opacity:.8}
+  .duelskor{display:flex; justify-content:space-between; font:700 10.5px var(--font-mono); color:var(--muted)}
+
+  .bursa{text-align:center}
+  .bursa .bharga{font:800 26px/1 var(--font-mono); color:var(--gold)}
+  .bursa .bharga small{font-size:11px; color:var(--muted)}
+  .bursa canvas{border:1px solid var(--border); border-radius:var(--radius-s); background:var(--field); margin-top:8px; max-width:100%}
+  .bursa .bbtns{display:flex; gap:6px; margin-top:8px; flex-wrap:wrap}
+  .bursa .bbtns .btn{flex:1; min-width:70px}
+  .bursa .bpoin{font:600 10.5px var(--font-mono); color:var(--muted); margin-top:8px}
+  .bursa .bpoin b{color:var(--accent)}
+
+  .kucing{font-size:34px; cursor:pointer; user-select:none; z-index:2; position:relative;
+    animation:kucingBob 3s ease-in-out infinite; filter:drop-shadow(0 8px 14px rgba(0,0,0,.35));
+    transition:transform 150ms var(--ease)}
+  .kucing:active{transform:scale(0.9)}
+  @keyframes kucingBob{0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-6px) rotate(2deg)}}
+  .arenaval{display:flex; gap:8px; margin-top:14px; z-index:2; flex-wrap:wrap; justify-content:center}
+
+  .wislots{display:flex; gap:7px; justify-content:center; margin:8px 0 2px}
+  .wslot{
+    width:42px; height:42px; border-radius:11px; border:2px dashed var(--border2);
+    background:transparent; cursor:pointer; font-size:19px;
+    display:flex; align-items:center; justify-content:center;
+    transition:border-color var(--dur) var(--ease), transform 100ms var(--ease);
+  }
+  .wslot:hover{border-color:var(--kS)}
+  .wslot:active{transform:scale(0.94)}
+  .wslot.filled{border-style:solid; background:var(--accent-soft)}
+
+  .latteGrid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px}
+  .latteBtn{
+    height:62px; border-radius:14px; border:1px solid var(--border2); background:var(--field);
+    font-size:28px; cursor:pointer; transition:all 120ms var(--ease);
+  }
+  .latteBtn:hover{border-color:var(--accent)}
+  .latteBtn.nyala{background:var(--accent); border-color:var(--accent);
+    box-shadow:0 0 22px color-mix(in srgb, var(--accent) 55%, transparent); transform:scale(1.06)}
+  .latteStat{text-align:center; font:700 12px var(--font-mono); color:var(--muted); margin-top:10px}
+  .latteStat b{color:var(--accent); font-size:15px}
+
+  .papanGrid{display:grid; grid-template-columns:repeat(3,70px); gap:8px; margin:14px auto; width:max-content}
+  .pcell{
+    width:70px; height:70px; border-radius:12px; border:2px dashed var(--border2);
+    background:transparent; cursor:pointer; font-size:25px;
+    display:flex; align-items:center; justify-content:center; position:relative;
+    transition:all var(--dur) var(--ease);
+  }
+  .pcell:hover{border-color:var(--accent)}
+  .pcell.filled{border-style:solid; background:var(--field);
+    box-shadow:0 4px 12px -4px rgba(0,0,0,.4)}
+  .pcell .pk{position:absolute; bottom:2px; right:5px; font:700 8px var(--font-mono); color:var(--muted)}
+  .papanInfo{text-align:center; font:600 10.5px var(--font-mono); color:var(--muted); margin-top:10px}
+  .papanInfo b{color:var(--accent)}
+
+  .tabpane{animation:paneIn 280ms var(--ease)}
+  @keyframes paneIn{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+
+  .afchip{display:flex; align-items:center; gap:6px; background:var(--panel);
+    border:1px dashed color-mix(in srgb, var(--gold) 50%, var(--border)); border-radius:99px;
+    padding:4px 12px; font:700 11px var(--font-ui); color:var(--gold); cursor:pointer}
+
   @media (max-width:880px){
     .shell{grid-template-columns:1fr}
     .arena{min-height:380px}
@@ -635,6 +758,8 @@
       <div class="pxpbar"><div class="pxp" id="pxp"></div></div>
     </div>
   </div>
+  <div class="cuacachip" id="cuacaChip" title="Cuaca hari ini"><span class="ci">☀️</span><b>Cerah</b><span id="cuacaEfek">+25% produksi</span></div>
+  <div class="afchip" id="afChip" hidden>🏠 Warung Klasik</div>
   <div class="tiketchip">🎟️ <span id="tiket">0</span> tiket</div>
 </div>
 <div class="combobar" id="comboBar">
@@ -662,6 +787,13 @@
     </div>
     <div class="slogan" id="slogan">Klik kopinya. Bangun kerajaannya.<br>Kumpulkan bijinya.</div>
 
+    <div class="kucing" id="kucing" title="Kucing Kedai — klik untuk menyuapi">🐈</div>
+
+    <div class="arenaval">
+      <button type="button" class="btn small" id="latteBtn">🎨 Latte Art</button>
+      <button type="button" class="btn small" id="papanBtn">🧩 Papan Aroma</button>
+    </div>
+
     <div class="squad">
       <div>
         <div class="slotoke">TIM SEDUH — pilih 3 biji terbaikmu</div>
@@ -686,6 +818,7 @@
       <button type="button" class="tab" data-tab="gacha" id="tabGacha">Gacha</button>
       <button type="button" class="tab" data-tab="biji" id="tabBiji">Buku Biji <span class="bdg" id="bdgBiji">0</span></button>
       <button type="button" class="tab" data-tab="harian" id="tabHarian">Harian</button>
+      <button type="button" class="tab" data-tab="menara" id="tabMenara">Menara</button>
     </div>
 
     <div id="pane-toko">
@@ -702,6 +835,12 @@
         <p>Setiap seduhan meneteskan satu biji legendaris…<br>atau sekadar kopi kantin. Nasib menentukan.</p>
       </div>
       <div class="banner" id="bannerMinggu"></div>
+      <div class="sk" style="margin-top:0">Wishlist — 3 biji incaran</div>
+      <div class="wislots" id="wislots">
+        <button type="button" class="wslot" id="wis0" title="pilih biji incaran">＋</button>
+        <button type="button" class="wslot" id="wis1" title="pilih biji incaran">＋</button>
+        <button type="button" class="wslot" id="wis2" title="pilih biji incaran">＋</button>
+      </div>
       <div class="grates">
         <span style="color:var(--kD)"><b>48%</b>D</span>
         <span style="color:var(--kC)"><b>30%</b>C</span>
@@ -729,21 +868,62 @@
       <div class="bgrid" id="bGrid"></div>
     </div>
 
-    <div id="pane-harian" hidden>
-      <div class="streak" id="streakBox">
+    <div id="pane-harian" hidden class="tabpane">
+      <div class="loyal" id="loyalBox">
+        <div class="lh">🎁 Kartu Loyalitas <span class="lt" id="loyalTier">Tier 0</span></div>
+        <div class="lxp"><div class="lfill" id="loyalFill"></div></div>
+        <div class="lsub" id="loyalSub">main aktif → XP → hadiah mingguan (10 tier)</div>
+      </div>
+      <div class="sk" style="margin-top:14px">Beruntun</div>
+      <div class="streak" id="streakBox" style="margin:0 0 4px">
         <span class="flame">🔥</span>
         <div>
-          <b id="streakN">1</b> hari beruntun
-          <small>selesaikan semua misi = streak +1, hadiah makin besar</small>
+          <b id="streakN">1</b> hari
+          <small>semua misi kelar = streak naik</small>
         </div>
       </div>
+      <div class="sk">Misi hari ini</div>
       <div class="misilist" id="misiList"></div>
+      <div class="sk">Roda Keberuntungan</div>
       <div class="rodawrap">
         <div class="jarum">▼</div>
         <div class="roda" id="roda"><div class="hub">☕</div></div>
       </div>
       <button type="button" class="btn rodabtn" id="rodaBtn">🎡 Putar Roda Keberuntungan</button>
       <div class="rodafoot" id="rodaFoot">gratis 1× per hari</div>
+      <div class="sk">Pesanan pelanggan</div>
+      <div id="pesananBox"></div>
+      <div class="sk">Ekspedisi biji</div>
+      <div class="eksp" id="ekspBox"></div>
+    </div>
+
+    <div id="pane-menara" hidden class="tabpane">
+      <div class="sk">Menara Seduh</div>
+      <div class="menaraBox" id="menaraBox">
+        <div class="mlantai" id="mLantai">1<small> / ∞</small></div>
+        <div class="mpower" id="mPower"></div>
+        <div class="mbar"><div class="mfill" id="mFill"></div></div>
+        <button type="button" class="btn small" id="mDaki">🧗 Daki lantai berikutnya</button>
+        <div class="mbuff" id="mBuff"></div>
+      </div>
+      <div class="sk">Duel Kedai Sebelah</div>
+      <div class="menaraBox">
+        <div class="duelskor"><span id="duelAku">Kamu</span><span id="duelLawan">Kedai Sebelah</span></div>
+        <div class="duelbarwrap"><div class="duelbar"><div class="dk" id="duelBar"></div><div class="dr"></div></div></div>
+        <button type="button" class="btn small" id="duelBtn">⚔️ Tantang Duel (30 dtk)</button>
+        <div class="mpower" id="duelInfo">rekor: 0 kemenangan</div>
+      </div>
+      <div class="sk">Bursa Kopi</div>
+      <div class="bursa">
+        <div class="bharga" id="bursaHarga">1,00×<small> harga kopi</small></div>
+        <canvas id="bursaCv" width="300" height="70"></canvas>
+        <div class="bbtns">
+          <button type="button" class="btn small" id="bJual100">Jual 100 kopi</button>
+          <button type="button" class="btn small" id="bJualAll">Jual semua</button>
+          <button type="button" class="btn small" id="bBeli">Tarik semua poin</button>
+        </div>
+        <div class="bpoin" id="bursaPoin">poin: <b>0</b></div>
+      </div>
     </div>
   </section>
 </main>
@@ -939,7 +1119,12 @@
              biji:0, bijiTotal:0, prestige:0, emas:0, frenzy:0, comboMax:0,
              beans:{}, squad:[null,null,null], pityN:0, pull:0,
              ach:[], suara:true, lastSeen:Date.now(),
-             tiket:0, spinDate:"", daily:null, cd:{}, bosKill:0, tree:[], kolNotif:0 };
+             tiket:0, spinDate:"", daily:null, cd:{}, bosKill:0, tree:[], kolNotif:0,
+             kucing:{bond:0}, exp:null, pesanan:null,
+             menara:{lantai:1, buff:0}, bursa:{poin:0, harga:1, riwayat:[]},
+             papan:[null,null,null,null,null,null,null,null,null], wishlist:[],
+             afiliasi:null, duel:{terakhir:0, menang:0}, latte:{terakhir:0},
+             loyal:{pekan:0, xp:0, tier:0} };
   }
   function muat(){
     try{
@@ -1022,6 +1207,13 @@
     var m = 1 + playerLv()*0.01 + S.bijiTotal*0.02 + S.ach.length*0.005;
     if(S.tree.indexOf("subur") !== -1) m *= 1.25;
     m *= 1 + 0.05 * koleksiTier();
+    m *= 1 + (S.menara ? S.menara.buff : 0) / 100;
+    m *= 1 + (kucingLv() - 1) * 0.02;
+    m *= 1 + papanBonus() / 100;
+    var cw = cuacaHariIni();
+    m *= 1 + cw.cps;
+    if(S.afiliasi === "kekinian") m *= 2;
+    if(S.afiliasi === "klasik") m *= 0.7;
     return m;
   }
   function cpsTotal(){
@@ -1035,6 +1227,9 @@
   function klikTotal(){
     var m = S.klikPoin * multGlobal() * (1 + squadBonus("k")/100) * comboMult();
     if(S.tree.indexOf("sendok") !== -1) m *= 1.6;
+    m *= 1 + cuacaHariIni().klik;
+    if(S.afiliasi === "klasik") m *= 2;
+    if(S.afiliasi === "kekinian") m *= 0.7;
     return m;
   }
   function bijiPrestige(){ return Math.floor(S.total / 1e6); }
@@ -1179,6 +1374,7 @@
     comboNaik();
     progMisi("klik", 1);
     progMisi("skor", dpt);
+    tambahLoyal(S.klik % 10 === 0 ? 1 : 0);
     pop(x, y, "+" + fmt(dpt));
     ledakKlik(x, y, 8);
     suaraKlik();
@@ -1204,10 +1400,11 @@
     t.addEventListener("click", function(){
       Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(x){ x.classList.remove("active"); });
       t.classList.add("active");
-      ["toko","gacha","biji","harian"].forEach(function(p){
+      ["toko","gacha","biji","harian","menara"].forEach(function(p){
         $("pane-" + p).hidden = (t.dataset.tab !== p);
       });
-      if(t.dataset.tab === "harian") renderMisi(true);
+      if(t.dataset.tab === "harian"){ renderMisi(true); renderPesanan(); renderEksp(); }
+      if(t.dataset.tab === "menara"){ renderMenara(); renderBursa(); renderDuelInfo(); }
     });
   });
 
@@ -1298,8 +1495,13 @@
   function acakBiji(kelas){
     var pool = BEANS.filter(function(b){ return b.kelas === kelas; });
     if(!pool.length) pool = BEANS.filter(function(b){ return b.kelas === "D"; });
+    /* wishlist: biji incaran 3× peluang */
+    if(S.wishlist && S.wishlist.length){
+      var incaran = pool.filter(function(b){ return S.wishlist.indexOf(b.nama) !== -1; });
+      if(incaran.length && Math.random() < 0.4) pool = incaran;
+    }
     /* banner mingguan: biji bertipe banner 3× peluang */
-    if(Math.random() < 0.35){
+    else if(Math.random() < 0.35){
       var unggul = pool.filter(function(b){ return b.tipe === bannerTipe(); });
       if(unggul.length) pool = unggul;
     }
@@ -1371,6 +1573,7 @@
   }
   function gacha(n, pakaiTiket){
     var biaya = n === 10 ? 3600 : 400;
+    biaya = Math.ceil(biaya * (1 - cuacaHariIni().diskon));
     if(pakaiTiket){
       if(S.tiket < n){ toast("Tiket kurang"); return; }
       S.tiket -= n;
@@ -1675,9 +1878,11 @@
       UPG_TERBELI = [];
       try{ localStorage.setItem("kt.upg", "[]"); }catch(e){}
       combo = 0;
+      S.afiliasi = null; renderAfiliasi();
       simpan(); renderToko(); renderSkor(); segarkanPrestige();
       getarArena(true); ledakWarna(innerWidth/2, innerHeight/2, "#F5B841", 70);
       toast("🌱 Lahir kembali: +" + fmt(dapat) + " biji pengalaman (+" + (dapat*2) + "% produksi permanen)", 4200);
+      setTimeout(bukaAfiliasi, 800);
       cekAch();
     }else{
       btn.dataset.armed = "1";
@@ -1933,7 +2138,7 @@
   function tipeDipaki(t){ return tipeDipakai[t]; }
   function pakaiSkill(tipe){    var sk = SKILLS[tipe];
     if((S.cd[tipe] || 0) > Date.now()) return;
-    S.cd[tipe] = Date.now() + sk.cd*1000;
+    S.cd[tipe] = Date.now() + Math.round(sk.cd * 1000 * cuacaHariIni().cdr);
     bunyi(620, 0.14, "triangle", 0.09);
     if(sk.efek === "auto"){
       toast("🤖 Auto-Seduh: jempolmu cuti 15 detik");
@@ -2053,7 +2258,220 @@
   }
   setInterval(function(){ if(!document.hidden && Math.random() < 0.5) acaraMuncul(); }, 7*60*1000);
 
-  /* ================= POHON PRESTIGE ================= */
+  /* ================= V5: CUACA HARIAN ================= */
+  var CUACA = [
+    {id:"cerah",  ikon:"☀️", nama:"Cerah",    efek:"+25% produksi",           cps:.25, klik:0,   diskon:0,   cdr:1},
+    {id:"hujan",  ikon:"🌧", nama:"Hujan",    efek:"+50% klik",               cps:0,   klik:.5, diskon:0,   cdr:1},
+    {id:"kabut",  ikon:"🌫", nama:"Berkabut", efek:"gacha diskon 20%",        cps:0,   klik:0,   diskon:.2, cdr:1},
+    {id:"angin",  ikon:"💨", nama:"Berangin",  efek:"cooldown skill −25%",    cps:0,   klik:0,   diskon:0,   cdr:.75}
+  ];
+  function cuacaHariIni(){
+    var rnd = seedDari(hariIni() + "cuaca");
+    rnd(); rnd();
+    return CUACA[Math.floor(rnd() * CUACA.length)];
+  }
+  function renderCuaca(){
+    var c = cuacaHariIni();
+    $("cuacaChip").innerHTML = '<span class="ci">' + c.ikon + "</span><b>" + c.nama + "</b><span id='cuacaEfek'>" + c.efek + "</span>";
+  }
+
+  /* ================= V5: KUCING KEDAI ================= */
+  var KUCING_CERITA = [
+    "Kucing datang sendiri. Konon mencium aroma seduhan pertama.",
+    "Sudah punya kursi favorit: yang terdekat termos.",
+    "Mulai ikut rapat pagi. Tidur, tapi ikut.",
+    "Menolak kopi sachet. Kucingnya tahu selera.",
+    "Ditemukan tidur di atas kartu stok biji emas.",
+    "Menjadi maskot tidak resmi kedai. Pelanggan bertanya dulu kucingnya.",
+    "Pernah menekan tombol gacha dengan jempol kaki. Dapat kelas A.",
+    "Anak-anak kantin memberinya nama panggilan: Direktur.",
+    "Legenda: siapa pun menyuapinya pelan-pelan, rezekinya lancar hari itu."
+  ];
+  function kucingLv(){ return Math.min(10, 1 + Math.floor((S.kucing ? S.kucing.bond : 0) / 10)); }
+  function suapiKucing(){
+    var biaya = 300 * kucingLv();
+    if(S.kopi < biaya){ toast("🐈 Kucing menolak: kopi kurang (butuh " + fmt(biaya) + ")"); return; }
+    S.kopi -= biaya;
+    S.kucing.bond++;
+    var lv = kucingLv();
+    bunyi(900, 0.08, "sine", 0.07);
+    ledakKlik(innerWidth/2 + 40, innerHeight/2, 6, "#F5B841");
+    if(Math.random() < 0.2){ S.tiket++; renderTiket(); toast("🐈 Kucing menggeliat… ada 🎟️ tiket terjatuh dari bulunya!", 3200); }
+    else toast("🐈 Nyam. Bond +1 (Lv" + lv + ")");
+    if(S.kucing.bond % 10 === 0 && lv > 1){
+      setTimeout(function(){ toast("🐈 Cerita kucing Lv" + lv + ": “" + KUCING_CERITA[Math.min(lv-2, KUCING_CERITA.length-1)] + "”", 4200); }, 1400);
+    }
+    simpan(); renderSkor();
+  }
+  $("kucing").addEventListener("pointerdown", suapiKucing);
+
+  /* ================= V5: PESANAN PELANGGAN ================= */
+  var PELANGGAN = [
+    {e:"👵", n:"Nenek Gayung"}, {e:"🎩", n:"Pak Camat"}, {e:"🩺", n:"Bu Bidan"},
+    {e:"👮", n:"Pak Satpam"}, {e:"🧕", n:"Mbak Mar"}, {e:"🧑‍🌾", n:"Pak Tani"},
+    {e:"🧑‍🏫", n:"Pak Guru"}, {e:"👨‍🔧", n:"Mamang Tukang"}
+  ];
+  function pesananBaru(){
+    var target = Math.max(300, Math.round((cpsTotal()*140 + klikTotal()*60) / 10) * 10);
+    var p = PELANGGAN[Math.floor(Math.random()*PELANGGAN.length)];
+    S.pesanan = { e:p.e, n:p.n, jumlah:target, deadline: Date.now() + 15*60*1000 };
+    renderPesanan();
+  }
+  function renderPesanan(){
+    var box = $("pesananBox");
+    box.innerHTML = "";
+    if(!S.pesanan){
+      box.innerHTML = '<div class="pesan"><div class="pj"><span class="pe">📭</span><span class="isi2"><b>Belum ada pesanan</b><div class="pd">pelanggan datang sendiri… (tiap ±20 menit)</div></span></div></div>';
+      return;
+    }
+    var p = S.pesanan;
+    var sisa = p.deadline - Date.now();
+    var d = document.createElement("div");
+    d.className = "pesan" + (sisa <= 0 ? " habis" : "");
+    d.innerHTML =
+      '<div class="pj"><span class="pe">' + p.e + "</span><span><b>" + p.n + " pesan " + fmt(p.jumlah) + " kopi</b>" +
+      '<div class="pd">hadiah: 🎟️1 tiket + ' + fmt(Math.round(p.jumlah*0.4)) + " kopi bonus</div></span></div>" +
+      '<div class="pbar"><div class="pfill" style="width:' + Math.min(100, S.kopi/p.jumlah*100) + '%"></div></div>' +
+      '<div class="prow"><span style="font:600 10px var(--font-mono); color:var(--muted)">' + fmt(Math.min(S.kopi, p.jumlah)) + "/" + fmt(p.jumlah) + "</span>" +
+      '<span class="pdtk">' + (sisa > 0 ? "⏱ " + Math.ceil(sisa/60000) + " mnt" : "kedaluwarsa") + "</span></div>";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn small" + (S.kopi >= p.jumlah && sisa > 0 ? " klaim" : "");
+    btn.textContent = sisa > 0 ? "Antar" : "Buang";
+    btn.disabled = sisa > 0 && S.kopi < p.jumlah;
+    btn.addEventListener("click", function(){
+      if(sisa <= 0){ S.pesanan = null; simpan(); renderPesanan(); return; }
+      if(S.kopi < p.jumlah) return;
+      S.kopi -= p.jumlah;
+      var bonus = Math.round(p.jumlah * 0.4);
+      S.kopi += bonus; S.total += bonus; S.hTotal += bonus;
+      S.tiket++;
+      suaraBeli();
+      toast("📦 " + p.n + " puas! 🎟️+1 tiket, +" + fmt(bonus) + " kopi", 3200);
+      tambahLoyal(3);
+      S.pesanan = null;
+      simpan(); renderTiket(); renderPesanan(); renderSkor();
+    });
+    d.appendChild(btn);
+    box.appendChild(d);
+  }
+  setInterval(function(){
+    if(document.hidden) return;
+    if(!S.pesanan) pesananBaru();
+    else if(Date.now() > S.pesanan.deadline + 60*1000){ S.pesanan = null; renderPesanan(); }
+    else if(!$("pane-harian").hidden) renderPesanan();
+  }, 30000);
+
+  /* ================= V5: EKSPEDISI BIJI ================= */
+  var DEST = [
+    {id:"gayo",      ikon:"🏔", nama:"Gayo",     desc:"Dataran tinggi"},
+    {id:"toraja",    ikon:"🐂", nama:"Toraja",   desc:"Tanah adat"},
+    {id:"ijen",      ikon:"🔥", nama:"Ijen",     desc:"Kawah biru"},
+    {id:"kintamani", ikon:"🐕", nama:"Kintamani", desc:"Pematang"},
+    {id:"wamena",    ikon:"🌺", nama:"Wamena",   desc:"Lembah baliem"},
+    {id:"bajawa",    ikon:"🌸", nama:"Bajawa",   desc:"Flores"}
+  ];
+  var EXP_DUR = [
+    {id:0, label:"30 mnt", ms:30*60*1000,  mult:2,  tiket:1, bijiCh:0},
+    {id:1, label:"2 jam",  ms:2*60*60*1000, mult:6,  tiket:2, bijiCh:.08},
+    {id:2, label:"8 jam",  ms:8*60*60*1000, mult:20, tiket:4, bijiCh:.2}
+  ];
+  var ekspDestPilih = null, ekspDurPilih = 1;
+  function ekspDestHarian(){
+    var rnd = seedDari(hariIni() + "eksp");
+    var pool = DEST.slice(), out = [];
+    while(out.length < 3){ var i = Math.floor(rnd()*pool.length); out.push(pool.splice(i,1)[0]); }
+    return out;
+  }
+  function ekspBerangkat(){
+    if(!ekspDestPilih || !ekspDurPilih) return;
+    if(S.exp && !S.exp.selesai){ toast("Ekspedisi sedang berjalan!"); return; }
+    var dur = EXP_DUR[ekspDurPilih];
+    S.exp = { dest:ekspDestPilih, durasi:dur.ms, mulai:Date.now(), selesai:false };
+    suaraBeli();
+    toast("🧭 Tim berangkat ke " + ekspDestPilih.nama + "! Sampai " + dur.label.toLowerCase() + " lagi.", 3200);
+    simpan(); renderEksp();
+  }
+  function ekspKumpul(){
+    if(!S.exp || !S.exp.selesai) return;
+    var e = S.exp, dur = EXP_DUR.filter(function(x){ return x.ms === e.durasi; })[0];
+    var hadiah = Math.round(200 * playerLv() * dur.mult * (1 + squadBonus("k")/100));
+    S.kopi += hadiah; S.total += hadiah; S.hTotal += hadiah;
+    S.tiket += dur.tiket;
+    var bonus = "";
+    if(dur.bijiCh && Math.random() < dur.bijiCh){
+      var kelas = Math.random() < .15 ? "A" : (Math.random() < .5 ? "B" : "C");
+      var b = acakBiji(kelas);
+      terimaBiji(b);
+      bonus = " + 🎊 biji " + b.ikon + " " + b.nama + "!";
+      renderBiji();
+    }
+    suaraEmas();
+    toast("🧭 Tim pulang dari " + e.dest.nama + ": +" + fmt(hadiah) + " kopi, 🎟️+" + dur.tiket + bonus, 4200);
+    tambahLoyal(4);
+    S.exp = null;
+    simpan(); renderTiket(); renderEksp(); renderSkor();
+  }
+  function renderEksp(){
+    var box = $("ekspBox");
+    box.innerHTML = "";
+    if(S.exp && !S.exp.selesai){
+      var e = S.exp, lewat = Date.now() - e.mulai, pct = Math.min(100, lewat/e.durasi*100);
+      var sisa = Math.ceil((e.durasi - lewat)/60000);
+      box.innerHTML =
+        '<div class="einfo">🧭 Tim di ' + e.dest.nama + " — sisa ±" + (sisa > 120 ? Math.ceil(sisa/60) + " jam" : sisa + " mnt") + "</div>" +
+        '<div class="ebar"><div class="efill" style="width:' + pct + '%"></div></div>' +
+        '<div class="einfo" style="margin-top:6px">' + Math.floor(pct) + "% perjalanan</div>";
+      return;
+    }
+    if(S.exp && S.exp.selesai){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "btn small klaim rodabtn";
+      b.textContent = "🎁 Kumpulkan hasil dari " + S.exp.dest.nama + "!";
+      b.addEventListener("click", ekspKumpul);
+      box.appendChild(b);
+      return;
+    }
+    var dests = ekspDestHarian();
+    var dwrap = document.createElement("div");
+    dwrap.className = "edest";
+    dests.forEach(function(dd){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "dbtn" + (ekspDestPilih && ekspDestPilih.id === dd.id ? " pilih" : "");
+      btn.innerHTML = '<span class="de">' + dd.ikon + "</span>" + dd.nama + "<br><small style='opacity:.6'>" + dd.desc + "</small>";
+      btn.addEventListener("click", function(){ ekspDestPilih = dd; renderEksp(); });
+      dwrap.appendChild(btn);
+    });
+    box.appendChild(dwrap);
+    var dwr = document.createElement("div");
+    dwr.className = "edest";
+    dwr.style.marginTop = "6px";
+    EXP_DUR.forEach(function(dr){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "dbtn" + (ekspDurPilih === dr.id ? " pilih" : "");
+      btn.innerHTML = "⏱ " + dr.label + "<br><small>×" + dr.mult + " 🎟️" + dr.tiket + "</small>";
+      btn.addEventListener("click", function(){ ekspDurPilih = dr.id; renderEksp(); });
+      dwr.appendChild(btn);
+    });
+    box.appendChild(dwr);
+    var go = document.createElement("button");
+    go.type = "button"; go.className = "btn small rodabtn";
+    go.textContent = ekspDestPilih ? "🧭 Berangkat!" : "🧛 Pilih tujuan dulu";
+    go.disabled = !ekspDestPilih;
+    go.addEventListener("click", ekspBerangkat);
+    box.appendChild(go);
+  }
+  setInterval(function(){
+    if(S.exp && !S.exp.selesai && Date.now() - S.exp.mulai >= S.exp.durasi){
+      S.exp.selesai = true;
+      toast("🧭 Tim sampai tujuan! Buka tab Harian untuk kumpulkan hasil.", 3600);
+      simpan();
+    }
+    if(!$("pane-harian").hidden) renderEksp();
+  }, 20000);
+
   var TREE = [
     {id:"subur",   nama:"🌱 Kopi Subur",      biaya:2,  d:"+25% produksi permanen"},
     {id:"sendok",  nama:"🥄 Sendok Antik",     biaya:4,  d:"+60% klik permanen"},
@@ -2092,6 +2510,397 @@
     });
   }
   $("treeBtn").addEventListener("click", bukaTree);
+
+  /* ================= V5: MENARA SEDUH ================= */
+  function powerPemain(){ return cpsTotal() + klikTotal() * 8; }
+  function menaraButuh(l){ return Math.round(260 * Math.pow(1.32, l - 1)); }
+  function renderMenara(){
+    var l = S.menara.lantai;
+    var butuh = menaraButuh(l), pw = powerPemain();
+    $("mLantai").innerHTML = l + "<small> / ∞</small>";
+    $("mPower").innerHTML = "power-mu: <b>" + fmt(pw) + "</b> · butuh: " + fmt(butuh);
+    $("mFill").style.width = Math.min(100, pw / butuh * 100) + "%";
+    $("mBuff").textContent = S.menara.buff > 0 ? "🏅 buff permanen: +" + S.menara.buff + "% semua produksi" : "tiap lantai: +1% produksi permanen";
+  }
+  $("mDaki").addEventListener("click", function(){
+    var l = S.menara.lantai;
+    var butuh = menaraButuh(l);
+    if(powerPemain() < butuh){
+      toast("🧗 Power kurang! Butuh " + fmt(butuh) + " — punya " + fmt(powerPemain()) + ". Naikkan kedai & tim.");
+      return;
+    }
+    /* animasi singkat bar isi penuh → naik */
+    $("mFill").style.width = "100%";
+    getarArena();
+    bunyi(500, 0.1, "triangle", 0.09);
+    setTimeout(function(){
+      S.menara.lantai++;
+      S.menara.buff++;
+      var bonus = "";
+      if(S.menara.lantai % 10 === 0){
+        S.tiket += 2; bonus = " · LANTAI KE-10! 🎟️+2 tiket";
+        var b = acakBiji(Math.random() < .3 ? "A" : "B");
+        terimaBiji(b); bonus += " · biji " + b.ikon + " " + b.nama + "!";
+        renderBiji();
+      }else if(S.menara.lantai % 5 === 0){
+        S.tiket++; bonus = " · 🎟️+1 tiket";
+      }
+      tambahLoyal(2);
+      toast("🧮 Lantai " + S.menara.lantai + " daki! +1% produksi" + bonus, 3200);
+      suaraBeli();
+      simpan(); renderMenara(); renderTiket(); renderSkor(); cekAch();
+    }, 450);
+  });
+
+  /* ================= V5: DUEL KEDAI SEBELAH ================= */
+  function renderDuelInfo(){
+    $("duelInfo").textContent = "rekor: " + (S.duel ? S.duel.menang : 0) + " kemenangan · bisa tiap 4 jam";
+    $("duelBtn").classList.toggle("miskin", Date.now() - (S.duel ? S.duel.terakhir : 0) < 4*60*60*1000);
+  }
+  var duelAktif = null;
+  $("duelBtn").addEventListener("click", function(){
+    if(Date.now() - (S.duel ? S.duel.terakhir : 0) < 4*60*60*1000){ toast("Kedai Sebelah masih kapok — tunggu 4 jam."); return; }
+    if(duelAktif) return;
+    duelAktif = { pos: 50, until: Date.now() + 30000, lawanRate: 1.4 + Math.random() * 0.9 };
+    S.duel.terakhir = Date.now();
+    bukaModal('<div class="evJudul">⚔️ DUEL KEDAI SEBELAH</div>' +
+      '<div class="evTeks">30 detik! Klik TOMBOL LATTE di bawah secepat mungkin — siapa yang stoknya habis duluan, kalah.</div>' +
+      '<div class="duelbarwrap"><div class="duelbar"><div class="dk" id="dDuelBar" style="width:50%"></div><div class="dr"></div></div></div>' +
+      '<div class="latteGrid"><button type="button" class="latteBtn" id="dBtn">☕</button></div>' +
+      '<div class="latteStat" id="dStat">DUEL DIMULAI!</div>');
+    var iv = setInterval(function(){
+      if(!duelAktif){ clearInterval(iv); return; }
+      duelAktif.pos -= duelAktif.lawanRate * 0.25;
+      duelAktif.pos = Math.max(0, Math.min(100, duelAktif.pos));
+      var bar = $("dDuelBar");
+      if(bar) bar.style.width = duelAktif.pos + "%";
+      if(duelAktif.pos <= 0){ selesaiDuel(false); clearInterval(iv); }
+      else if(Date.now() > duelAktif.until){ selesaiDuel(duelAktif.pos >= 50); clearInterval(iv); }
+      else if(duelAktif && $("dStat")) $("dStat").textContent = "⏱ " + Math.ceil((duelAktif.until - Date.now())/1000) + " dtk";
+    }, 250);
+    $("dBtn").addEventListener("click", function(){
+      if(!duelAktif) return;
+      duelAktif.pos += 1.6;
+      bunyi(400 + Math.random()*120, 0.05, "square", 0.04);
+      var bar = $("dDuelBar");
+      if(bar) bar.style.width = Math.min(100, duelAktif.pos) + "%";
+      if(duelAktif.pos >= 100){ selesaiDuel(true); }
+    });
+    function selesaiDuel(menang){
+      if(!duelAktif) return;
+      duelAktif = null;
+      if(menang){
+        S.duel.menang++;
+        var hadiah = Math.max(600, cpsTotal() * 160);
+        S.kopi += hadiah; S.total += hadiah; S.hTotal += hadiah;
+        S.tiket += 2;
+        suaraEmas();
+        toast("⚔️ Kedai Sebelah menyerah! 🎟️+2 tiket, +" + fmt(hadiah) + " kopi", 3600);
+      }else{
+        var hiburan = Math.round(Math.max(200, cpsTotal() * 40));
+        S.kopi += hiburan; S.total += hiburan; S.hTotal += hiburan;
+        toast("😅 Kalah tipis… Kedai Sebelah traktir " + fmt(hiburan) + " kopi.", 3200);
+      }
+      tambahLoyal(3);
+      tutupModal(); simpan(); renderDuelInfo(); renderTiket(); renderSkor(); cekAch();
+    }
+  });
+
+  /* ================= V5: BURSA KOPI ================= */
+  setInterval(function(){
+    var b = S.bursa;
+    b.harga = Math.max(0.4, Math.min(2.5, b.harga + (Math.random() - 0.48) * 0.22));
+    b.riwayat.push(b.harga);
+    if(b.riwayat.length > 40) b.riwayat.shift();
+    if(!$("pane-menara").hidden) renderBursa();
+  }, 30000);
+  function renderBursa(){
+    var b = S.bursa;
+    $("bursaHarga").innerHTML = b.harga.toFixed(2).replace(".", ",") + "×<small> harga kopi</small>";
+    $("bursaPoin").innerHTML = "poin tersimpan: <b>" + fmt(b.poin) + "</b> · 1 poin = 1 kopi saat ditarik";
+    /* sparkline */
+    var cv = $("bursaCv"), ctx = cv.getContext("2d");
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    if(b.riwayat.length < 2) return;
+    var min = Math.min.apply(null, b.riwayat), max = Math.max.apply(null, b.riwayat);
+    var rng = Math.max(0.01, max - min);
+    ctx.beginPath();
+    b.riwayat.forEach(function(v, i){
+      var x = i / (b.riwayat.length - 1) * (cv.width - 4) + 2;
+      var y = cv.height - 6 - (v - min) / rng * (cv.height - 14);
+      if(i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.strokeStyle = b.riwayat[b.riwayat.length-1] >= b.riwayat[0] ? "#6BCB77" : "#E5645C";
+    ctx.lineWidth = 2; ctx.stroke();
+  }
+  function bursaJual(n){
+    var n = Math.min(n, Math.floor(S.kopi));
+    if(n < 1){ toast("Kopimu belum seberapa untuk dijual."); return; }
+    var b = S.bursa;
+    var poin = Math.round(n * b.harga);
+    S.kopi -= n; b.poin += poin;
+    bunyi(600, 0.08, "sine", 0.06);
+    toast("📈 Jual " + fmt(n) + " kopi @" + b.harga.toFixed(2).replace(".", ",") + "× → " + fmt(poin) + " poin");
+    simpan(); renderBursa(); renderSkor();
+  }
+  $("bJual100").addEventListener("click", function(){ bursaJual(100); });
+  $("bJualAll").addEventListener("click", function(){ bursaJual(1/0); });
+  $("bBeli").addEventListener("click", function(){
+    var b = S.bursa;
+    if(b.poin < 1){ toast("Belum ada poin."); return; }
+    var dapat = Math.round(b.poin / b.harga);
+    S.kopi += dapat; S.total += dapat; S.hTotal += dapat;
+    b.poin = 0;
+    bunyi(800, 0.08, "sine", 0.06);
+    toast("📉 Tarik " + fmt(b.poin === 0 ? dapat : dapat) + " kopi dari bursa @", 2600);
+    toast("📉 Tarik " + fmt(dapat) + " kopi dari bursa @" + b.harga.toFixed(2).replace(".", ",") + "×");
+    simpan(); renderBursa(); renderSkor();
+  });
+
+  /* ================= V5: LATTE ART (Simon) ================= */
+  var LATTE_SIMBOL = ["☕", "🍃", "🕊", "⭐", "💧", "🌸"];
+  $("latteBtn").addEventListener("click", function(){
+    if(Date.now() - S.latte.terakhir < 8*60*1000){
+      toast("🎨 Tanganmu masih tremor — tunggu " + Math.ceil((8*60*1000 - (Date.now() - S.latte.terakhir))/60000) + " mnt lagi.");
+      return;
+    }
+    S.latte.terakhir = Date.now();
+    var ronde = 1, maks = 5, urutan = [];
+    function mulaiRonde(){
+      urutan.push(Math.floor(Math.random() * LATTE_SIMBOL.length));
+      tampilPola();
+    }
+    function tampilPola(){
+      var html = '<div class="evJudul">🎨 Latte Art — Ronde ' + ronde + "/" + maks + "</div>" +
+        '<div class="evTeks">Hafalkan polanya, ulangi setelah lampu mati.</div>' +
+        '<div class="latteGrid">' + LATTE_SIMBOL.map(function(s, i){
+          return '<button type="button" class="latteBtn" id="lb' + i + '">' + s + "</button>";
+        }).join("") + "</div>" +
+        '<div class="latteStat" id="latteStat">perhatikan…</div>';
+      bukaModal(html);
+      var langkah = 0;
+      function nyalain(){
+        if(langkah >= urutan.length){
+          $("latteStat").textContent = "Sekarang ulangi!";
+          gantiFaseInput();
+          return;
+        }
+        var idx = urutan[langkah];
+        var el = $("lb" + idx);
+        el.classList.add("nyala");
+        bunyi(520 + idx * 70, 0.12, "triangle", 0.07);
+        setTimeout(function(){ el.classList.remove("nyala"); langkah++; setTimeout(nyalain, 160); }, 340);
+      }
+      setTimeout(nyalain, 500);
+      var fase = 0;
+      function gantiFaseInput(){
+        LATTE_SIMBOL.forEach(function(s, i){
+          $("lb" + i).addEventListener("click", function klikInput(){
+            if(urutan[fase] === i){
+              fase++;
+              $("lb" + i).classList.add("nyala");
+              setTimeout(function(){ $("lb" + i).classList.remove("nyala"); }, 150);
+              bunyi(620 + i * 60, 0.09, "triangle", 0.06);
+              if(fase === urutan.length){
+                ronde++;
+                if(ronde > maks){ latteMenang(true); }
+                else{ var hadiah = Math.round(150 * playerLv() * ronde); S.kopi += hadiah; S.total += hadiah; S.hTotal += hadiah; $("latteStat").innerHTML = "Ronde bersih! +" + fmt(hadiah) + " kopi"; setTimeout(mulaiRonde, 900); }
+              }
+            }else{
+              $("lb" + i).style.borderColor = "var(--danger)";
+              latteMenang(false);
+            }
+          });
+        });
+      }
+    }
+    function latteMenang(sempurna){
+      if(sempurna){
+        S.tiket += 2;
+        var hadiah = Math.round(1200 * playerLv());
+        S.kopi += hadiah; S.total += hadiah; S.hTotal += hadiah;
+        suaraEmas(); getarArena();
+        toast("🎨 LATTE ART SEMPURNA! 🎟️+2 tiket, +" + fmt(hadiah) + " kopi", 3800);
+        tambahLoyal(5);
+      }else{
+        toast("🎨 Latte-nya miring… coba lagi nanti!", 3000);
+        tambahLoyal(1);
+      }
+      tutupModal(); simpan(); renderTiket(); renderSkor();
+    }
+    mulaiRonde();
+  });
+
+  /* ================= V5: PAPAN AROMA 3×3 ================= */
+  function papanBonus(){
+    var t = 0;
+    var idx = [];
+    S.papan.forEach(function(nama, i){ if(nama) idx.push(i); });
+    idx.forEach(function(i){
+      var nama = S.papan[i];
+      t += bonusBiji(nama, "k") * 0.4 + bonusBiji(nama, "c") * 0.4;
+    });
+    /* kedekatan ortogonal */
+    var PAS = [[0,1],[1,2],[3,4],[4,5],[6,7],[7,8],[0,3],[3,6],[1,4],[4,7],[2,5],[5,8]];
+    PAS.forEach(function(p){
+      var a = S.papan[p[0]], b = S.papan[p[1]];
+      if(!a || !b) return;
+      var ba = bijiCari(a), bb = bijiCari(b);
+      if(!ba || !bb) return;
+      if(ba.tipe === bb.tipe) t += 2;
+      else if(ba.kelas !== bb.kelas) t += 1;
+    });
+    return t;
+  }
+  function renderPapan(){
+    var html = '<div class="evJudul">🧩 Papan Aroma 3×3</div>' +
+      '<div class="evTeks">Taruh biji (maks 5) — dapat 40% bonusnya. Biji bertipe sama bersisian: +2%; beda kelas bersisian: +1%.</div>' +
+      '<div class="papanGrid" id="papanGrid"></div>' +
+      '<div class="papanInfo" id="papanInfo"></div>' +
+      '<div class="mbtns"><button type="button" class="btn small" id="pTutup">Tutup</button></div>';
+    bukaModal(html);
+    var grid = $("papanGrid");
+    S.papan.forEach(function(nama, i){
+      var c = document.createElement("button");
+      c.type = "button";
+      var b = nama ? bijiCari(nama) : null;
+      c.className = "pcell" + (b ? " filled kelas-" + b.kelas : "");
+      if(b) c.style.borderColor = "var(--k" + b.kelas + ")";
+      c.innerHTML = (b ? b.ikon : "＋") + (b ? '<span class="pk">Lv' + (S.beans[nama] ? S.beans[nama].lv : 1) + "</span>" : "");
+      c.addEventListener("click", function(){
+        if(nama){ S.papan[i] = null; }
+        else bukaPapanPilih(i);
+        simpan(); renderPapan();
+      });
+      grid.appendChild(c);
+    });
+    var total = papanBonus();
+    $("papanInfo").innerHTML = "bonus papan saat ini: <b>+" + total.toFixed(1).replace(".", ",") + "%</b> (klik & produksi)";
+    $("pTutup").addEventListener("click", tutupModal);
+  }
+  function bukaPapanPilih(idx){
+    var terpakai = S.papan.filter(Boolean).length;
+    if(terpakai >= 5){ toast("Papan penuh — lepas satu biji dulu."); return; }
+    var owned = Object.keys(S.beans).filter(function(n){ return S.papan.indexOf(n) === -1; });
+    if(!owned.length){ toast("Belum punya biji."); return; }
+    owned.sort(function(a,b){ return (bonusBiji(b,"k")+bonusBiji(b,"c")) - (bonusBiji(a,"k")+bonusBiji(a,"c")); });
+    var html = '<h3 style="margin:0 0 4px">Pilih biji untuk papan</h3><div class="daftarbiji" id="dpP"></div>';
+    $("mBox").innerHTML = html;
+    owned.slice(0, 30).forEach(function(nama){
+      var b = bijiCari(nama);
+      var el = document.createElement("button");
+      el.type = "button"; el.className = "pilihbiji";
+      el.innerHTML = '<span class="pe">' + b.ikon + "</span><span><span class=\"pn\" style=\"color:var(--k" + b.kelas + ')">' + b.nama + "</span><br>" +
+        '<span class="ps">+' + bonusBiji(nama,"k").toFixed(0) + "% klik · +" + bonusBiji(nama,"c").toFixed(0) + "% produksi</span></span>";
+      el.addEventListener("click", function(){
+        S.papan[idx] = nama;
+        simpan(); renderPapan();
+      });
+      $("dpP").appendChild(el);
+    });
+  }
+  $("papanBtn").addEventListener("click", renderPapan);
+
+  /* ================= V5: WISHLIST ================= */
+  function renderWis(){
+    for(var i=0;i<3;i++){
+      var el = $("wis" + i);
+      var nama = S.wishlist[i];
+      var b = nama ? bijiCari(nama) : null;
+      el.textContent = b ? b.ikon : "＋";
+      el.className = "wslot" + (b ? " filled" : "");
+      el.title = b ? b.nama + " (" + b.kelas + ") — klik untuk ganti" : "slot wishlist kosong";
+    }
+  }
+  for(var wi = 0; wi < 3; wi++){
+    (function(idx){
+      $("wis" + idx).addEventListener("click", function(){
+        var owned = BEANS.slice();
+        var html = '<h3 style="margin:0 0 4px">Wishlist slot ' + (idx+1) + "</h3>" +
+          '<div style="color:var(--muted);font-size:11px;margin-bottom:6px">biji incaran — peluang muncul 3× lebih besar</div>' +
+          '<div class="daftarbiji" id="wP"></div>';
+        bukaModal(html);
+        var list = owned.filter(function(b){ return S.wishlist.indexOf(b.nama) === -1; });
+        list.sort(function(a,b){ return ["SS","S","A","B","C","D"].indexOf(a.kelas) - ["SS","S","A","B","C","D"].indexOf(b.kelas); });
+        list.slice(0, 40).forEach(function(b){
+          var el = document.createElement("button");
+          el.type = "button"; el.className = "pilihbiji";
+          el.innerHTML = '<span class="pe">' + b.ikon + "</span><span><span class=\"pn\" style=\"color:var(--k" + b.kelas + ')">' + b.nama + " (" + b.kelas + ")</span></span>";
+          el.addEventListener("click", function(){
+            S.wishlist[idx] = b.nama;
+            simpan(); renderWis(); tutupModal();
+            toast("🎯 " + b.nama + " masuk wishlist — hoki 3× untuknya!");
+          });
+          $("wP").appendChild(el);
+        });
+      });
+    })(wi);
+  }
+
+  /* ================= V5: KARTU LOYALITAS ================= */
+  function loyalPekan(){ return pekanN(); }
+  function xpButuh(tier){ return 40 * (tier + 1); }
+  function tambahLoyal(n){
+    if(!S.loyal) S.loyal = {pekan:0, xp:0, tier:0};
+    if(S.loyal.pekan !== loyalPekan()){ S.loyal.pekan = loyalPekan(); S.loyal.xp = 0; S.loyal.tier = 0; }
+    S.loyal.xp += n;
+    while(S.loyal.tier < 10 && S.loyal.xp >= xpButuh(S.loyal.tier)){
+      S.loyal.xp -= xpButuh(S.loyal.tier);
+      S.loyal.tier++;
+      var hadiah = S.loyal.tier % 2 === 0 ? 1 : 600 * playerLv();
+      if(S.loyal.tier % 2 === 0){ S.tiket += 1; toast("🎁 Kartu Loyalitas Tier " + S.loyal.tier + "! 🎟️+1 tiket", 3200); }
+      else{ S.kopi += hadiah; S.total += hadiah; S.hTotal += hadiah; toast("🎁 Kartu Loyalitas Tier " + S.loyal.tier + "! +" + fmt(hadiah) + " kopi", 3200); }
+      if(S.loyal.tier === 10){ S.tiket += 5; toast("🌟 KARTU LOYALITAS PENUH! 🎟️+5 tiket — sampai jumpa pekan depan!", 4200); }
+      suaraBeli();
+    }
+    renderLoyal();
+  }
+  function renderLoyal(){
+    if(!S.loyal) return;
+    if(S.loyal.pekan !== loyalPekan()){ S.loyal.pekan = loyalPekan(); S.loyal.xp = 0; S.loyal.tier = 0; }
+    $("loyalTier").textContent = "Tier " + S.loyal.tier + "/10";
+    $("loyalFill").style.width = (S.loyal.tier >= 10 ? 100 : S.loyal.xp / xpButuh(S.loyal.tier) * 100) + "%";
+    $("loyalSub").textContent = S.loyal.tier >= 10 ? "pekan ini tuntas! 🌟" :
+      "XP: " + S.loyal.xp + "/" + xpButuh(S.loyal.tier) + " — main aktif (klik/gacha/misi) = XP";
+  }
+
+  /* ================= V5: AFILIASI ================= */
+  var AFILIASI = {
+    klasik:   {ikon:"🏠", nama:"Warung Klasik",   ket:"klik ×2 · produksi −30%"},
+    kekinian: {ikon:"✨", nama:"Kedai Kekinian",   ket:"produksi ×2 · klik −30%"}
+  };
+  function bukaAfiliasi(){
+    var html = '<div class="evJudul">⚔️ Pilih Afiliasi Kedai</div>' +
+      '<div class="evTeks">Berkedudukan sampai prestige berikutnya.</div><div class="mbtns">';
+    for(var k in AFILIASI){
+      var a = AFILIASI[k];
+      html += '<button type="button" class="btn small" id="af' + k + '" style="flex:1;min-width:120px">' +
+        a.ikon + " " + a.nama + "<br><small style='font-weight:600;opacity:.7'>" + a.ket + "</small></button>";
+    }
+    html += "</div>";
+    bukaModal(html);
+    $("afklasik").addEventListener("click", function(){ pilihAfiliasi("klasik"); });
+    $("afkekinian").addEventListener("click", function(){ pilihAfiliasi("kekinian"); });
+  }
+  function pilihAfiliasi(k){
+    S.afiliasi = k;
+    simpan(); tutupModal(); renderAfiliasi(); renderSkor();
+    toast("⚔️ " + AFILIASI[k].ikon + " " + AFILIASI[k].nama + ": " + AFILIASI[k].ket, 3400);
+  }
+  function renderAfiliasi(){
+    var el = $("afChip");
+    if(S.afiliasi){
+      var a = AFILIASI[S.afiliasi];
+      el.hidden = false;
+      el.innerHTML = a.ikon + " " + a.nama;
+      el.title = a.ket + " — berlaku sampai prestige";
+    }else el.hidden = true;
+  }
+  $("afChip").addEventListener("click", function(){
+    toast("Afiliasi dipilih saat prestige berikutnya.");
+  });
+
+  /* ================= POHON PRESTIGE ================= */
 
   /* ================= PENCAPAIAN ================= */
   var ACH = [
@@ -2247,7 +3056,9 @@
   cekGantiHarian();
   bikinLabelRoda();
   renderBanner(); renderTiket(); renderRoda(); renderMisi(true);
-  renderSkills(); gantiNews();
+  renderSkills(); gantiNews(); renderCuaca(); renderWis(); renderAfiliasi();
+  renderLoyal(); renderPesanan(); renderEksp(); renderMenara(); renderDuelInfo();
+  if(S.bursa && !S.bursa.riwayat) { S.bursa.riwayat = []; S.bursa.harga = 1; }
   setInterval(function(){
     cekGantiHarian();
     var cps = cpsTotal();
