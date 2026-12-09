@@ -39,7 +39,7 @@
   html,body{margin:0;padding:0}
   body{
     background:var(--bg); color:var(--text);
-    font:13.5px/1.55 var(--font-ui);
+    font:13px/1.5 var(--font-ui);
     -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
   }
   ::selection{background:var(--accent-soft)}
@@ -51,23 +51,23 @@
   .topbar{
     position:sticky; top:0; z-index:30;
     display:flex; align-items:center; gap:12px; flex-wrap:wrap;
-    padding:10px 22px;
+    padding:8px 16px;
     background:color-mix(in srgb, var(--panel) 84%, transparent);
     backdrop-filter:blur(14px) saturate(150%);
     border-bottom:1px solid var(--border);
   }
-  .brand{display:flex; align-items:center; gap:9px; font-size:15.5px; letter-spacing:-0.02em}
+  .brand{display:flex; align-items:center; gap:8px; font-size:14.5px; letter-spacing:-0.02em}
   a.brand{text-decoration:none; color:inherit; cursor:pointer}
   a.brand:hover .name{color:var(--accent)}
   a.brand:hover .name .accent{color:var(--text)}
-  .brandlogo{width:24px; height:24px; border-radius:6px; flex:none}
+  .brandlogo{width:22px; height:22px; border-radius:6px; flex:none}
   .brand .name{font-weight:800}
   .brand .accent{color:var(--accent)}
   .brand small{font-weight:500; font-size:11.5px; color:var(--muted); letter-spacing:0; margin-left:2px}
   .topbar .spacer{flex:1}
   .iconbtn{
     display:inline-flex; align-items:center; justify-content:center;
-    width:34px; height:34px; border-radius:var(--radius-s);
+    width:32px; height:32px; border-radius:var(--radius-s);
     border:1px solid var(--border); background:var(--panel);
     color:var(--muted); cursor:pointer;
     transition:background var(--dur) var(--ease), color var(--dur) var(--ease), transform 100ms var(--ease);
@@ -78,7 +78,7 @@
   [data-theme="light"] .icoMoon{display:none}
   .histbtn{
     display:inline-flex; align-items:center; gap:7px;
-    height:34px; padding:0 13px; border-radius:var(--radius-s);
+    height:32px; padding:0 12px; border-radius:var(--radius-s);
     border:1px solid var(--border); background:var(--panel);
     color:var(--text); font:600 12.5px var(--font-ui); cursor:pointer;
     transition:background var(--dur) var(--ease), transform 100ms var(--ease);
@@ -90,28 +90,34 @@
 
   /* ---------- Layout ---------- */
   .shell{
-    max-width:1280px; margin:0 auto; padding:20px 22px 60px;
-    display:grid; grid-template-columns:minmax(360px,470px) 1fr; gap:20px;
+    max-width:1200px; margin:0 auto; padding:14px 16px 48px;
+    display:grid; grid-template-columns:minmax(340px,440px) 1fr; gap:16px;
     align-items:start;
   }
   .panel{
     background:var(--panel); border:1px solid var(--border);
-    border-radius:var(--radius); padding:18px;
+    border-radius:var(--radius); padding:14px;
+    box-shadow:0 1px 0 rgba(255,255,255,.04) inset,
+               0 2px 6px rgba(0,0,0,.14),
+               0 16px 32px -18px rgba(0,0,0,.35);
+    animation:panelIn 380ms var(--ease) both;
   }
+  .shell .panel:nth-child(2){animation-delay:70ms}
+  @keyframes panelIn{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
   .panel h2{
-    margin:0 0 14px; font-size:11px; font-weight:700;
+    margin:0 0 12px; font-size:11px; font-weight:700;
     color:var(--muted); letter-spacing:.07em; text-transform:uppercase;
   }
 
   /* ---------- Form ---------- */
-  .field{margin-bottom:14px}
+  .field{margin-bottom:10px}
   .field label{display:block; margin-bottom:6px; font-size:12px; font-weight:600; color:var(--muted)}
   .row{display:flex; gap:10px}
   .row .field{flex:1}
   input[type="text"], input[type="date"], textarea{
     width:100%; background:var(--field); color:var(--text);
     border:1px solid var(--border2); border-radius:var(--radius-s);
-    font:13.5px/1.5 var(--font-ui); padding:9px 11px;
+    font:13px/1.5 var(--font-ui); padding:7px 10px;
     transition:border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
   }
   input:focus, textarea:focus{
@@ -119,8 +125,8 @@
     box-shadow:0 0 0 3px var(--accent-soft);
   }
   textarea{resize:vertical}
-  .hint{font-size:11.5px; color:var(--muted); margin-top:6px; line-height:1.5}
-  .daylabel{font-size:12.5px; color:var(--accent); font-weight:600; margin-top:6px}
+  .hint{font-size:11px; color:var(--muted); margin-top:6px; line-height:1.5}
+  .daylabel{font-size:12px; color:var(--accent); font-weight:600; margin-top:6px}
   .katefield textarea{min-height:64px; font-size:13px}
   .autofill{
     width:100%; margin-top:8px; font-weight:700;
@@ -134,7 +140,7 @@
   .chipname{
     display:inline-flex; align-items:center; gap:4px;
     background:var(--panel2); border:1px solid var(--border2); border-radius:99px;
-    padding:4px 6px 4px 12px; font-size:12.5px; font-weight:600;
+    padding:3px 5px 3px 11px; font-size:12px; font-weight:600;
     animation:chipIn 200ms var(--ease) both;
   }
   @keyframes chipIn{from{opacity:0; transform:scale(0.9)} to{opacity:1; transform:none}}
@@ -145,7 +151,7 @@
   }
   .chipname button:hover{color:var(--danger)}
   .chipname button:focus-visible{outline:2px solid var(--accent); outline-offset:1px}
-  .katefield input{font-size:12.5px}
+  .katefield input{font-size:12px}
   .kathead{display:flex; align-items:center; justify-content:space-between; gap:8px}
   .kathead label{margin-bottom:0}
   .delkat{
@@ -179,13 +185,13 @@
   .btn{
     display:inline-flex; align-items:center; justify-content:center; gap:7px;
     border-radius:var(--radius-s); cursor:pointer; user-select:none;
-    font:600 13px/1 var(--font-ui); letter-spacing:.01em;
-    height:36px; padding:0 16px;
+    font:600 12.5px/1 var(--font-ui); letter-spacing:.01em;
+    height:32px; padding:0 14px;
     border:1px solid var(--border2); background:var(--panel2); color:var(--text);
     transition:background var(--dur) var(--ease), transform 100ms var(--ease),
                border-color var(--dur) var(--ease), filter var(--dur) var(--ease);
   }
-  .btn:hover{border-color:var(--muted)}
+  .btn:hover{border-color:var(--muted); transform:translateY(-1px)}
   .btn:active{transform:scale(0.97)}
   .btn svg{width:15px; height:15px; flex:none}
   .btn.primary{
@@ -194,7 +200,7 @@
                0 6px 14px -8px color-mix(in srgb, var(--accent) 55%, transparent);
   }
   .btn.primary:hover{filter:brightness(1.07)}
-  .btn.small{height:28px; padding:0 12px; font-size:12px}
+  .btn.small{height:26px; padding:0 11px; font-size:11.5px}
   .btn.small svg{width:13px; height:13px}
   .btn.wa{
     background:#25D366; border-color:#1FBE5C; color:#07130B;
@@ -213,9 +219,9 @@
   .previewhead{display:flex; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap}
   .previewhead h2{margin:0; flex:1}
   #preview{
-    flex:1; margin:0; padding:16px;
+    flex:1; margin:0; padding:12px 14px;
     background:var(--field); border:1px solid var(--border); border-radius:var(--radius-s);
-    font:12.5px/1.7 var(--font-mono); white-space:pre-wrap; overflow-wrap:break-word;
+    font:12px/1.62 var(--font-mono); white-space:pre-wrap; overflow-wrap:break-word;
     color:var(--text);
   }
   .copyfallback{position:fixed; left:-9999px; top:0; width:400px; height:300px}
@@ -258,7 +264,7 @@
     transform:translate(-50%,-14px); opacity:0; pointer-events:none;
     background:var(--panel); border:1px solid var(--border2);
     color:var(--text); font:600 13px var(--font-ui);
-    padding:10px 18px; border-radius:var(--radius-s);
+    padding:9px 16px; border-radius:var(--radius-s);
     box-shadow:0 8px 28px rgba(0,0,0,.28);
     transition:transform 200ms var(--ease), opacity 200ms var(--ease);
   }
