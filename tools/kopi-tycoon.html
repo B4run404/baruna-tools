@@ -26,12 +26,14 @@
     --border:#2D2922; --border2:#3C362C;
     --text:#ECE7DC; --muted:#A79D8B;
     --accent:#FF8A3D; --accent-text:#1A1208; --accent-soft:rgba(255,138,61,.13);
+    --danger:#E5645C; --gold:#F5B841;
   }
   [data-theme="light"]{
     --bg:#F2F1ED; --panel:#FFFFFF; --panel2:#FAF9F6; --field:#FFFFFF;
     --border:#E3E0D8; --border2:#CEC9BD;
     --text:#201D17; --muted:#756D5D;
     --accent:#E06A0C; --accent-text:#FFFFFF; --accent-soft:rgba(224,106,12,.11);
+    --danger:#C03A32; --gold:#C9920E;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
@@ -40,16 +42,20 @@
     font:13px/1.5 var(--font-ui);
     -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
     overflow-x:hidden;
+    transition:background 600ms var(--ease);
   }
   ::selection{background:var(--accent-soft)}
   ::-webkit-scrollbar{width:10px; height:10px}
   ::-webkit-scrollbar-thumb{background:var(--border2); border-radius:99px; border:2px solid var(--bg)}
   ::-webkit-scrollbar-track{background:transparent}
 
+  /* fx canvas */
+  #fx{position:fixed; inset:0; z-index:45; pointer-events:none}
+
   /* ---------- Topbar ---------- */
   .topbar{
     position:sticky; top:0; z-index:30;
-    display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
     padding:8px 16px;
     background:color-mix(in srgb, var(--panel) 84%, transparent);
     backdrop-filter:blur(14px) saturate(150%);
@@ -81,18 +87,45 @@
   .btn.small svg{width:13px; height:13px}
   .backbtn{flex:none; text-decoration:none}
   @media (max-width:600px){ .backbtn .backlabel{display:none} }
-  .btn.danger{color:var(--danger, #E5645C)}
+  .btn.danger{color:var(--danger)}
+  .btn.prestige{
+    border-color:color-mix(in srgb, var(--gold) 60%, var(--border2));
+    color:var(--gold); background:color-mix(in srgb, var(--gold) 10%, transparent);
+    font-weight:700; animation:prestigePulse 1.6s ease-in-out infinite;
+  }
+  @keyframes prestigePulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb, var(--gold) 30%, transparent)} 50%{box-shadow:0 0 0 6px transparent}}
 
   /* ---------- Skor ---------- */
   .scorebar{
     max-width:1200px; margin:14px auto 0; padding:0 16px;
-    display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
   }
-  .skor{font:800 34px/1 var(--font-ui); letter-spacing:-0.02em; font-variant-numeric:tabular-nums}
-  .skor .satuan{color:var(--muted); font-size:15px; font-weight:600; margin-left:6px}
+  .skorwrap{display:flex; align-items:baseline; gap:6px}
+  .skor{font:800 36px/1 var(--font-ui); letter-spacing:-0.02em; font-variant-numeric:tabular-nums}
+  .skor .satuan{color:var(--muted); font-size:15px; font-weight:600}
   .cps{color:var(--accent); font-weight:700; font-size:13px}
+  .cps.panas{animation:cpsPanas 600ms ease-in-out infinite alternate}
+  @keyframes cpsPanas{from{transform:scale(1)} to{transform:scale(1.07)}}
+  .frenzybadge{
+    display:none; font:700 11px var(--font-mono); color:var(--gold);
+    border:1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+    padding:3px 10px; border-radius:99px;
+    animation:badgeBlink 800ms steps(2) infinite;
+  }
+  @keyframes badgeBlink{50%{opacity:.35}}
   .klikinfo{color:var(--muted); font-size:11.5px; margin-left:auto}
   @media (max-width:600px){ .klikinfo{display:none} }
+
+  /* combo */
+  .combobar{max-width:1200px; margin:8px auto 0; padding:0 16px; height:22px; position:relative}
+  .combotrack{position:absolute; left:16px; right:16px; top:9px; height:4px; border-radius:99px;
+              background:color-mix(in srgb, var(--accent) 12%, transparent)}
+  .combofill{position:absolute; left:0; top:0; height:100%; width:0%; border-radius:99px;
+             background:var(--accent); transition:width 120ms linear;
+             box-shadow:0 0 12px color-mix(in srgb, var(--accent) 60%, transparent)}
+  .combolabel{position:absolute; right:0; top:-3px; font:700 10px var(--font-mono); color:var(--accent); opacity:0;
+              transition:opacity 200ms}
+  .comboon .combolabel{opacity:1}
 
   /* ---------- Arena ---------- */
   .shell{max-width:1200px; margin:0 auto; padding:14px 16px 60px;
@@ -102,43 +135,73 @@
     padding:14px; position:relative; overflow:hidden;
     box-shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 2px 6px rgba(0,0,0,.14), 0 16px 32px -18px rgba(0,0,0,.35);
     display:flex; flex-direction:column; align-items:center; justify-content:center;
-    min-height:420px;
+    min-height:440px;
+  }
+  .arena::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(420px circle at 50% 42%, var(--accent-soft), transparent 70%);
+    animation:napas 8s ease-in-out infinite;
+  }
+  @keyframes napas{0%,100%{opacity:.55} 50%{opacity:1}}
+  .arena.getar{animation:getar 300ms var(--ease)}
+  @keyframes getar{
+    0%,100%{transform:none} 20%{transform:translate(-4px,2px) rotate(-.4deg)}
+    45%{transform:translate(4px,-2px) rotate(.4deg)} 70%{transform:translate(-2px,1px)}
   }
   .cup{cursor:pointer; user-select:none; -webkit-user-select:none; touch-action:manipulation;
        transition:transform 100ms var(--ease); position:relative; z-index:2}
   .cup:active{transform:scale(0.94) rotate(-1.5deg)}
   .cup.boing{animation:boing 260ms var(--ease)}
-  @keyframes boing{0%{transform:scale(1)} 40%{transform:scale(1.06)} 100%{transform:scale(1)}}
-  .cup svg{display:block; filter:drop-shadow(0 22px 34px rgba(0,0,0,.35)); width:min(260px, 60vw); height:auto}
+  @keyframes boing{0%{transform:scale(1)} 40%{transform:scale(1.07)} 100%{transform:scale(1)}}
+  .cup svg{display:block; width:min(270px,62vw); height:auto;
+           filter:drop-shadow(0 22px 34px rgba(0,0,0,.35))}
+  .cup.panas svg{filter:drop-shadow(0 22px 34px rgba(0,0,0,.35)) drop-shadow(0 0 26px color-mix(in srgb, var(--accent) 45%, transparent))}
   .uap{opacity:0; animation:uapNaik 2.6s ease-in-out infinite}
   .uap:nth-of-type(2){animation-delay:.85s}
   .uap:nth-of-type(3){animation-delay:1.7s}
   @keyframes uapNaik{
     0%{opacity:0; transform:translateY(6px)}
-    35%{opacity:.5}
+    35%{opacity:.55}
     100%{opacity:0; transform:translateY(-26px)}
   }
-  .arena .slogan{margin-top:22px; color:var(--muted); font-size:12px; text-align:center; max-width:300px}
+  .cup.panas .uap{animation-duration:1.2s}
+  .isi{transform-origin:100px 70px}
+  .isi.ciplok{animation:ciplok 340ms var(--ease)}
+  @keyframes ciplok{
+    0%{transform:scale(1,1)} 25%{transform:scale(1.14,.86) translateX(2px)}
+    55%{transform:scale(.92,1.08) translateX(-3px)} 100%{transform:scale(1,1)}
+  }
+  .arena .slogan{margin-top:20px; color:var(--muted); font-size:12px; text-align:center; max-width:300px; z-index:2}
   .popc{
     position:absolute; z-index:5; pointer-events:none;
-    font:800 15px var(--font-ui); color:var(--accent);
+    font:800 16px var(--font-ui); color:var(--accent);
     text-shadow:0 2px 10px rgba(0,0,0,.3);
-    animation:popNaik 850ms var(--ease) forwards;
+    animation:popNaik 900ms var(--ease) forwards;
   }
   @keyframes popNaik{
-    0%{opacity:1; transform:translate(-50%,0) scale(.7)}
-    25%{transform:translate(-50%,-14px) scale(1.15)}
-    100%{opacity:0; transform:translate(-50%,-64px) scale(1)}
+    0%{opacity:1; transform:translate(-50%,0) scale(.6)}
+    25%{transform:translate(-50%,-16px) scale(1.2)}
+    100%{opacity:0; transform:translate(-50%,-72px) scale(1)}
   }
 
   /* ---------- Biji emas ---------- */
   .biji{
     position:fixed; z-index:50; cursor:pointer; border:0; background:none; padding:0;
     animation:bijiMelayang 2.4s ease-in-out infinite alternate;
-    filter:drop-shadow(0 0 14px rgba(255,200,80,.55));
+    filter:drop-shadow(0 0 16px rgba(245,184,65,.6));
   }
   @keyframes bijiMelayang{from{transform:translateY(-8px) rotate(-8deg)} to{transform:translateY(8px) rotate(8deg)}}
-  .biji svg{width:54px; height:54px; display:block}
+  .biji svg{width:58px; height:58px; display:block}
+
+  /* ---------- Frenzy mode ---------- */
+  body.frenzy{--accent:#F5B841; --accent-soft:rgba(245,184,65,.16)}
+  .frenzyhalo{
+    position:fixed; inset:0; z-index:44; pointer-events:none; opacity:0;
+    background:radial-gradient(120% 90% at 50% 0%, rgba(245,184,65,.14), transparent 55%);
+    transition:opacity 500ms var(--ease);
+  }
+  body.frenzy .frenzyhalo{opacity:1}
+  body.frenzy .skor{color:var(--gold)}
 
   /* ---------- Toko ---------- */
   .toko{
@@ -148,13 +211,13 @@
   }
   .toko h2{margin:0 0 10px; font-size:11px; font-weight:700; color:var(--muted);
            letter-spacing:.07em; text-transform:uppercase}
-  .daftar{display:flex; flex-direction:column; gap:7px; max-height:52vh; overflow-y:auto; padding-right:4px}
+  .daftar{display:flex; flex-direction:column; gap:7px; max-height:46vh; overflow-y:auto; padding-right:4px}
   .item{
     display:flex; align-items:center; gap:10px;
     background:var(--field); border:1px solid var(--border); border-radius:var(--radius-s);
     padding:9px 11px; cursor:pointer; text-align:left;
     transition:border-color var(--dur) var(--ease), background var(--dur) var(--ease), transform 100ms var(--ease), opacity var(--dur) var(--ease);
-    width:100%; color:var(--text); font-family:var(--font-ui);
+    width:100%; color:var(--text); font-family:var(--font-ui); position:relative;
   }
   .item:hover{border-color:var(--accent)}
   .item:active{transform:scale(0.98)}
@@ -162,13 +225,33 @@
   .item.miskin:hover{border-color:var(--border)}
   .item.miskin:active{transform:none}
   .item .ikon{font-size:20px; width:28px; text-align:center; flex:none}
-  .item .isi{flex:1; min-width:0}
+  .item .isi2{flex:1; min-width:0}
   .item .judul{display:flex; align-items:baseline; gap:7px; flex-wrap:wrap}
   .item .judul b{font-size:12.5px; letter-spacing:-0.01em}
   .item .judul .punya{color:var(--accent); font:700 11px var(--font-mono)}
   .item .harga{font:600 11px var(--font-mono); color:var(--muted); margin-top:2px}
   .item .lucu{color:var(--muted); font-size:10.5px; margin-top:3px; line-height:1.45}
-  .item.soldout{opacity:.35; cursor:default}
+
+  /* Pencapaian */
+  .achpanel{margin-top:14px}
+  .achpanel summary{
+    cursor:pointer; color:var(--muted); font-size:11px; font-weight:700;
+    letter-spacing:.07em; text-transform:uppercase; list-style:none;
+    display:flex; align-items:center; gap:8px;
+  }
+  .achpanel summary::-webkit-details-marker{display:none}
+  .achpanel summary::before{content:"▸"; transition:transform var(--dur) var(--ease)}
+  .achpanel[open] summary::before{transform:rotate(90deg)}
+  .achgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:7px; margin-top:10px}
+  .ach{
+    border:1px solid var(--border); border-radius:var(--radius-s);
+    background:var(--field); padding:8px 10px;
+    display:flex; gap:8px; align-items:center; min-height:52px;
+  }
+  .ach.locked{opacity:.38; filter:grayscale(1)}
+  .ach .aikon{font-size:17px}
+  .ach b{display:block; font-size:11px; letter-spacing:-0.01em}
+  .ach span{display:block; font-size:9.5px; color:var(--muted); line-height:1.4; margin-top:2px}
 
   /* ---------- Toast ---------- */
   #toast{
@@ -185,12 +268,12 @@
 
   @media (max-width:880px){
     .shell{grid-template-columns:1fr}
-    .arena{min-height:340px}
+    .arena{min-height:360px}
   }
   @media (prefers-reduced-motion: reduce){
     *, *::before, *::after{
-      transition-duration:0.01ms !important; animation-duration:0.01ms !important; animation-delay:0ms !important;
-      animation-iteration-count:1 !important;
+      transition-duration:0.01ms !important; animation-duration:0.01ms !important;
+      animation-delay:0ms !important; animation-iteration-count:1 !important;
     }
   }
 </style>
@@ -208,6 +291,8 @@
     <small>mode: santai</small>
   </a>
   <div class="spacer"></div>
+  <button type="button" class="btn small" id="soundBtn" title="Suara nyala/mati">🔊</button>
+  <button type="button" class="btn small prestige" id="prestigeBtn" hidden></button>
   <button type="button" class="btn small danger" id="resetBtn" title="Mulai kerajaan kopi dari nol">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M6 6l1 14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-14"/></svg>
     Ulang
@@ -215,36 +300,50 @@
 </header>
 
 <div class="scorebar">
-  <div class="skor"><span id="skor">0</span><span class="satuan">kopi</span></div>
+  <div class="skorwrap"><span class="skor" id="skor">0</span><span class="skor satuan">kopi</span></div>
   <div class="cps" id="cps"></div>
+  <span class="frenzybadge" id="frenzyBadge">🔥 GILA KOPI ×7 — <span id="frenzyDetik">0</span>d</span>
   <div class="klikinfo" id="klikinfo"></div>
+</div>
+<div class="combobar" id="comboBar">
+  <div class="combotrack"><div class="combofill" id="comboFill"></div></div>
+  <span class="combolabel" id="comboLabel">combo ×1,0</span>
 </div>
 
 <main class="shell">
-  <section class="arena" aria-label="Area klik kopi">
+  <section class="arena" id="arena" aria-label="Area klik kopi">
     <div class="cup" id="cup" role="button" aria-label="Klik untuk membuat kopi" tabindex="0">
-      <svg viewBox="0 0 200 190" aria-hidden="true">
-        <path class="uap" d="M78 44 q-8 -14 2 -26 q9 -11 1 -22" fill="none" stroke="var(--muted)" stroke-width="5" stroke-linecap="round"/>
-        <path class="uap" d="M100 40 q-9 -15 1 -27 q9 -11 2 -21" fill="none" stroke="var(--muted)" stroke-width="5" stroke-linecap="round"/>
-        <path class="uap" d="M122 44 q-8 -14 2 -26 q9 -11 1 -22" fill="none" stroke="var(--muted)" stroke-width="5" stroke-linecap="round"/>
-        <path d="M42 70 h116 v58 a34 34 0 0 1 -34 34 h-48 a34 34 0 0 1 -34 -34 z" fill="var(--accent)"/>
-        <path d="M158 84 h12 a20 20 0 0 1 0 40 h-14" fill="none" stroke="var(--accent)" stroke-width="11" stroke-linecap="round"/>
-        <ellipse cx="100" cy="70" rx="58" ry="12" fill="color-mix(in srgb, var(--accent) 80%, #fff)"/>
-        <ellipse cx="100" cy="70" rx="44" ry="8" fill="#3A2410"/>
-        <ellipse cx="86" cy="68" rx="14" ry="3.4" fill="#7A4A22" opacity=".85"/>
-        <ellipse cx="112" cy="72" rx="10" ry="2.6" fill="#7A4A22" opacity=".7"/>
-        <path d="M84 178 q16 8 32 0" fill="none" stroke="var(--muted)" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <path class="uap" d="M78 48 q-8 -14 2 -26 q9 -11 1 -22" fill="none" stroke="var(--muted)" stroke-width="5" stroke-linecap="round"/>
+        <path class="uap" d="M100 44 q-9 -15 1 -27 q9 -11 2 -21" fill="none" stroke="var(--muted)" stroke-width="5" stroke-linecap="round"/>
+        <path class="uap" d="M122 48 q-8 -14 2 -26 q9 -11 1 -22" fill="none" stroke="var(--muted)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M42 74 h116 v58 a34 34 0 0 1 -34 34 h-48 a34 34 0 0 1 -34 -34 z" fill="var(--accent)"/>
+        <path d="M158 88 h12 a20 20 0 0 1 0 40 h-14" fill="none" stroke="var(--accent)" stroke-width="11" stroke-linecap="round"/>
+        <ellipse cx="100" cy="74" rx="58" ry="12" fill="color-mix(in srgb, var(--accent) 80%, #fff)"/>
+        <g class="isi" id="isi">
+          <ellipse cx="100" cy="74" rx="44" ry="8" fill="#3A2410"/>
+          <ellipse cx="86" cy="72" rx="14" ry="3.4" fill="#7A4A22" opacity=".85"/>
+          <ellipse cx="112" cy="76" rx="10" ry="2.6" fill="#7A4A22" opacity=".7"/>
+        </g>
+        <path d="M84 182 q16 8 32 0" fill="none" stroke="var(--muted)" stroke-width="4" stroke-linecap="round" opacity=".5"/>
       </svg>
     </div>
-    <div class="slogan" id="slogan">Klik kopinya. Bangun kerajaannya.<br>Laporan boleh menunggu.</div>
+    <div class="slogan" id="slogan">Klik kopinya. Bangun kerajaannya.<br>Combo panas = kopi panas.</div>
   </section>
 
   <section class="toko" aria-label="Toko penghasil kopi">
     <h2>Perluasan kedai</h2>
     <div class="daftar" id="tokoList"></div>
+
+    <details class="achpanel" id="achPanel">
+      <summary>Pencapaian — <span id="achCount">0</span> medali</summary>
+      <div class="achgrid" id="achGrid"></div>
+    </details>
   </section>
 </main>
 
+<canvas id="fx"></canvas>
+<div class="frenzyhalo"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -252,27 +351,27 @@
   "use strict";
   var $ = function(id){ return document.getElementById(id); };
   var SAVE_KEY = "kt.save";
+  var SUNYI = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- Data ---------- */
+  /* ================= DATA ================= */
   var GENS = [
-    {id:"sachet",  ikon:"🥤", nama:"Kopi Sachet",                harga:15,     cps:0.1,    lucu:"Seleranya nanggung, kenikmatannya instan."},
-    {id:"termos",  ikon:"🧴", nama:"Termos Kantin",             harga:100,    cps:1,      lucu:"Isi ulang gratis. Antre dulu."},
-    {id:"mbak",    ikon:"👩‍🍳", nama:"Mbak Penjual Kopi",        harga:1100,   cps:8,      lucu:"Sudah hafal pesenanmu tanpa nanya."},
-    {id:"espresso",ikon:"⚙️", nama:"Mesin Espresso",            harga:12e3,   cps:47,     lucu:"Berdesis padahal nggak dipakai."},
-    {id:"barista", ikon:"👨‍🍳", nama:"Barista Pusing",           harga:130e3,  cps:260,    lucu:"Latte art-nya bentuk gelombang stres."},
-    {id:"kedai",   ikon:"🏪", nama:"Kedai Kekinian",            harga:1.4e6,  cps:1400,   lucu:"Menu namanya satu paragraf."},
-    {id:"roast",   ikon:"🔥", nama:"Roastery Sendiri",          harga:20e6,   cps:7800,   lucu:"Aromanya bikin tetangga ikut resign."},
-    {id:"kebun",   ikon:"🌱", nama:"Plantasi Kopi",             harga:330e6,  cps:44e3,   lucu:"Pohonnya dirawat, bukan ditebang."},
-    {id:"luwak",   ikon:"🐈", nama:"Kopi Luwak Legal",          harga:5.1e9,  cps:260e3,  lucu:"Bersertifikat. Satwanya bahagia."},
-    {id:"imperium",ikon:"🏛️", nama:"Imperium Kopi Nasional",    harga:75e9,   cps:1.6e6,  lucu:"Ibu kota pindah ke kedaimu. (hiperbola)"}
+    {id:"sachet",  ikon:"🥤", nama:"Kopi Sachet",          harga:15,    cps:0.1,   lucu:"Seleranya nanggung, kenikmatannya instan."},
+    {id:"termos",  ikon:"🧴", nama:"Termos Kantin",        harga:100,   cps:1,     lucu:"Isi ulang gratis. Antre dulu."},
+    {id:"mbak",    ikon:"👩‍🍳", nama:"Mbak Penjual Kopi", harga:1100,  cps:8,     lucu:"Sudah hafal pesenanmu tanpa nanya."},
+    {id:"espresso",ikon:"⚙️", nama:"Mesin Espresso",      harga:12e3,  cps:47,    lucu:"Berdesis padahal nggak dipakai."},
+    {id:"barista", ikon:"👨‍🍳", nama:"Barista Pusing",     harga:130e3, cps:260,   lucu:"Latte art-nya bentuk gelombang stres."},
+    {id:"kedai",   ikon:"🏪", nama:"Kedai Kekinian",      harga:1.4e6, cps:1400,  lucu:"Menu namanya satu paragraf."},
+    {id:"roast",   ikon:"🔥", nama:"Roastery Sendiri",    harga:20e6,  cps:7800,  lucu:"Aromanya bikin tetangga ikut resign."},
+    {id:"kebun",   ikon:"🌱", nama:"Plantasi Kopi",       harga:330e6, cps:44e3,  lucu:"Pohonnya dirawat, bukan ditebang."},
+    {id:"luwak",   ikon:"🐈", nama:"Kopi Luwak Legal",    harga:5.1e9, cps:260e3, lucu:"Bersertifikat. Satwanya bahagia."},
+    {id:"imperium",ikon:"🏛️", nama:"Imperium Kopi Nasional", harga:75e9, cps:1.6e6, lucu:"Ibu kota pindah ke kedaimu. (hiperbola)"}
   ];
   var UPG = [
-    {id:"u1", ikon:"🥄", nama:"Sendok Kayu Resmi",  harga:300,   efek:"+2 kopi per klik", klik:2,  lucu:"Peninggalan mbah. Magisnya asli."},
-    {id:"u2", ikon:"🎯", nama:"Teknik Jempol",      harga:9e3,   efek:"+8 kopi per klik", klik:8,  lucu:"Jempolmu kini sertifikat BNSP."},
-    {id:"u3", ikon:"💪", nama:"Pergelangan Hebat", harga:220e3, efek:"+60 kopi per klik", klik:60, lucu:"Bekal dari voli tiap sore."},
-    {id:"u4", ikon:"🧿", nama:"Gelagat Kopi Anget", harga:5e6,   efek:"+500 kopi per klik", klik:500, lucu:"Semua yang kamu sentuh jadi ngopi."}
+    {id:"u1", ikon:"🥄", nama:"Sendok Kayu Resmi",   harga:300,   klik:2,   lucu:"Peninggalan mbah. Magisnya asli."},
+    {id:"u2", ikon:"🎯", nama:"Teknik Jempol",       harga:9e3,   klik:8,   lucu:"Jempolmu kini sertifikat BNSP."},
+    {id:"u3", ikon:"💪", nama:"Pergelangan Hebat",   harga:220e3, klik:60,  lucu:"Bekal dari voli tiap sore."},
+    {id:"u4", ikon:"🧿", nama:"Gelagat Kopi Anget",  harga:5e6,   klik:500, lucu:"Semua yang kamu sentuh jadi ngopi."}
   ];
-  var UPG_TERBELI = [];
   var MILESTONE = [
     [100, "Rasa kopi mulai terasa sampai kantin."],
     [1e3, "Kamu resmi penyumbang ngopi kantor."],
@@ -284,233 +383,483 @@
     [1e9, "Walikota minta ucapan tidur dari merekmu."],
     [10e9, "Sekarang kopi yang minum kamu. Salam."]
   ];
-  var SLOGAN_KLIK = [
-    "Seduuuh.", "Tetes ke-98 masih enak.", "Kopi ketiga… oke, keempat.",
-    "Klik lagi, jangan malu-malu.", "Ini baru pemula.", "Rehat sejenak? Nggak. Klik.",
-    "Cek jari: masih ada? Klik.", "Produktivitas versi santai.",
-    "Sambil menunggu laporan kekirim…", "Kopimu, kerajaanmu."
+  var ACH = [
+    {id:"klik1",   ikon:"💧", n:"Tetes Pertama",      d:"Klik kopi pertamamu",                 c:function(){return S.klik>=1;}},
+    {id:"klik100", ikon:"👍", n:"Jempol Ikut Kerja", d:"100 klik",                            c:function(){return S.klik>=100;}},
+    {id:"klik999", ikon:"🦴", n:"Jempol Keseleo",    d:"1.000 klik. Sisihkan waktu pemanasan.",c:function(){return S.klik>=1000;}},
+    {id:"gen3",    ikon:"🛒", n:"Pemborong Kecil",    d:"Punya 3 jenis perluasan",             c:function(){return jenisGen()>=3;}},
+    {id:"gen5",    ikon:"🏬", n:"Pengusaha Sibuk",    d:"Punya 5 jenis perluasan",             c:function(){return jenisGen()>=5;}},
+    {id:"gen10",   ikon:"👑", n:"Konglomerasi Kopi", d:"Semua perluasan aktif",               c:function(){return jenisGen()>=10;}},
+    {id:"t1e3",    ikon:"☕", n:"Kilo Kopi",          d:"Total 1.000 kopi",                    c:function(){return S.total>=1e3;}},
+    {id:"t1e6",    ikon:"🌟", n:"Sejuta Rasa",        d:"Total 1 juta kopi",                    c:function(){return S.total>=1e6;}},
+    {id:"t1e9",    ikon:"💎", n:"Kopi Miliuner",      d:"Total 1 miliar kopi",                 c:function(){return S.total>=1e9;}},
+    {id:"t1e12",   ikon:"🌌", n:"Kopi Triliuner",     d:"Total 1 triliun kopi",                c:function(){return S.total>=1e12;}},
+    {id:"cps1e3",  ikon:"⚙", n:"Mesin Berdengung",   d:"1.000 kopi/detik",                    c:function(){return cpsTotal()>=1000;}},
+    {id:"upgAll",  ikon:"🦾", n:"Tangan Besi",         d:"Semua upgrade klik",                  c:function(){return UPG_TERBELI.length>=UPG.length;}},
+    {id:"emas",    ikon:"✨", n:"Keberuntungan Klasik",d:"Dapat biji emas",                     c:function(){return S.emas>=1;}},
+    {id:"frenzy",  ikon:"🔥", n:"GILA KOPI!",         d:"Rasakan frenzy ×7",                    c:function(){return S.frenzy>=1;}},
+    {id:"combo20", ikon:"⚡", n:"Combo Panas",        d:"Combo mencapai ×20",                  c:function(){return S.comboMax>=20;}},
+    {id:"prest",   ikon:"🌱", n:"Lahir Kembali", d:"Prestige pertama",               c:function(){return S.prestige>=1;}}
   ];
 
-  /* ---------- State ---------- */
-  var S = null;
+  var SLOGAN_KLIK = [
+    "Seduuuh.", "Tetes ke-98 masih enak.", "Kopi ketiga… oke, keempat.",
+    "Klik lagi, jangan malu-malu.", "Combo naik, kopimu ikut naik.",
+    "Klik cepat! Kopi nggak nunggu.", "Sambil menunggu laporan kekirim…",
+    "Kopimu, kerajaanmu.", "Cubitan biji terbaik.", "Ritme jempol, irama kopi."
+  ];
+
+  /* ================= STATE ================= */
+  var UPG_TERBELI = [];
   function stateBaru(){
-    return { kopi:0, total:0, klik:0, klikPoin:1, punya:{}, mst:0, lastSeen:Date.now() };
+    return { kopi:0, total:0, klik:0, klikPoin:1, punya:{}, mst:0,
+             biji:0, prestige:0, emas:0, frenzy:0, comboMax:0,
+             ach:[], suara:true, lastSeen:Date.now() };
   }
   function muat(){
     try{
       var raw = localStorage.getItem(SAVE_KEY);
       if(!raw) return stateBaru();
-      var d = JSON.parse(raw);
-      var base = stateBaru();
+      var d = JSON.parse(raw), base = stateBaru();
       for(var k in base) if(!(k in d)) d[k] = base[k];
       return d;
     }catch(e){ return stateBaru(); }
   }
   function simpan(){ S.lastSeen = Date.now(); try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }catch(e){} }
-  S = muat();
+  var S = muat();
+  try{ UPG_TERBELI = JSON.parse(localStorage.getItem("kt.upg") || "[]"); }catch(e){ UPG_TERBELI = []; }
 
-  /* ---------- Format angka ---------- */
+  /* ================= FORMAT ================= */
   function fmt(n){
     if(n > 0 && n < 1) return n.toFixed(1).replace(".", ",");
     n = Math.floor(n);
     if(n < 1000) return "" + n;
     var u = n >= 1e12 ? [1e12,"T"] : n >= 1e9 ? [1e9,"M"] : n >= 1e6 ? [1e6,"jt"] : [1e3,"rb"];
     var v = n / u[0];
-    var s = (v >= 100 || v === Math.floor(v)) ? "" + Math.floor(v)
-            : ("" + v.toFixed(1)).replace(".", ",");
+    var s = (v >= 100 || v === Math.floor(v)) ? "" + Math.floor(v) : ("" + v.toFixed(1)).replace(".", ",");
     return s + " " + u[1];
   }
 
-  /* ---------- Ekonomi ---------- */
+  /* ================= EKONOMI ================= */
+  function jenisGen(){ var n=0; GENS.forEach(function(g){ if((S.punya[g.id]||0)>0) n++; }); return n; }
   function hargaGen(g){ return Math.ceil(g.harga * Math.pow(1.15, S.punya[g.id] || 0)); }
+  function frenzyAktif(){ return Date.now() < (S.frenzyUntil||0); }
   function cpsTotal(){
     var t = 0;
     GENS.forEach(function(g){ t += (S.punya[g.id] || 0) * g.cps; });
-    return t;
+    var m = 1 + S.biji * 0.02;
+    if(frenzyAktif()) m *= 7;
+    return t * m;
   }
-  function klikTotal(){ return S.klikPoin; }
+  function klikTotal(){
+    var m = 1 + S.biji * 0.02;
+    return S.klikPoin * m * comboMult();
+  }
+  function bijiPrestige(){ return Math.floor(S.total / 1e6); }
 
-  /* ---------- Toast ---------- */
+  /* ================= TOAST ================= */
   var toastTimer = null;
-  function toast(msg){
+  function toast(msg, lama){
     var t = $("toast");
     t.textContent = msg;
     t.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, lama || 2600);
   }
 
-  /* ---------- Offline progress ---------- */
-  (function(){
-    var lama = (Date.now() - (S.lastSeen || Date.now())) / 1000;
-    var cps = cpsTotal();
-    if(lama > 60 && cps > 0){
-      var dapat = cps * lama * 0.5;
-      S.kopi += dapat; S.total += dapat;
-      setTimeout(function(){ toast("Sementara kamu perang kerja, kedai jalan terus: +" + fmt(dapat) + " kopi ☕"); }, 600);
-    }
-  })();
+  /* ================= SUARA (WebAudio) ================= */
+  var AC = null;
+  function ac(){
+    if(!S.suara) return null;
+    try{ if(!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); return AC; }
+    catch(e){ return null; }
+  }
+  function bunyi(freq, dur, tipe, vol){
+    var a = ac(); if(!a) return;
+    var o = a.createOscillator(), g = a.createGain();
+    o.type = tipe || "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol || 0.12, a.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, a.currentTime + (dur || 0.12));
+    o.connect(g); g.connect(a.destination);
+    o.start(); o.stop(a.currentTime + (dur || 0.12) + 0.02);
+  }
+  function suaraKlik(){
+    var naik = Math.min(combo, 30) * 14;
+    bunyi(340 + naik, 0.09, "triangle", 0.09);
+  }
+  function suaraBeli(){ bunyi(520, 0.1, "sine", 0.1); setTimeout(function(){ bunyi(780, 0.14, "sine", 0.1); }, 70); }
+  function suaraEmas(){ [660,880,990,1320].forEach(function(f,i){ setTimeout(function(){ bunyi(f, 0.16, "triangle", 0.09); }, i*90); }); }
 
-  /* ---------- Pop teks ---------- */
+  /* ================= PARTIKEL CANVAS ================= */
+  var fx = $("fx"), fctx = fx.getContext("2d");
+  function resizeFx(){ fx.width = innerWidth * devicePixelRatio; fx.height = innerHeight * devicePixelRatio; fctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); }
+  resizeFx(); addEventListener("resize", resizeFx);
+  var P = [];
+  function partikel(o){ if(SUNYI && !o.paksa) return; P.push(o); }
+  function ledakKlik(x, y, n){
+    for(var i=0;i<(n||10);i++){
+      var a = Math.random()*Math.PI*2, sp = 1.5 + Math.random()*4;
+      partikel({ x:x, y:y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp - 2,
+                 g:0.12, life:1, decay:0.02 + Math.random()*0.02,
+                 size:3 + Math.random()*4, jenis:"biji",
+                 rot:Math.random()*6, vr:(Math.random()-0.5)*0.3,
+                 warna: Math.random()<0.35 ? "#F5B841" : "#FF8A3D" });
+    }
+  }
+  function ledakEmas(x, y){
+    for(var i=0;i<34;i++){
+      var a = Math.random()*Math.PI*2, sp = 2 + Math.random()*6;
+      partikel({ x:x, y:y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp - 1,
+                 g:0.05, life:1, decay:0.012, size:2.5 + Math.random()*4,
+                 jenis:"kilau", warna:"#F5B841", paksa:true });
+    }
+  }
+  function uapAmbien(){
+    if(SUNYI || document.hidden) return;
+    var cup = document.getElementById("cup").getBoundingClientRect();
+    partikel({
+      x: cup.left + cup.width * (0.32 + Math.random()*0.36),
+      y: cup.top + cup.height * 0.3,
+      vx:(Math.random()-0.5)*0.3, vy:-0.4 - Math.random()*0.5,
+      g:-0.002, life:0.75, decay:0.006, size:5+Math.random()*8, jenis:"uap"
+    });
+  }
+  setInterval(uapAmbien, 260);
+  function cupPusat(){
+    var r = document.getElementById("cup").getBoundingClientRect();
+    return { x: r.left + r.width/2, y: r.top + r.height/2, r: r.width/2 };
+  }
+  function loopFx(){
+    fctx.clearRect(0, 0, innerWidth, innerHeight);
+    /* orbit biji = jumlah jenis perluasan */
+    var c = cupPusat(), jenis = jenisGen();
+    if(jenis > 0 && !SUNYI){
+      var t = Date.now()/1000;
+      for(var i=0;i<jenis;i++){
+        var ang = t*0.7 + i * (Math.PI*2/jenis);
+        var rad = c.r + 34 + Math.sin(t*2+i)*6;
+        var ox = c.x + Math.cos(ang)*rad*1.06, oy = c.y + Math.sin(ang)*rad*0.62;
+        fctx.save(); fctx.translate(ox, oy); fctx.rotate(ang + Math.PI/2);
+        fctx.fillStyle = "rgba(255,138,61,.8)";
+        fctx.beginPath(); fctx.ellipse(0,0, 4.6, 7, 0, 0, Math.PI*2); fctx.fill();
+        fctx.strokeStyle = "rgba(20,18,16,.5)"; fctx.lineWidth = 1.4;
+        fctx.beginPath(); fctx.moveTo(0,-6); fctx.quadraticCurveTo(3,0,0,6); fctx.stroke();
+        fctx.restore();
+      }
+    }
+    for(var j = P.length-1; j >= 0; j--){
+      var p = P[j];
+      p.x += p.vx; p.y += p.vy; p.vy += (p.g||0);
+      if(p.vr) p.rot += p.vr;
+      p.life -= p.decay;
+      if(p.life <= 0){ P.splice(j,1); continue; }
+      fctx.globalAlpha = Math.max(p.life, 0);
+      if(p.jenis === "biji"){
+        fctx.save(); fctx.translate(p.x, p.y); fctx.rotate(p.rot);
+        fctx.fillStyle = p.warna;
+        fctx.beginPath(); fctx.ellipse(0,0, p.size, p.size*1.5, 0, 0, Math.PI*2); fctx.fill();
+        fctx.strokeStyle = "rgba(26,18,8,.55)"; fctx.lineWidth = 1.2;
+        fctx.beginPath(); fctx.moveTo(0,-p.size*1.3); fctx.quadraticCurveTo(p.size*0.6,0,0,p.size*1.3); fctx.stroke();
+        fctx.restore();
+      }else if(p.jenis === "kilau"){
+        fctx.fillStyle = p.warna;
+        fctx.beginPath(); fctx.arc(p.x, p.y, p.size*p.life, 0, Math.PI*2); fctx.fill();
+      }else{
+        fctx.fillStyle = "rgba(167,157,139," + (0.16*p.life) + ")";
+        fctx.beginPath(); fctx.arc(p.x, p.y, p.size*(1.6-p.life), 0, Math.PI*2); fctx.fill();
+      }
+    }
+    fctx.globalAlpha = 1;
+    requestAnimationFrame(loopFx);
+  }
+  if(!SUNYI) requestAnimationFrame(loopFx);
+
+  /* ================= COMBO ================= */
+  var combo = 0, comboTimer = null;
+  function comboMult(){ return 1 + Math.min(combo, 50) * 0.02; }
+  function comboNaik(){
+    combo++;
+    if(combo > S.comboMax) S.comboMax = combo;
+    clearTimeout(comboTimer);
+    comboTimer = setTimeout(function(){ combo = 0; jujur(); }, 2200);
+    var pct = Math.min(combo, 50) * 2;
+    $("comboFill").style.width = pct + "%";
+    $("comboLabel").textContent = "combo ×" + comboMult().toFixed(2).replace(".", ",") + " (" + combo + ")";
+    $("comboBar").classList.add("comboon");
+    $("cup").classList.toggle("panas", combo >= 15);
+    if(combo === 20) toast("⚡ Combo panas! Kopimu menyala.");
+  }
+  function comboTurun(){ combo = 0; jujur(); }
+
+  /* ================= KLIK ================= */
   function pop(x, y, teks){
+    var arena = $("arena").getBoundingClientRect();
     var el = document.createElement("span");
     el.className = "popc";
     el.textContent = teks;
-    el.style.left = x + "px";
-    el.style.top = y + "px";
-    document.querySelector(".arena").appendChild(el);
-    setTimeout(function(){ el.remove(); }, 900);
+    el.style.left = (x - arena.left) + "px";
+    el.style.top = (y - arena.top) - 30 + "px";
+    $("arena").appendChild(el);
+    setTimeout(function(){ el.remove(); }, 950);
   }
-
-  /* ---------- Klik kopi ---------- */
-  var cup = $("cup");
   function klikKopi(x, y){
     var dpt = klikTotal();
     S.kopi += dpt; S.total += dpt; S.klik++;
-    var r = cup.getBoundingClientRect();
-    var arena = document.querySelector(".arena").getBoundingClientRect();
-    pop(x - arena.left, y - arena.top - r.height * 0.15, "+" + fmt(dpt));
+    comboNaik();
+    pop(x, y, "+" + fmt(dpt));
+    ledakKlik(x, y, 8);
+    suaraKlik();
+    var cup = $("cup");
     cup.classList.remove("boing"); void cup.offsetWidth; cup.classList.add("boing");
+    var isi = $("isi");
+    isi.classList.remove("ciplok"); void isi.getBoundingClientRect(); isi.classList.add("ciplok");
     renderSkor();
-    if(S.klik % 37 === 0) toast("“" + SLOGAN_KLIK[(S.klik / 37) % SLOGAN_KLIK.length | 0] + "”");
+    if(S.klik % 37 === 0) toast("“" + SLOGAN_KLIK[(S.klik/37|0) % SLOGAN_KLIK.length] + "”");
+    cekAch();
   }
-  cup.addEventListener("pointerdown", function(e){ klikKopi(e.clientX, e.clientY); });
-  cup.addEventListener("keydown", function(e){
+  $("cup").addEventListener("pointerdown", function(e){ klikKopi(e.clientX, e.clientY); });
+  $("cup").addEventListener("keydown", function(e){
     if(e.key === "Enter" || e.key === " "){
       e.preventDefault();
-      var r = cup.getBoundingClientRect();
+      var r = $("cup").getBoundingClientRect();
       klikKopi(r.left + r.width/2, r.top + r.height/2);
     }
   });
 
-  /* ---------- Toko ---------- */
+  /* ================= TOKO ================= */
   function renderToko(){
     var wrap = $("tokoList");
     wrap.innerHTML = "";
     UPG.forEach(function(u){
       if(UPG_TERBELI.indexOf(u.id) !== -1) return;
       var b = document.createElement("button");
-      b.type = "button"; b.className = "item";
+      b.type = "button"; b.className = "item"; b.dataset.upg = u.harga;
       b.innerHTML =
         '<span class="ikon">' + u.ikon + "</span>" +
-        '<span class="isi"><span class="judul"><b>' + u.nama + "</b></span>" +
-        '<span class="harga">' + u.efek + " — " + fmt(u.harga) + " kopi</span>" +
+        '<span class="isi2"><span class="judul"><b>' + u.nama + "</b></span>" +
+        '<span class="harga">+' + fmt(u.klik) + " per klik — " + fmt(u.harga) + " kopi</span>" +
         '<span class="lucu">' + u.lucu + "</span></span>";
-      b.dataset.upg = u.harga;
       b.addEventListener("click", function(){ beliUpgrade(u, b); });
       wrap.appendChild(b);
     });
     GENS.forEach(function(g){
       var n = S.punya[g.id] || 0;
       var b = document.createElement("button");
-      b.type = "button"; b.className = "item";
-      b.dataset.gen = g.id;
+      b.type = "button"; b.className = "item"; b.dataset.gen = g.id;
       b.innerHTML =
         '<span class="ikon">' + g.ikon + "</span>" +
-        '<span class="isi"><span class="judul"><b>' + g.nama + "</b>" +
+        '<span class="isi2"><span class="judul"><b>' + g.nama + "</b>" +
         (n ? '<span class="punya">×' + n + "</span>" : "") + "</span>" +
         '<span class="harga">+' + fmt(g.cps) + "/dtk — " + fmt(hargaGen(g)) + " kopi</span>" +
         '<span class="lucu">' + g.lucu + "</span></span>";
-      b.addEventListener("click", function(){ beliGen(g, b); });
+      b.addEventListener("click", function(e){ beliGen(g, b, e); });
       wrap.appendChild(b);
     });
     segarkanToko();
   }
   function segarkanToko(){
     Array.prototype.forEach.call(document.querySelectorAll(".item"), function(b){
-      if(!b.dataset.gen) return;
-      var g = null;
-      GENS.forEach(function(x){ if(x.id === b.dataset.gen) g = x; });
-      if(g) b.classList.toggle("miskin", S.kopi < hargaGen(g));
-    });
-    Array.prototype.forEach.call(document.querySelectorAll(".item"), function(b){
-      if(b.dataset.upg){
-        var h = parseInt(b.dataset.upg, 10);
-        b.classList.toggle("miskin", S.kopi < h);
-      }
+      var h = b.dataset.gen ? hargaGenCari(b.dataset.gen) : parseInt(b.dataset.upg || 0, 10);
+      b.classList.toggle("miskin", S.kopi < h);
     });
   }
-  function beliGen(g, b){
+  function hargaGenCari(id){ var g = null; GENS.forEach(function(x){ if(x.id===id) g = x; }); return g ? hargaGen(g) : 1/0; }
+  function getarArena(){
+    if(SUNYI) return;
+    var a = $("arena");
+    a.classList.remove("getar"); void a.offsetWidth; a.classList.add("getar");
+  }
+  function beliGen(g, b, e){
     var h = hargaGen(g);
     if(S.kopi < h) return;
     S.kopi -= h;
     S.punya[g.id] = (S.punya[g.id] || 0) + 1;
-    simpan(); renderToko(); jujur();
-    toast(g.ikon + " " + g.nama + " dibeli!");
+    simpan(); renderToko(); renderSkor();
+    var r = b.getBoundingClientRect();
+    ledakKlik(r.left + 30, r.top + r.height/2, 14);
+    suaraBeli();
+    if((S.punya[g.id]) === 1) toast(g.ikon + " " + g.nama + " dibeli!");
+    cekAch();
   }
   function beliUpgrade(u, b){
     if(S.kopi < u.harga) return;
     S.kopi -= u.harga;
     S.klikPoin += u.klik;
     UPG_TERBELI.push(u.id);
-    simpan(); renderToko(); jujur();
-    toast(u.ikon + " " + u.nama + " aktif — " + u.efek);
-  }
-  function jujur(){ renderSkor(); }
-
-  /* ---------- Skor ---------- */
-  var msCek = 0;
-  function renderSkor(){
-    $("skor").textContent = fmt(S.kopi);
-    var cps = cpsTotal();
-    $("cps").textContent = cps > 0 ? "+" + fmt(cps) + " kopi/detik" : "";
-    $("klikinfo").textContent = "per klik: " + fmt(klikTotal()) + " kopi";
-    while(S.mst < MILESTONE.length && S.total >= MILESTONE[S.mst][0]){
-      toast("🏅 " + MILESTONE[S.mst][1]);
-      S.mst++;
-    }
+    try{ localStorage.setItem("kt.upg", JSON.stringify(UPG_TERBELI)); }catch(e){}
+    simpan(); renderToko(); renderSkor();
+    suaraBeli(); getarArena();
+    toast(u.ikon + " " + u.nama + " aktif — +" + fmt(u.klik) + " per klik");
+    cekAch();
   }
 
-  /* ---------- Loop ---------- */
-  var last = Date.now();
-  setInterval(function(){
-    var now = Date.now();
-    var dt = (now - last) / 1000; last = now;
-    var cps = cpsTotal();
-    if(cps > 0){ S.kopi += cps * dt; S.total += cps * dt; }
-    renderSkor(); segarkanToko();
-  }, 250);
-  setInterval(simpan, 5000);
-  window.addEventListener("beforeunload", simpan);
-
-  /* ---------- Biji emas ---------- */
+  /* ================= BIJI EMAS + FRENZY ================= */
   function spawnBiji(){
     var b = document.createElement("button");
-    b.type = "button"; b.className = "biji"; b.setAttribute("aria-label", "Biji emas! Klik untuk bonus");
+    b.type = "button"; b.className = "biji"; b.setAttribute("aria-label", "Biji emas! Klik");
     b.innerHTML = '<svg viewBox="0 0 64 64"><ellipse cx="32" cy="32" rx="17" ry="24" transform="rotate(18 32 32)" fill="#F5B841"/><path d="M32 14 q-6 12 0 22 q6 10 0 18" stroke="#B67A1B" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
-    b.style.left = (10 + Math.random() * 76) + "vw";
-    b.style.top = (14 + Math.random() * 66) + "vh";
+    b.style.left = (10 + Math.random()*76) + "vw";
+    b.style.top = (14 + Math.random()*64) + "vh";
     var mati = setTimeout(function(){ b.remove(); }, 9000);
     b.addEventListener("click", function(){
       clearTimeout(mati);
-      var bonus = Math.max(60, cpsTotal() * 90);
-      S.kopi += bonus; S.total += bonus;
-      pop(b.getBoundingClientRect().left + 27, b.getBoundingClientRect().top, "+" + fmt(bonus));
-      toast("✨ Biji emas! +" + fmt(bonus) + " kopi!");
-      b.remove(); renderSkor();
+      var r = b.getBoundingClientRect();
+      ledakEmas(r.left + 29, r.top + 29);
+      suaraEmas();
+      S.emas++;
+      if(Math.random() < 0.22){
+        S.frenzy++;
+        S.frenzyUntil = Date.now() + 20000;
+        document.body.classList.add("frenzy");
+        toast("🔥 GILA KOPI! Semua produksi ×7 selama 20 detik!", 3600);
+      }else{
+        var bonus = Math.max(80, cpsTotal() * 90);
+        S.kopi += bonus; S.total += bonus;
+        pop(r.left + 29, r.top, "+" + fmt(bonus));
+        toast("✨ Biji emas! +" + fmt(bonus) + " kopi!");
+      }
+      b.remove(); renderSkor(); cekAch();
     });
     document.body.appendChild(b);
   }
-  setInterval(function(){
-    if(Math.random() < 0.5) spawnBiji();
-  }, 45000);
+  setInterval(function(){ if(!document.hidden && Math.random() < 0.55) spawnBiji(); }, 40000);
 
-  /* ---------- Ulang ---------- */
-  $("resetBtn").addEventListener("click", function(){
-    if($("resetBtn").dataset.armed){
-      S = stateBaru(); UPG_TERBELI = []; simpan(); renderToko(); renderSkor();
-      delete $("resetBtn").dataset.armed;
-      $("resetBtn").classList.remove("miskin");
-      toast("Kerajaan kopi dimulai dari gelas kosong.");
+  /* ================= PRESTIGE ================= */
+  function segarkanPrestige(){
+    var btn = $("prestigeBtn");
+    var dapat = bijiPrestige();
+    if(dapat >= 1){
+      btn.hidden = false;
+      btn.textContent = "🌱 Prestige +" + fmt(dapat) + " biji";
+    }else{ btn.hidden = true; }
+  }
+  $("prestigeBtn").addEventListener("click", function(){
+    var btn = $("prestigeBtn");
+    var dapat = bijiPrestige();
+    if(btn.dataset.armed){
+      delete btn.dataset.armed;
+      S.biji += dapat; S.prestige++;
+      S.kopi = 0; S.total = 0; S.punya = {}; S.klikPoin = 1; S.mst = 0;
+      UPG_TERBELI = [];
+      try{ localStorage.setItem("kt.upg", "[]"); }catch(e){}
+      combo = 0;
+      simpan(); renderToko(); renderSkor(); segarkanPrestige();
+      getarArena(); ledakEmas(innerWidth/2, innerHeight/2);
+      toast("🌱 Lahir kembali: +" + fmt(dapat) + " biji pengalaman (+" + (dapat*2) + "% produksi permanen)", 4200);
+      cekAch();
     }else{
-      $("resetBtn").dataset.armed = "1";
-      $("resetBtn").classList.add("miskin");
-      toast("Yakin ulang dari nol? Klik sekali lagi.");
-      setTimeout(function(){ delete $("resetBtn").dataset.armed; $("resetBtn").classList.remove("miskin"); }, 2800);
+      btn.dataset.armed = "1";
+      toast("Prestige: kerajaan direset, dapat " + fmt(dapat) + " biji (+2%/biji permanen). Klik lagi untuk yakin.", 3600);
+      setTimeout(function(){ delete btn.dataset.armed; }, 5000);
     }
   });
 
-  renderToko(); renderSkor();
+  /* ================= PENCAPAIAN ================= */
+  function achTerbuka(id){ return S.ach.indexOf(id) !== -1; }
+  function renderAch(){
+    var grid = $("achGrid");
+    grid.innerHTML = "";
+    ACH.forEach(function(a){
+      var div = document.createElement("div");
+      div.className = "ach" + (achTerbuka(a.id) ? "" : " locked");
+      div.title = achTerbuka(a.id) ? a.n + " — " + a.d : "Terkunci: " + a.d;
+      div.innerHTML = '<span class="aikon">' + (achTerbuka(a.id) ? a.ikon : "🔒") + "</span>" +
+                      "<span><b>" + a.n + "</b><span>" + a.d + "</span></span>";
+      grid.appendChild(div);
+    });
+    $("achCount").textContent = S.ach.length + "/" + ACH.length;
+  }
+  function cekAch(){
+    ACH.forEach(function(a){
+      if(achTerbuka(a.id)) return;
+      var ok = false;
+      try{ ok = a.c(); }catch(e){}
+      if(ok){
+        S.ach.push(a.id);
+        toast(a.ikon + " Pencapaian: " + a.n + "!", 3200);
+        bunyi(880, 0.12, "triangle", 0.08);
+      }
+    });
+    renderAch();
+  }
+
+  /* ================= SKOR ================= */
+  var tampil = 0;
+  function renderSkor(){
+    /* counter menggelinding: mendekati nilai asli tiap frame */
+    var cps = cpsTotal();
+    $("cps").textContent = cps > 0 ? "+" + fmt(cps) + " kopi/detik" : "";
+    $("cps").classList.toggle("panas", frenzyAktif());
+    $("klikinfo").textContent = "per klik: " + fmt(klikTotal()) + " kopi";
+    if(!frenzyAktif() && document.body.classList.contains("frenzy")) document.body.classList.remove("frenzy");
+    $("frenzyBadge").style.display = frenzyAktif() ? "inline-block" : "none";
+    if(frenzyAktif()) $("frenzyDetik").textContent = Math.ceil((S.frenzyUntil - Date.now())/1000);
+    while(S.mst < MILESTONE.length && S.total >= MILESTONE[S.mst][0]){
+      toast("🏅 " + MILESTONE[S.mst][1]);
+      getarArena();
+      S.mst++;
+    }
+    segarkanPrestige();
+  }
+  function loopSkor(){
+    var target = S.kopi;
+    tampil += (target - tampil) * 0.18;
+    if(Math.abs(target - tampil) < 1) tampil = target;
+    $("skor").textContent = fmt(tampil);
+    requestAnimationFrame(loopSkor);
+  }
+  requestAnimationFrame(loopSkor);
+
+  /* ================= LOOP ================= */
+  var last = Date.now();
+  setInterval(function(){
+    var now = Date.now(), dt = (now - last)/1000; last = now;
+    var cps = cpsTotal();
+    if(cps > 0){ S.kopi += cps*dt; S.total += cps*dt; }
+    if(combo === 0){ $("comboFill").style.width = "0%"; $("comboBar").classList.remove("comboon"); $("cup").classList.remove("panas"); }
+    renderSkor(); segarkanToko();
+  }, 250);
+  setInterval(function(){ simpan(); cekAch(); }, 5000);
+  addEventListener("beforeunload", simpan);
+  document.addEventListener("visibilitychange", function(){ if(document.hidden) simpan(); });
+
+  /* ================= OFFLINE ================= */
+  (function(){
+    var lama = (Date.now() - (S.lastSeen || Date.now()))/1000;
+    var cps = cpsTotal();
+    if(lama > 60 && cps > 0){
+      var dapat = cps * lama * 0.5;
+      S.kopi += dapat; S.total += dapat;
+      setTimeout(function(){ toast("☕ Sementara kamu perang kerja, kedai jalan terus: +" + fmt(dapat) + " kopi"); }, 700);
+    }
+  })();
+
+  /* ================= SUARA & RESET ================= */
+  function gambarSuara(){ $("soundBtn").textContent = S.suara ? "🔊" : "🔇"; }
+  $("soundBtn").addEventListener("click", function(){ S.suara = !S.suara; gambarSuara(); simpan(); });
+  gambarSuara();
+
+  $("resetBtn").addEventListener("click", function(){
+    var btn = $("resetBtn");
+    if(btn.dataset.armed){
+      delete btn.dataset.armed;
+      S.kopi = 0; S.total = 0; S.punya = {}; S.klikPoin = 1; S.mst = 0;
+      UPG_TERBELI = [];
+      try{ localStorage.setItem("kt.upg", "[]"); }catch(e){}
+      combo = 0;
+      simpan(); renderToko(); renderSkor();
+      toast("Kerajaan kopi dimulai dari gelas kosong.");
+    }else{
+      btn.dataset.armed = "1";
+      toast("Yakin ulang dari nol? Klik sekali lagi.");
+      setTimeout(function(){ delete btn.dataset.armed; }, 2800);
+    }
+  });
+
+  /* hook pengujian internal */
+  window.__kt = { spawnBiji: spawnBiji, state: S };
+
+  renderToko(); renderAch(); renderSkor(); cekAch();
 })();
 </script>
 </body>
