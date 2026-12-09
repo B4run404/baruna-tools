@@ -273,9 +273,7 @@
   }
   .item:hover{border-color:var(--accent)}
   .item:active{transform:scale(0.98)}
-  .item.miskin{opacity:.45; cursor:default}
-  .item.miskin:hover{border-color:var(--border)}
-  .item.miskin:active{transform:none}
+  .item.miskin{opacity:.45}
   .item .ikon{font-size:20px; width:28px; text-align:center; flex:none}
   .item .isi2{flex:1; min-width:0}
   .item .judul{display:flex; align-items:baseline; gap:7px; flex-wrap:wrap}
@@ -315,7 +313,7 @@
   }
   .gbtn:hover{filter:brightness(1.15)}
   .gbtn:active{transform:scale(0.97)}
-  .gbtn.miskin{opacity:.4; pointer-events:none}
+  .gbtn.miskin{opacity:.45}
   .pityrow{margin-top:10px; font:600 10.5px var(--font-mono); color:var(--muted); text-align:center}
   .pityrow b{color:var(--accent)}
 
@@ -520,7 +518,6 @@
   .jarum{position:absolute; left:50%; top:-6px; transform:translateX(-50%); font-size:20px; z-index:3;
          filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
   .rodabtn{width:100%; margin-top:10px}
-  .rodabtn.miskin{opacity:.4; pointer-events:none}
   .rodafoot{text-align:center; font:600 10px var(--font-mono); color:var(--muted); margin-top:6px}
 
   /* ---------- Skill ---------- */
@@ -1250,7 +1247,7 @@
   }
   function beliGen(g, b){
     var h = hargaGen(g);
-    if(S.kopi < h) return;
+    if(S.kopi < h){ toast("Kopi kurang — butuh " + fmt(h) + " kopi (klik dulu!)"); return; }
     S.kopi -= h;
     S.punya[g.id] = (S.punya[g.id] || 0) + 1;
     progMisi("beli", 1);
@@ -1262,7 +1259,7 @@
     cekAch();
   }
   function beliUpgrade(u, b){
-    if(S.kopi < u.harga) return;
+    if(S.kopi < u.harga){ toast("Kopi kurang — butuh " + fmt(u.harga) + " kopi"); return; }
     S.kopi -= u.harga;
     S.klikPoin += u.klik;
     UPG_TERBELI.push(u.id);
@@ -1388,18 +1385,33 @@
 
     /* ---- animasi ---- */
     RIG = null;
+    var gov = $("gov");
+    $("gCards").innerHTML = ""; $("gCards").classList.remove("show");
+    $("gSelesai").classList.remove("show");
+    $("gvortex").style.display = ""; $("gTeks").style.display = "";
+
     if(SUNYI){
+      /* MODE TENANG: tanpa vortex/getar/ledakan — tapi cutscene tetap ada */
+      $("gvortex").style.display = "none"; $("gTeks").style.display = "none";
+      gSpin = false;
+      gov.classList.add("show");
+      var boxTenang = $("gCards");
+      boxTenang.classList.add("show");
       hasil.forEach(function(b, i){
-        setTimeout(function(){ toast("☕ " + b.ikon + " " + b.nama + " — Kelas " + b.kelas); }, i * 500);
+        var lvNow = (S.beans[b.nama] && S.beans[b.nama].lv) || 1;
+        var wrap = document.createElement("div");
+        wrap.innerHTML = kartuHTML(b, status[i], lvNow);
+        var card = wrap.firstChild;
+        card.style.animation = "none";
+        boxTenang.appendChild(card);
       });
+      setTimeout(function(){ $("gSelesai").classList.add("show"); }, 400);
       cekAch();
       return;
     }
+
     gSpinWarna = kelasWarna(topKelas);
-    var gov = $("gov");
-    $("gCards").innerHTML = ""; $("gCards").classList.remove("show");
     $("gvortex").style.display = ""; $("gTeks").style.display = "";
-    $("gSelesai").classList.remove("show");
     gov.classList.add("show");
     gSpin = true;
     suaraKelas(topKelas === "SS" ? "SS" : topKelas);
@@ -1421,12 +1433,15 @@
           ledakWarna(r.left + r.width/2, r.top + r.height/2, kelasWarna(b.kelas), b.kelas === "SS" ? 60 : 24);
           bunyi(700 + i*40, 0.1, "triangle", 0.05);
           if(b.kelas === "SS"){ getarArena(true); suaraKelas("SS"); }
-          if(i === hasil.length-1) setTimeout(function(){ $("gSelesai").classList.add("show"); }, 400);
         }, i * (hasil.length > 1 ? 200 : 0));
       });
       if(topKelas === "S" || topKelas === "SS") getarArena(true);
       cekAch();
     }, hasil.length > 1 ? 1500 : 1200);
+    /* jaring pengaman: tombol Selesai SELALU muncul apa pun yang terjadi */
+    setTimeout(function(){
+      if(gov.classList.contains("show")) $("gSelesai").classList.add("show");
+    }, (hasil.length > 1 ? 1600 : 1300) + hasil.length * 260);
   }
   function tutupGacha(){
     $("gov").classList.remove("show");
@@ -1440,6 +1455,9 @@
   $("gSelesai").addEventListener("click", tutupGacha);
   $("gov").addEventListener("click", function(e){
     if(e.target === $("gov")) tutupGacha();
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){ tutupGacha(); tutupModal(); }
   });
   function renderPity(){
     var keA = 10 - (S.pityN % 10);
@@ -1790,7 +1808,7 @@
   }
   var rodaSudut = 0;
   $("rodaBtn").addEventListener("click", function(){
-    if(!bisaPutar()) return;
+    if(!bisaPutar()){ toast("Roda hari ini sudah diputar — kembali besok 🌙"); return; }
     var pilih = Math.floor(Math.random() * RODA_SEG.length);
     var target = 360*5 + (360 - (pilih*45 + 22.5));
     rodaSudut += target;
@@ -1804,7 +1822,7 @@
       suaraEmas();
       toast("🎡 " + hasil, 3400);
       cekAch();
-    }, 4400);
+    }, SUNYI ? 700 : 4400);
   });
 
   /* ================= BOS ================= */
