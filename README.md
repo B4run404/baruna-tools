@@ -60,6 +60,15 @@ barang & orang, pendaftaran, pengawasan wartelsuspas, piket penggeledahan WBP).
 - **Lokal:** buka `index.html` di browser (dobel-klik). Tidak butuh internet.
 - **Online:** aktifkan GitHub Pages (Settings → Pages → branch `main`), lalu
   buka `https://<user>.github.io/baruna-tools/`.
+- **Aplikasi desktop:** dobel-klik `desktop/BarunaTools.exe` → jendela aplikasi
+  "Baruna tools" (tanpa address bar, icon oranye). Mencari situs lokal dulu
+  (offline penuh); kalau tidak ada, jatuh ke URL GitHub Pages.
+  Kompilasi ulang:
+  ```
+  C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:winexe /out:BarunaTools.exe /win32icon:baruna.ico BarunaTools.cs
+  ```
+  Pin ke taskbar / Start untuk akses sekali klik. Data draft & riwayat tersimpan
+  di profil Edge yang dipakai jendela aplikasi.
 
 > Catatan: penyimpanan browser bersifat per-browser dan per-alamat. Pindah
 > komputer/alamat = data baru — pakai *Unduh data / Impor data* di dalam tool
