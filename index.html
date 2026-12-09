@@ -202,7 +202,7 @@
       <text x="32" y="46" text-anchor="middle" style="font-family:var(--font-ui)" font-size="38" font-weight="800" fill="var(--accent-text)">B</text>
     </svg>
     <h1 class="wordmark" aria-label="Baruna tools"><span class="w" aria-hidden="true" style="animation-delay:.10s">B</span><span class="w" aria-hidden="true" style="animation-delay:.15s">a</span><span class="w" aria-hidden="true" style="animation-delay:.20s">r</span><span class="w" aria-hidden="true" style="animation-delay:.25s">u</span><span class="w" aria-hidden="true" style="animation-delay:.30s">n</span><span class="w" aria-hidden="true" style="animation-delay:.35s">a</span><span class="mono" aria-hidden="true" style="animation-delay:.48s">tools</span></h1>
-    <p class="tagline fadeup" style="animation-delay:.60s">Perkakas kerja harian — dibuat sendiri, untuk kebutuhan sendiri</p>
+    <p class="tagline fadeup" id="tagline" style="animation-delay:.60s">Perkakas kerja harian</p>
     <button type="button" class="startbtn fadeup" style="animation-delay:.72s" id="startBtn">
       Mulai
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -253,6 +253,46 @@
   ];
 
   var $ = function(id){ return document.getElementById(id); };
+
+  /* Tagline hari ini — ganti sendiri tiap tanggal */
+  var TAGLINE = [
+    "Ngopi dulu, laporan menyusul.",
+    "Satu klik untuk apa yang dulu makan satu jam.",
+    "Kerja keras, ngopi cukup, pulang tepat waktu.",
+    "Bingung mulai dari mana? Mulai dari tombol Mulai.",
+    "Disiplin itu bukan bakat, itu kebiasaan.",
+    "Kopi boleh dingin, laporan jangan telat.",
+    "Rapi itu bukan gaya, itu kebiasaan.",
+    "Kerja cerdas: yang bisa diotomatisasi, jangan dipaksa manual.",
+    "Efisiensi itu bukan malas, itu pintar.",
+    "Boros waktu itu dulu. Sekarang tinggal boros kopi.",
+    "Senyum dulu, biar hari ikut ringan.",
+    "Fokus 10 menit mengalahkan scroll 2 jam.",
+    "Kerjaan numpuk? Satu-satu, tool bantu sisanya.",
+    "Hari baru, semangat dipinjam dulu, bayarnya pas gajian.",
+    "Tool tampil, kerjaan hilang — dari daftar tunggu.",
+    "Jangan lupa makan siang, laporan tidak akan lari.",
+    "Yang penting bukan sibuk, tapi selesai.",
+    "Kalau bisa sekali klik, kenapa harus drama?",
+    "Rapikan baris, rapikan hari.",
+    "Istirahat itu bagian dari kerja, bukan kabur dari kerja.",
+    "Target hari ini sederhana: semua laporan tepat waktu.",
+    "Pelan-pelan aja, yang penting konsisten.",
+    "Kerjaan berat itu relatif — relatif sama alat kerjanya.",
+    "Setiap laporan tepat waktu adalah kemenangan kecil.",
+    "Mulai baik, selesai cepat, tidur nyenyak.",
+    "Semangat tidak selalu ada, tapi tool-nya selalu siap.",
+    "Semangat pagi! Setidaknya tombol Mulai-nya semangat.",
+    "Laporan tersalin, hati pun tersenyum.",
+    "Kerja berat jadi ringan kalau alatnya presisi.",
+    "Pikiran tenang, kerjaan lancar, laporan beres.",
+    "Akhir bulan: kerjaan tuntas, senyum lebar."
+  ];
+  function setTagline(){
+    var el = $("tagline");
+    if(el) el.textContent = TAGLINE[(new Date().getDate() - 1) % TAGLINE.length];
+  }
+  setTagline();
 
   function renderTools(){
     var grid = $("toolGrid");
