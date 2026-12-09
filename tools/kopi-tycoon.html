@@ -37,6 +37,7 @@
     --danger:#C03A32; --gold:#C9920E;
   }
   *{box-sizing:border-box}
+  [hidden]{display:none !important}
   html,body{margin:0;padding:0}
   body{
     background:var(--bg); color:var(--text);
@@ -547,6 +548,7 @@
     align-items:center; justify-content:center; gap:10px; cursor:pointer; user-select:none;
     background:color-mix(in srgb, var(--bg) 30%, transparent); backdrop-filter:blur(2px);
   }
+  .bos[hidden]{display:none}
   .bos .bosBadan{font-size:96px; line-height:1; animation:bosLoncat 700ms ease-in-out infinite alternate;
     filter:drop-shadow(0 14px 26px rgba(0,0,0,.5))}
   @keyframes bosLoncat{from{transform:translateY(-8px) rotate(-3deg)} to{transform:translateY(6px) rotate(3deg)}}
@@ -570,18 +572,22 @@
   .gtiket{margin-top:8px}
   .btn.tiket{background:color-mix(in srgb, var(--kS) 16%, transparent); border-color:var(--kS); color:var(--kS)}
 
-  /* ---------- Toast ---------- */
-  #toast{
-    position:fixed; top:16px; left:50%; z-index:90;
-    transform:translate(-50%,-14px); opacity:0; pointer-events:none;
+  /* ---------- Toast (bertumpuk, maks 3) ---------- */
+  #toasts{
+    position:fixed; top:16px; left:50%; transform:translateX(-50%); z-index:90;
+    display:flex; flex-direction:column; gap:8px; align-items:center;
+    pointer-events:none; max-width:88vw; width:max-content;
+  }
+  .toastItem{
     background:var(--panel); border:1px solid var(--border2);
     color:var(--text); font:600 13px var(--font-ui);
     padding:9px 16px; border-radius:var(--radius-s);
     box-shadow:0 8px 28px rgba(0,0,0,.28);
-    transition:transform 200ms var(--ease), opacity 200ms var(--ease);
-    max-width:88vw; text-align:center;
+    opacity:0; transform:translateY(-10px);
+    transition:opacity 220ms var(--ease), transform 220ms var(--ease);
+    text-align:center; max-width:88vw;
   }
-  #toast.show{transform:translate(-50%,0); opacity:1}
+  .toastItem.show{opacity:1; transform:none}
 
   @media (max-width:880px){
     .shell{grid-template-columns:1fr}
@@ -758,7 +764,7 @@
 
 <canvas id="fx"></canvas>
 <div class="frenzyhalo"></div>
-<div id="toast" role="status" aria-live="polite"></div>
+<div id="toasts" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
@@ -1033,14 +1039,19 @@
   }
   function bijiPrestige(){ return Math.floor(S.total / 1e6); }
 
-  /* ================= TOAST ================= */
-  var toastTimer = null;
+  /* ================= TOAST (bertumpuk) ================= */
   function toast(msg, lama){
-    var t = $("toast");
-    t.textContent = msg;
-    t.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, lama || 2600);
+    var box = $("toasts");
+    while(box.children.length >= 3) box.firstChild.remove();
+    var el = document.createElement("div");
+    el.className = "toastItem";
+    el.textContent = msg;
+    box.appendChild(el);
+    requestAnimationFrame(function(){ el.classList.add("show"); });
+    setTimeout(function(){
+      el.classList.remove("show");
+      setTimeout(function(){ el.remove(); }, 260);
+    }, lama || 2600);
   }
 
   /* ================= SUARA ================= */
@@ -1167,6 +1178,7 @@
     S.kopi += dpt; S.total += dpt; S.hTotal += dpt; S.klik++;
     comboNaik();
     progMisi("klik", 1);
+    progMisi("skor", dpt);
     pop(x, y, "+" + fmt(dpt));
     ledakKlik(x, y, 8);
     suaraKlik();
@@ -1195,6 +1207,7 @@
       ["toko","gacha","biji","harian"].forEach(function(p){
         $("pane-" + p).hidden = (t.dataset.tab !== p);
       });
+      if(t.dataset.tab === "harian") renderMisi(true);
     });
   });
 
@@ -1445,6 +1458,7 @@
   }
   function tutupGacha(){
     $("gov").classList.remove("show");
+    $("gSelesai").classList.remove("show");
     gSpin = false;
     setTimeout(function(){ gctx.clearRect(0,0,innerWidth,innerHeight); $("gCards").innerHTML = ""; }, 300);
   }
@@ -1523,7 +1537,7 @@
     $("mBox").innerHTML = html;
     $("modalBg").classList.add("show");
   }
-  function tutupModal(){ $("modalBg").classList.remove("show"); }
+  function tutupModal(){ $("mBox").innerHTML = ""; $("modalBg").classList.remove("show"); }
   $("modalBg").addEventListener("click", function(e){ if(e.target === $("modalBg")) tutupModal(); });
 
   function bukaDetail(nama, slotIdx){
@@ -1653,6 +1667,7 @@
   $("prestigeBtn").addEventListener("click", function(){
     var btn = $("prestigeBtn");
     var dapat = bijiPrestige();
+    if(dapat < 1) return;
     if(btn.dataset.armed){
       delete btn.dataset.armed;
       S.biji += dapat; S.bijiTotal += dapat; S.prestige++;
@@ -2159,7 +2174,6 @@
   function renderSkor(){
     $("cps").textContent = cpsTotal() > 0 ? "+" + fmt(cpsTotal()) + " kopi/detik" : "";
     $("cps").classList.toggle("panas", frenzyAktif());
-    $("klikinfo") && ($("klikinfo").textContent = "per klik: " + fmt(klikTotal()) + " kopi");
     if(!frenzyAktif() && document.body.classList.contains("frenzy")) document.body.classList.remove("frenzy");
     $("frenzyBadge").style.display = frenzyAktif() ? "inline-block" : "none";
     if(frenzyAktif()) $("frenzyDetik").textContent = Math.ceil((S.frenzyUntil - Date.now())/1000);
