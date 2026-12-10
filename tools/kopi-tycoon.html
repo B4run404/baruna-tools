@@ -154,6 +154,11 @@
     background:radial-gradient(420px circle at 50% 38%, var(--accent-soft), transparent 70%);
     animation:napas 8s ease-in-out infinite;
   }
+  .arena::after{
+    content:""; position:absolute; inset:0; pointer-events:none; z-index:0;
+    background:url('../assets/kedai-scene.jpg') center/cover no-repeat;
+    opacity:.08; border-radius:var(--radius);
+  }
   @keyframes napas{0%,100%{opacity:.55} 50%{opacity:1}}
   .arena.getar{animation:getar 300ms var(--ease)}
   @keyframes getar{
@@ -171,10 +176,24 @@
   .cup:active{transform:scale(0.94) rotate(-1.5deg)}
   .cup.boing{animation:boing 260ms var(--ease)}
   @keyframes boing{0%{transform:scale(1)} 40%{transform:scale(1.07)} 100%{transform:scale(1)}}
-  .cup svg, .cup img{display:block; width:min(270px,62vw); height:auto;
-           filter:drop-shadow(0 22px 34px rgba(0,0,0,.35))}
-  .cup img{border-radius:20px}
-  .cup.panas svg, .cup.panas img{filter:drop-shadow(0 22px 34px rgba(0,0,0,.35)) drop-shadow(0 0 26px color-mix(in srgb, var(--accent) 45%, transparent))}
+  .cup .cupVisual{
+    width:min(240px,56vw); height:min(240px,56vw);
+    border-radius:28px;
+    background:url('../assets/hero-cup.jpg') center/cover no-repeat;
+    border:3px solid color-mix(in srgb, var(--accent) 35%, var(--border2));
+    box-shadow:0 1px 0 rgba(255,255,255,.08) inset,
+               0 14px 34px -8px rgba(0,0,0,.5),
+               0 0 30px color-mix(in srgb, var(--accent) 18%, transparent);
+    transition:all 200ms var(--ease);
+  }
+  .cup.panas .cupVisual{
+    border-color:var(--accent);
+    box-shadow:0 1px 0 rgba(255,255,255,.1) inset,
+               0 14px 34px -8px rgba(0,0,0,.5),
+               0 0 40px color-mix(in srgb, var(--accent) 45%, transparent),
+               0 0 60px color-mix(in srgb, var(--accent) 20%, transparent);
+    filter:brightness(1.15);
+  }
   .uap{opacity:0; animation:uapNaik 2.6s ease-in-out infinite}
   .uap:nth-of-type(2){animation-delay:.85s}
   .uap:nth-of-type(3){animation-delay:1.7s}
@@ -367,6 +386,12 @@
     position:fixed; inset:0; z-index:70; display:flex; flex-direction:column; align-items:center; justify-content:center;
     background:color-mix(in srgb, var(--bg) 72%, transparent); backdrop-filter:blur(10px) saturate(140%);
     opacity:0; pointer-events:none; transition:opacity 260ms var(--ease); padding:18px;
+    overflow:hidden;
+  }
+  .gov::before{
+    content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+    background:url('../assets/gacha-portal.jpg') center/cover no-repeat;
+    opacity:.12; border-radius:0;
   }
   .gov.show{opacity:1; pointer-events:auto}
   .gov canvas{position:absolute; inset:0; width:100%; height:100%}
@@ -409,15 +434,19 @@
     filter:drop-shadow(0 6px 12px color-mix(in srgb, var(--kw) 45%, transparent));
     width:80px; height:80px; margin:0 auto; border-radius:50%;
     display:flex; align-items:center; justify-content:center; font-size:40px;
+    border:2px solid color-mix(in srgb, var(--kw) 50%, transparent);
+  }
+  .gcard.kelas-S .gc-e, .gcard.kelas-SS .gc-e{
+    font-size:0;
+    box-shadow:0 0 20px color-mix(in srgb, var(--kw) 40%, transparent);
   }
   .gcard.kelas-S .gc-e{
     background:url('../assets/bean-S.jpg') center/cover no-repeat;
-    border:2px solid var(--kS); border-radius:50%;
-    box-shadow:0 0 20px color-mix(in srgb, var(--kS) 40%, transparent);
+    border-color:var(--kS);
   }
   .gcard.kelas-SS .gc-e{
     background:url('../assets/bean-GOD.jpg') center/cover no-repeat;
-    border:2px solid var(--kSS); border-radius:50%;
+    border-color:var(--kSS);
     box-shadow:0 0 25px color-mix(in srgb, var(--kSS) 50%, transparent);
     animation:ssShimmer 2s ease-in-out infinite alternate;
   }
@@ -567,11 +596,11 @@
   }
   .bos[hidden]{display:none}
   .bos .bosBadan{
-    width:170px; height:170px; border-radius:50%;
-    background:url('../assets/sprite-bos.jpg') center/cover no-repeat;
+    width:min(200px,48vw); height:min(200px,48vw); border-radius:22px;
+    background:url('../assets/boss-splash.jpg') center/cover no-repeat;
     animation:bosLoncat 700ms ease-in-out infinite alternate;
-    border:3px solid color-mix(in srgb, var(--danger) 50%, transparent);
-    box-shadow:0 0 30px color-mix(in srgb, var(--danger) 30%, transparent), inset 0 0 20px rgba(0,0,0,.3);
+    border:3px solid color-mix(in srgb, var(--danger) 45%, transparent);
+    box-shadow:0 0 35px color-mix(in srgb, var(--danger) 30%, transparent), inset 0 0 20px rgba(0,0,0,.3);
   }
   @keyframes bosLoncat{from{transform:translateY(-8px) rotate(-3deg)} to{transform:translateY(6px) rotate(3deg)}}
   .bos .bosNama{font:800 13px var(--font-ui); letter-spacing:.03em}
@@ -685,12 +714,12 @@
   .bursa .bpoin b{color:var(--accent)}
 
   .kucing{
-    width:56px; height:56px; border-radius:50%;
-    background:url('../assets/sprite-cat.jpg') center/cover no-repeat;
-    border:2px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    width:64px; height:64px; border-radius:18px;
+    background:url('../assets/cat-barista.jpg') center/cover no-repeat;
+    border:2px solid color-mix(in srgb, var(--accent) 40%, transparent);
     cursor:pointer; user-select:none; z-index:2; position:relative;
     animation:kucingBob 3s ease-in-out infinite;
-    box-shadow:0 8px 16px rgba(0,0,0,.3), 0 0 12px color-mix(in srgb, var(--accent) 15%, transparent);
+    box-shadow:0 6px 14px rgba(0,0,0,.3), 0 0 16px color-mix(in srgb, var(--accent) 12%, transparent);
     transition:transform 150ms var(--ease);
   }
   .kucing:active{transform:scale(0.9)}
@@ -896,6 +925,18 @@
     100%{opacity:0; transform:translateX(calc(100vw - 20px))}
   }
 
+  /* sub-tab dalam pane lab */
+  .subtabs{display:flex; gap:4px; margin-bottom:8px}
+  .subtab{
+    flex:1; border:1px solid var(--border); background:transparent; color:var(--muted);
+    font:700 10px var(--font-ui); padding:5px 2px; border-radius:6px; cursor:pointer;
+    transition:all var(--dur) var(--ease); letter-spacing:.02em;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .subtab:hover{color:var(--text); border-color:var(--border2)}
+  .subtab.active{background:var(--accent-soft); border-color:var(--accent); color:var(--accent)}
+  .subpane{animation:paneIn 220ms var(--ease)}
+
   @media (max-width:880px){
     .shell{grid-template-columns:1fr}
     .arena{min-height:380px}
@@ -956,19 +997,7 @@
 <main class="shell">
   <section class="arena" id="arena" aria-label="Area klik kopi">
     <div class="cup" id="cup" role="button" aria-label="Klik untuk membuat kopi" tabindex="0">
-      <svg viewBox="0 0 200 200" aria-hidden="true">
-        <path class="uap" d="M78 48 q-8 -14 2 -26 q9 -11 1 -22" fill="none" stroke="var(--muted)" stroke-width="5" stroke-linecap="round"/>
-        <path class="uap" d="M100 44 q-9 -15 1 -27 q9 -11 2 -21" fill="none" stroke="var(--muted)" stroke-width="5" stroke-linecap="round"/>
-        <path class="uap" d="M122 48 q-8 -14 2 -26 q9 -11 1 -22" fill="none" stroke="var(--muted)" stroke-width="5" stroke-linecap="round"/>
-        <path d="M42 74 h116 v58 a34 34 0 0 1 -34 34 h-48 a34 34 0 0 1 -34 -34 z" fill="var(--accent)"/>
-        <path d="M158 88 h12 a20 20 0 0 1 0 40 h-14" fill="none" stroke="var(--accent)" stroke-width="11" stroke-linecap="round"/>
-        <ellipse cx="100" cy="74" rx="58" ry="12" fill="color-mix(in srgb, var(--accent) 80%, #fff)"/>
-        <g class="isi" id="isi">
-          <ellipse cx="100" cy="74" rx="44" ry="8" fill="#3A2410"/>
-          <ellipse cx="86" cy="72" rx="14" ry="3.4" fill="#7A4A22" opacity=".85"/>
-          <ellipse cx="112" cy="76" rx="10" ry="2.6" fill="#7A4A22" opacity=".7"/>
-        </g>
-      </svg>
+      <div class="cupVisual"></div>
     </div>
     <div class="slogan" id="slogan">Klik kopinya. Bangun kerajaannya.<br>Kumpulkan bijinya.</div>
 
@@ -993,7 +1022,7 @@
 
     <div class="bos" id="bos" hidden>
       <div class="bosNama">👹 BOS KOPI KENYANG</div>
-      <div class="bosBadan"></div>
+    <div class="bosBadan"></div>
       <div class="bosHpwrap"><div class="bosHp" id="bosHp"></div></div>
       <div class="bosWaktu" id="bosWaktu">30</div>
       <div style="font:600 10px var(--font-mono); color:var(--muted)">klik cepat! dia tumpahkan kopinya!</div>
@@ -1123,26 +1152,37 @@
     </div>
 
     <div id="pane-lab" hidden class="tabpane">
-      <div class="sk">Resep Kopi — gabung biji, seduh buff</div>
-      <div class="resepAktif" id="resepAktif" style="display:none"></div>
-      <div class="resepGrid" id="resepGrid"></div>
-      <button type="button" class="btn small rodabtn" id="brewBtn" style="margin-top:10px">☕ Buka Meja Seduh</button>
-
-      <div class="sk">Fusion Biji — 3 biji sejenis → naik kelas</div>
-      <div style="text-align:center;font:600 10px var(--font-mono);color:var(--muted);margin-bottom:6px">
-        Pilih 3 biji bertipe sama → peluang dapat biji kelas di atasnya. Gagal = biji hangus.
+      <div class="subtabs" role="tablist">
+        <button type="button" class="subtab active" data-sub="resep">☕ Resep</button>
+        <button type="button" class="subtab" data-sub="fusion">🧬 Fusion</button>
+        <button type="button" class="subtab" data-sub="riset">🧪 Riset</button>
+        <button type="button" class="subtab" data-sub="stat">📊 Stat</button>
       </div>
-      <div class="brewSlots" id="fusiSlots"></div>
-      <div class="fusiHasil" id="fusiHasil"></div>
-      <div class="fusiPeluang" id="fusiPeluang"></div>
-      <button type="button" class="btn small rodabtn" id="fusiBtn" style="margin-top:10px">🧬 Buka Meja Fusion</button>
 
-      <div class="sk">Laboratorium Riset</div>
-      <div class="pegRow" id="pegRow"></div>
-      <div class="labGrid" id="labGrid"></div>
+      <div id="sub-resep" class="subpane">
+        <div class="resepAktif" id="resepAktif" style="display:none"></div>
+        <div class="resepGrid" id="resepGrid"></div>
+        <button type="button" class="btn small rodabtn" id="brewBtn" style="margin-top:8px">☕ Buka Meja Seduh</button>
+      </div>
 
-      <div class="sk">Kodeks & Statistik</div>
-      <div class="statGrid" id="statGrid"></div>
+      <div id="sub-fusion" hidden class="subpane">
+        <div style="text-align:center;font:600 10px var(--font-mono);color:var(--muted);margin-bottom:6px">
+          3 biji bertipe sama → naik kelas. Gagal = hangus.
+        </div>
+        <div class="brewSlots" id="fusiSlots"></div>
+        <div class="fusiHasil" id="fusiHasil"></div>
+        <div class="fusiPeluang" id="fusiPeluang"></div>
+        <button type="button" class="btn small rodabtn" id="fusiBtn" style="margin-top:8px">🧬 Fusion!</button>
+      </div>
+
+      <div id="sub-riset" hidden class="subpane">
+        <div class="pegRow" id="pegRow"></div>
+        <div class="labGrid" id="labGrid"></div>
+      </div>
+
+      <div id="sub-stat" hidden class="subpane">
+        <div class="statGrid" id="statGrid"></div>
+      </div>
     </div>
   </section>
 </main>
