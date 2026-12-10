@@ -820,6 +820,40 @@
     font:700 10px var(--font-mono); color:var(--danger);
   }
 
+  /* mutasi pada grid biji */
+  .bcell .mutl{position:absolute; top:3px; left:5px; font:800 7px var(--font-mono); letter-spacing:.03em}
+  .bcell.mut-1{box-shadow:0 0 6px rgba(184,115,51,.35)} .bcell.mut-1 .mutl{color:#B87333}
+  .bcell.mut-2{box-shadow:0 0 8px rgba(192,192,192,.35)} .bcell.mut-2 .mutl{color:#C0C0C0}
+  .bcell.mut-3{box-shadow:0 0 10px rgba(255,215,0,.4)} .bcell.mut-3 .mutl{color:#FFD700}
+  .bcell.mut-4{box-shadow:0 0 12px rgba(229,228,226,.5)} .bcell.mut-4 .mutl{color:#E5E4E2}
+  .bcell.mut-5{box-shadow:0 0 14px rgba(185,242,255,.5)} .bcell.mut-5 .mutl{color:#B9F2FF}
+  .bcell.mut-6{box-shadow:0 0 16px rgba(199,125,255,.55)} .bcell.mut-6 .mutl{color:#C77DFF}
+  .bcell.mut-7{box-shadow:0 0 18px rgba(255,176,32,.6)} .bcell.mut-7 .mutl{color:#FFB020}
+  .bcell.mut-8{box-shadow:0 0 22px rgba(255,77,109,.65), inset 0 0 12px rgba(255,77,109,.2)} .bcell.mut-8 .mutl{color:#FF4D6D}
+
+  /* galeri kedai — berevolusi per fase */
+  .galeri{
+    width:100%; min-height:80px; margin-top:8px; position:relative; z-index:2;
+    display:flex; align-items:flex-end; justify-content:center; gap:6px;
+    transition:all 600ms var(--ease); overflow:hidden;
+  }
+  .galeri .item-dips{font-size:28px; animation:galeriBob 3s ease-in-out infinite alternate;
+    filter:drop-shadow(0 6px 10px rgba(0,0,0,.3)); transition:opacity 500ms}
+  .galeri .item-dips:nth-child(even){animation-delay:.8s}
+  .galeri .item-dips:nth-child(3n){animation-delay:1.6s}
+  @keyframes galeriBob{from{transform:translateY(0)} to{transform:translateY(-5px)}}
+  .galeri-label{text-align:center; font:600 10px var(--font-mono); color:var(--muted); margin-top:4px; z-index:2}
+
+  /* pelanggan mengalir di arena */
+  .planggan{position:absolute; bottom:6px; font-size:18px; opacity:0; z-index:1;
+    animation:plangganLewat 4s linear; pointer-events:none}
+  @keyframes plangganLewat{
+    0%{opacity:0; transform:translateX(-40px)}
+    15%{opacity:.5}
+    85%{opacity:.5}
+    100%{opacity:0; transform:translateX(calc(100vw - 20px))}
+  }
+
   @media (max-width:880px){
     .shell{grid-template-columns:1fr}
     .arena{min-height:380px}
@@ -868,6 +902,7 @@
   </div>
   <div class="cuacachip" id="cuacaChip" title="Cuaca hari ini"><span class="ci">☀️</span><b>Cerah</b><span id="cuacaEfek">+25% produksi</span></div>
   <div class="afchip" id="afChip" hidden>🏠 Warung Klasik</div>
+  <div class="cuacachip" id="pelangganChip" title="Pelanggan yang dilayani kedaimu" style="gap:5px">👥 <b>0</b></div>
   <div class="tiketchip">🎟️ <span id="tiket">0</span> tiket</div>
 </div>
 <div class="combobar" id="comboBar">
@@ -896,6 +931,9 @@
     <div class="slogan" id="slogan">Klik kopinya. Bangun kerajaannya.<br>Kumpulkan bijinya.</div>
 
     <div class="kucing" id="kucing" title="Kucing Kedai — klik untuk menyuapi">🐈</div>
+
+    <div class="galeri" id="galeri"></div>
+    <div class="galeri-label" id="galeriLabel">☕ Galeri kedaimu</div>
 
     <div class="arenaval">
       <button type="button" class="btn small" id="latteBtn">🎨 Latte Art</button>
@@ -1315,6 +1353,7 @@
     var base = jenis === "klik" ? K.k : K.c;
     var m = base * (1 + 0.15 * (bijiLv(nama) - 1));
     if(S.beans[nama] && S.beans[nama].star) m *= 1.3;
+    m *= mutasiMult(nama);
     return m;
   }
   function squadBonus(jenis){
@@ -1664,12 +1703,16 @@
   }
   function terimaBiji(b){
     var sudah = !!S.beans[b.nama];
+    var mutasi = acakMutasi(b.kelas);
     if(!sudah){
-      S.beans[b.nama] = {lv:1, n:1, poin:0};
+      S.beans[b.nama] = {lv:1, n:1, poin:0, mut:mutasi};
+      if(mutasi >= 5){ ledakWarna(innerWidth/2, innerHeight/2, MUTASI[mutasi].warna, 80); getarArena(true); }
+      if(mutasi === 8){ document.body.classList.add("frenzy"); setTimeout(function(){ if(!frenzyAktif()) document.body.classList.remove("frenzy"); }, 3000); }
     }else{
       var o = S.beans[b.nama];
       o.n++;
       o.poin += KELAS[b.kelas].du;
+      if(mutasi > (o.mut || 0)){ o.mut = mutasi; toast("⬆ Mutasi " + b.nama + " naik ke " + MUTASI[mutasi].label + "!", 3600); }
       while(o.lv < 20 && o.poin >= lvNeed(o.lv)){
         o.poin -= lvNeed(o.lv); o.lv++;
         toast("⬆ " + b.nama + " naik ke Lv" + o.lv + "!", 3000);
@@ -1704,11 +1747,15 @@
   function kelasWarna(k){ return KWARNA[k] || "#FF8A3D"; }
   function kartuHTML(b, sudah, lv){
     var K = KELAS[b.kelas];
+    var mut = (S.beans[b.nama] && S.beans[b.nama].mut) || 0;
+    var mutInfo = mut > 0 ? '<div class="gc-kelas" style="color:' + MUTASI[mut].warna + '; font-size:11px">' +
+      MUTASI[mut].ikon + " MUTASI " + MUTASI[mut].label + " ×" + MUTASI[mut].mult + "</div>" : "";
     return '<div class="gcard kelas-' + b.kelas + (b.kelas === "S" || b.kelas === "SS" ? " besar" : "") + '" style="--kw:var(--k' + b.kelas + ')">' +
       '<div class="gc-rays"></div>' +
       '<div class="gc-e">' + b.ikon + "</div>" +
       '<div class="gc-nama">' + b.nama + "</div>" +
       '<div class="gc-kelas">KELAS ' + b.kelas + " · " + K.label.split("—")[1].trim().toUpperCase() + "</div>" +
+      mutInfo +
       '<div class="gc-tipe">TIPE: ' + b.tipe.toUpperCase() + "</div>" +
       '<div class="gc-stat">+' + (K.k*(1+0.15*((lv||1)-1))).toFixed(1).replace(".", ",") + "% klik · +" +
         (K.c*(1+0.15*((lv||1)-1))).toFixed(1).replace(".", ",") + "% produksi</div>" +
@@ -1843,10 +1890,12 @@
       return order.indexOf(a.kelas) - order.indexOf(b.kelas) || a.nama.localeCompare(b.nama);
     }).forEach(function(b){
       var own = S.beans[b.nama];
+      var mut = own ? (own.mut || 0) : 0;
       var div = document.createElement("div");
-      div.className = "bcell kelas-" + b.kelas + (own ? "" : " locked");
-      div.title = b.nama + " — Kelas " + b.kelas;
+      div.className = "bcell kelas-" + b.kelas + (own ? "" : " locked") + (mut ? " mut-" + mut : "");
+      div.title = b.nama + " — Kelas " + b.kelas + (mut ? " · " + MUTASI[mut].label : "");
       div.innerHTML =
+        (mut ? '<span class="mutl">' + MUTASI[mut].label + "</span>" : "") +
         '<span class="be">' + (own ? b.ikon : "❔") + "</span>" +
         '<span class="bn">' + (own ? b.nama : "???") + "</span>" +
         (own ? '<span class="bl">Lv' + own.lv + (own.star ? "⭐" : "") + "</span>" : "") +
@@ -2617,6 +2666,102 @@
     if(!$("pane-harian").hidden) renderEksp();
   }, 20000);
 
+  /* ================= V6b: MUTASI BIJI ================= */
+  var MUTASI = [
+    {t:0, nama:"Normal",    ikon:"",         warna:"none",       mult:1.0,  label:""},
+    {t:1, nama:"Bronze",    ikon:"🟤",       warna:"#B87333",    mult:1.5,  label:"Bronze"},
+    {t:2, nama:"Silver",    ikon:"⚪",       warna:"#C0C0C0",    mult:2.0,  label:"Silver"},
+    {t:3, nama:"Gold",      ikon:"🟡",       warna:"#FFD700",    mult:2.5,  label:"Gold"},
+    {t:4, nama:"Platinum",  ikon:"🔵",       warna:"#E5E4E2",    mult:3.0,  label:"Platinum"},
+    {t:5, nama:"Diamond",   ikon:"💎",       warna:"#B9F2FF",    mult:4.0,  label:"Diamond"},
+    {t:6, nama:"Mythic",    ikon:"🔮",       warna:"#C77DFF",    mult:5.0,  label:"Mythic"},
+    {t:7, nama:"LEGENDARY", ikon:"🌟",       warna:"#FFB020",    mult:6.0,  label:"LEGENDARY"},
+    {t:8, nama:"GOD",       ikon:"👁️",       warna:"#FF4D6D",    mult:10.0, label:"GOD"}
+  ];
+  var MUT_PELUANG = {D:.03, C:.05, B:.08, A:.12, S:.18, SS:.30};
+  function acakMutasi(kelas){
+    if(Math.random() >= (MUT_PELUANG[kelas] || .03)) return 0;
+    var r = Math.random();
+    if(r < .005) return 8;
+    if(r < .02) return 7;
+    if(r < .04) return 6;
+    if(r < .07) return 5;
+    if(r < .13) return 4;
+    if(r < .25) return 3;
+    if(r < .50) return 2;
+    return 1;
+  }
+  function mutasiMult(nama){
+    var o = S.beans[nama];
+    if(!o || !o.mut) return 1;
+    return MUTASI[o.mut].mult;
+  }
+  function mutasiLabel(nama){
+    var o = S.beans[nama];
+    if(!o || !o.mut) return "";
+    return " " + MUTASI[o.mut].label;
+  }
+
+  /* ================= V6b: PELANGGAN ================= */
+  function pelangganRate(){
+    var rate = 0;
+    GENS.forEach(function(g){ rate += (S.punya[g.id] || 0) * g.cps * 0.1; });
+    return rate;
+  }
+  function renderPelanggan(){
+    var el = $("pelangganChip");
+    if(!el) return;
+    var rate = pelangganRate();
+    el.innerHTML = "👥 <b>" + fmt(S.pelanggan || 0) + "</b> dilayani" +
+      (rate > 0 ? " <span style='opacity:.6'>· +" + fmt(rate) + "/dtk</span>" : "");
+  }
+  setInterval(function(){
+    var rate = pelangganRate();
+    if(rate > 0){ S.pelanggan = (S.pelanggan || 0) + rate * 0.25; }
+    renderPelanggan();
+  }, 250);
+
+  /* ================= V6b: GALERI KOPI ================= */
+  var GALERI_FASE = [
+    {ikon:["🥃"],                       nama:"Gelas kosong, mimpi besar"},
+    {ikon:["☕","🥃"],                   nama:"Warung sederhana — satu termos"},
+    {ikon:["☕","🧴","☕"],               nama:"Kedai kecil — pelanggan mulai datang"},
+    {ikon:["☕","⚙️","☕","🧴"],          nama:"Kafe kekinian — mesin espresso berdengung"},
+    {ikon:["☕","⚙️","🔥","☕","🧴"],     nama:"Roastery — biji digoreng sendiri"},
+    {ikon:["☕","⚙️","🔥","🌱","☕","🧴"], nama:"Kopi Nusantara — plantasi sendiri"},
+    {ikon:["☕","⚙️","🔥","🌱","🏛","☕"], nama:"Imperium Kopi — cabang di mana-mana"},
+    {ikon:["👑","☕","♾","⚙️","🔥","🌱"], nama:"SEMESTA KOPI — tak terbatas"}
+  ];
+  function renderGaleri(){
+    var g = $("galeri");
+    if(!g) return;
+    var f = faseSekarang();
+    var data = GALERI_FASE[Math.min(f, GALERI_FASE.length - 1)];
+    g.innerHTML = data.ikon.map(function(i){ return '<span class="item-dips">' + i + "</span>"; }).join("");
+    $("galeriLabel").textContent = data.nama;
+    /* tim seduh tampil di galeri */
+    S.squad.forEach(function(nama){
+      if(!nama) return;
+      var b = bijiCari(nama);
+      if(b) g.innerHTML += '<span class="item-dips" style="font-size:34px; filter:drop-shadow(0 0 8px var(--accent));">' + b.ikon + "</span>";
+    });
+  }
+  /* pelanggan mengalir di arena */
+  var PELANGGAN_EMOJI = ["🧕","🧑","👴","👵","🧔","👨‍🌾","👩‍💼","🧑‍🏫","👮","🧑‍⚕️"];
+  function spawnPelanggan(){
+    if(document.hidden || SUNYI) return;
+    var e = document.createElement("span");
+    e.className = "planggan";
+    e.textContent = PELANGGAN_EMOJI[Math.floor(Math.random()*PELANGGAN_EMOJI.length)];
+    e.style.top = (60 + Math.random()*40) + "%";
+    $("arena").appendChild(e);
+    setTimeout(function(){ e.remove(); }, 4100);
+  }
+  setInterval(function(){
+    var rate = pelangganRate();
+    if(rate > 0 && Math.random() < 0.3) spawnPelanggan();
+  }, 3000);
+
   var TREE = [
     {id:"subur",   nama:"🌱 Kopi Subur",      biaya:2,  d:"+25% produksi permanen"},
     {id:"sendok",  nama:"🥄 Sendok Antik",     biaya:4,  d:"+60% klik permanen"},
@@ -3327,6 +3472,7 @@
       ["Total klik", fmt(S.klik)],
       ["Combo tertinggi", "×" + comboMult().toFixed(2).replace(".", ",") + " (" + S.comboMax + ")"],
       ["Kopi seumur hidup", fmt(S.hTotal)],
+      ["Pelanggan dilayani", fmt(S.pelanggan || 0)],
       ["Prestige", S.prestige + "×"],
       ["Biji terkoleksi", jumlahKoleksi() + "/104"],
       ["Resep ditemukan", (S.resep ? S.resep.length : 0) + "/" + RESEP.length],
@@ -3335,7 +3481,8 @@
       ["Bos dikalahkan", S.bosKill + "×"],
       ["Kucing bond", S.kucing ? S.kucing.bond : 0],
       ["Menara", "Lantai " + S.menara.lantai],
-      ["Duel dimenangkan", (S.duel ? S.duel.menang : 0) + "×"]
+      ["Duel dimenangkan", (S.duel ? S.duel.menang : 0) + "×"],
+      ["Mutasi tertinggi", (function(){ var m=0; for(var n in S.beans){ m=Math.max(m,S.beans[n].mut||0); } return m ? MUTASI[m].label : "—"; })()]
     ];
     grid.innerHTML = stats.map(function(s){
       return '<div class="statBox"><b>' + s[1] + "</b><span>" + s[0] + "</span></div>";
@@ -3529,6 +3676,8 @@
 
   window.__kt = { spawnBiji: spawnBiji, spawnBos: spawnBos, state: S, rig: function(k){ RIG = {kelas:k}; } };
 
+  window.__kt = { spawnBiji: spawnBiji, spawnBos: spawnBos, state: S, rig: function(k){ RIG = {kelas:k}; } };
+
   /* init v4 */
   cekGantiHarian();
   bikinLabelRoda();
@@ -3536,6 +3685,8 @@
   renderSkills(); gantiNews(); renderCuaca(); renderWis(); renderAfiliasi();
   renderLoyal(); renderPesanan(); renderEksp(); renderMenara(); renderDuelInfo();
   renderResep(); renderLab(); renderStat(); renderFusi(); renderFase();
+  renderResep(); renderLab(); renderStat(); renderFusi(); renderFase();
+  try{ renderGaleri(); }catch(e){} try{ renderPelanggan(); }catch(e){}
   if(S.bursa && !S.bursa.riwayat) { S.bursa.riwayat = []; S.bursa.harga = 1; }
   if(labSelesai("risetOff") === undefined) { /* risetOff = offline 100% jika sudah dibeli */ }
   setInterval(function(){
