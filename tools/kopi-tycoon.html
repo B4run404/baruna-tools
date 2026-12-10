@@ -149,6 +149,12 @@
     display:flex; flex-direction:column; align-items:center; justify-content:center;
     min-height:440px;
   }
+  .arena .arenaBg{
+    position:absolute; inset:0; z-index:0; pointer-events:none;
+    background:url('../assets/kedai-bg.jpg') center/cover no-repeat;
+    opacity:.14; border-radius:var(--radius);
+  }
+  [data-theme="light"] .arena .arenaBg{opacity:.10}
   .arena::before{
     content:""; position:absolute; inset:0; pointer-events:none;
     background:radial-gradient(420px circle at 50% 38%, var(--accent-soft), transparent 70%);
@@ -171,9 +177,10 @@
   .cup:active{transform:scale(0.94) rotate(-1.5deg)}
   .cup.boing{animation:boing 260ms var(--ease)}
   @keyframes boing{0%{transform:scale(1)} 40%{transform:scale(1.07)} 100%{transform:scale(1)}}
-  .cup svg{display:block; width:min(250px,58vw); height:auto;
+  .cup svg, .cup img{display:block; width:min(270px,62vw); height:auto;
            filter:drop-shadow(0 22px 34px rgba(0,0,0,.35))}
-  .cup.panas svg{filter:drop-shadow(0 22px 34px rgba(0,0,0,.35)) drop-shadow(0 0 26px color-mix(in srgb, var(--accent) 45%, transparent))}
+  .cup img{border-radius:20px}
+  .cup.panas svg, .cup.panas img{filter:drop-shadow(0 22px 34px rgba(0,0,0,.35)) drop-shadow(0 0 26px color-mix(in srgb, var(--accent) 45%, transparent))}
   .uap{opacity:0; animation:uapNaik 2.6s ease-in-out infinite}
   .uap:nth-of-type(2){animation-delay:.85s}
   .uap:nth-of-type(3){animation-delay:1.7s}
@@ -549,8 +556,9 @@
     background:color-mix(in srgb, var(--bg) 30%, transparent); backdrop-filter:blur(2px);
   }
   .bos[hidden]{display:none}
-  .bos .bosBadan{font-size:96px; line-height:1; animation:bosLoncat 700ms ease-in-out infinite alternate;
-    filter:drop-shadow(0 14px 26px rgba(0,0,0,.5))}
+  .bos .bosImg{
+    display:block; animation:bosLoncat 700ms ease-in-out infinite alternate;
+  }
   @keyframes bosLoncat{from{transform:translateY(-8px) rotate(-3deg)} to{transform:translateY(6px) rotate(3deg)}}
   .bos .bosNama{font:800 13px var(--font-ui); letter-spacing:.03em}
   .bos .bosHpwrap{width:220px; height:10px; border-radius:99px; background:var(--border2); overflow:hidden}
@@ -875,7 +883,7 @@
     <span class="backlabel">Menu tools</span>
   </a>
   <a class="brand" href="../index.html" title="Kembali ke Beranda Baruna tools">
-    <svg class="brandlogo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="var(--accent)"/><text x="32" y="45" text-anchor="middle" style="font-family:var(--font-ui)" font-size="36" font-weight="800" fill="var(--accent-text)">K</text></svg>
+    <img src="../assets/kopi-logo.jpg" alt="Kopi Tycoon" style="width:26px;height:26px;border-radius:8px;flex:none">
     <span class="name">Kopi<span class="accent">Tycoon</span></span>
     <small>gacha edition</small>
   </a>
@@ -913,24 +921,17 @@
 
 <main class="shell">
   <section class="arena" id="arena" aria-label="Area klik kopi">
+    <div class="arenaBg"></div>
     <div class="cup" id="cup" role="button" aria-label="Klik untuk membuat kopi" tabindex="0">
-      <svg viewBox="0 0 200 200" aria-hidden="true">
-        <path class="uap" d="M78 48 q-8 -14 2 -26 q9 -11 1 -22" fill="none" stroke="var(--muted)" stroke-width="5" stroke-linecap="round"/>
-        <path class="uap" d="M100 44 q-9 -15 1 -27 q9 -11 2 -21" fill="none" stroke="var(--muted)" stroke-width="5" stroke-linecap="round"/>
-        <path class="uap" d="M122 48 q-8 -14 2 -26 q9 -11 1 -22" fill="none" stroke="var(--muted)" stroke-width="5" stroke-linecap="round"/>
-        <path d="M42 74 h116 v58 a34 34 0 0 1 -34 34 h-48 a34 34 0 0 1 -34 -34 z" fill="var(--accent)"/>
-        <path d="M158 88 h12 a20 20 0 0 1 0 40 h-14" fill="none" stroke="var(--accent)" stroke-width="11" stroke-linecap="round"/>
-        <ellipse cx="100" cy="74" rx="58" ry="12" fill="color-mix(in srgb, var(--accent) 80%, #fff)"/>
-        <g class="isi" id="isi">
-          <ellipse cx="100" cy="74" rx="44" ry="8" fill="#3A2410"/>
-          <ellipse cx="86" cy="72" rx="14" ry="3.4" fill="#7A4A22" opacity=".85"/>
-          <ellipse cx="112" cy="76" rx="10" ry="2.6" fill="#7A4A22" opacity=".7"/>
-        </g>
-      </svg>
+      <img src="../assets/cup-hero.jpg" alt="Cangkir kopi" loading="eager" draggable="false">
     </div>
     <div class="slogan" id="slogan">Klik kopinya. Bangun kerajaannya.<br>Kumpulkan bijinya.</div>
 
-    <div class="kucing" id="kucing" title="Kucing Kedai — klik untuk menyuapi">🐈</div>
+    <img id="kucingImg" src="../assets/kucing-kedai.jpg" alt="Kucing Kedai"
+         style="width:70px;height:70px;border-radius:16px;cursor:pointer;user-select:none;
+                filter:drop-shadow(0 8px 14px rgba(0,0,0,.35));transition:transform 150ms var(--ease);
+                animation:kucingBob 3s ease-in-out infinite"
+         title="Kucing Kedai — klik untuk menyuapi" draggable="false">
 
     <div class="galeri" id="galeri"></div>
     <div class="galeri-label" id="galeriLabel">☕ Galeri kedaimu</div>
@@ -951,7 +952,8 @@
 
     <div class="bos" id="bos" hidden>
       <div class="bosNama">👹 BOS KOPI KENYANG</div>
-      <div class="bosBadan">☕</div>
+      <img class="bosImg" src="../assets/bos-kopi.jpg" alt="Bos Kopi Kenyang" draggable="false"
+           style="width:min(200px,45vw);border-radius:20px;filter:drop-shadow(0 12px 24px rgba(0,0,0,.5))">
       <div class="bosHpwrap"><div class="bosHp" id="bosHp"></div></div>
       <div class="bosWaktu" id="bosWaktu">30</div>
       <div style="font:600 10px var(--font-mono); color:var(--muted)">klik cepat! dia tumpahkan kopinya!</div>
@@ -1563,8 +1565,6 @@
     suaraKlik();
     var cup = $("cup");
     cup.classList.remove("boing"); void cup.offsetWidth; cup.classList.add("boing");
-    var isi = $("isi");
-    isi.classList.remove("ciplok"); void isi.getBoundingClientRect(); isi.classList.add("ciplok");
     renderSkor();
     if(S.klik % 37 === 0) toast("“" + SLOGAN_KLIK[(S.klik/37|0) % SLOGAN_KLIK.length] + "”");
     cekAch();
@@ -2497,7 +2497,7 @@
     }
     simpan(); renderSkor();
   }
-  $("kucing").addEventListener("pointerdown", suapiKucing);
+  $("kucingImg").addEventListener("pointerdown", suapiKucing);
 
   /* ================= V5: PESANAN PELANGGAN ================= */
   var PELANGGAN = [
