@@ -712,6 +712,114 @@
     border:1px dashed color-mix(in srgb, var(--gold) 50%, var(--border)); border-radius:99px;
     padding:4px 12px; font:700 11px var(--font-ui); color:var(--gold); cursor:pointer}
 
+  /* ================= V6 ================= */
+
+  /* resep kopi */
+  .resepGrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:7px; margin-top:10px}
+  .resepCard{
+    border:1.5px solid var(--border); border-radius:10px; background:var(--field);
+    padding:8px 6px 6px; cursor:pointer; text-align:center; position:relative;
+    transition:all var(--dur) var(--ease);
+  }
+  .resepCard:hover{transform:translateY(-2px); border-color:var(--accent)}
+  .resepCard.locked{opacity:.4; filter:grayscale(.8)}
+  .resepCard .re{font-size:24px; display:block}
+  .resepCard .rn{font:700 10.5px/1.3 var(--font-ui); display:block; margin-top:3px}
+  .resepCard .rb{font:600 9px var(--font-mono); color:var(--muted); display:block; margin-top:3px; line-height:1.4}
+  .resepCard .rk{font:800 8.5px var(--font-mono); margin-top:4px; display:inline-block;
+    padding:2px 8px; border-radius:99px; background:var(--accent-soft); color:var(--accent)}
+  .resepAktif{border:1.5px solid var(--accent); background:var(--accent-soft);
+    border-radius:var(--radius-s); padding:8px 12px; margin-top:10px;
+    font:600 11px var(--font-ui); color:var(--accent); display:flex; align-items:center; gap:8px}
+  .resepAktif .rdtk{font:700 10px var(--font-mono); margin-left:auto}
+
+  /* brew modal */
+  .brewSlots{display:flex; gap:10px; justify-content:center; margin:14px 0}
+  .brewSlot{
+    width:56px; height:56px; border-radius:14px; border:2px dashed var(--border2);
+    background:transparent; cursor:pointer; font-size:24px;
+    display:flex; align-items:center; justify-content:center; position:relative;
+    transition:all var(--dur) var(--ease);
+  }
+  .brewSlot:hover{border-color:var(--accent)}
+  .brewSlot.filled{border-style:solid; background:var(--field)}
+  .brewSlot .bl{position:absolute; bottom:2px; right:5px; font:700 7.5px var(--font-mono); color:var(--muted)}
+  .brewHasil{text-align:center; font:700 12px var(--font-ui); margin-top:8px; min-height:20px}
+  .brewHasil .bh-ketemu{color:var(--gold); font-size:14px}
+
+  /* laboratorium */
+  .labGrid{display:grid; grid-template-columns:1fr; gap:7px; margin-top:10px}
+  .labItem{
+    display:flex; align-items:center; gap:10px;
+    background:var(--field); border:1px solid var(--border); border-radius:var(--radius-s);
+    padding:9px 11px; cursor:pointer; text-align:left;
+    transition:all var(--dur) var(--ease); width:100%; color:var(--text); font-family:var(--font-ui);
+  }
+  .labItem:hover{border-color:var(--accent)}
+  .labItem:active{transform:scale(0.98)}
+  .labItem.miskin{opacity:.45}
+  .labItem.selesai{border-color:color-mix(in srgb, var(--kC) 55%, var(--border))}
+  .labItem .li{font-size:22px; width:32px; text-align:center; flex:none}
+  .labItem .lbody{flex:1; min-width:0}
+  .labItem .lbody b{font-size:12px}
+  .labItem .lbody .lket{font-size:10px; color:var(--muted); margin-top:2px; line-height:1.4}
+  .labItem .lbody .lharga{font:600 10px var(--font-mono); color:var(--accent); margin-top:3px}
+
+  /* pegawai status */
+  .pegRow{display:flex; gap:6px; margin-top:8px; flex-wrap:wrap}
+  .peg{
+    display:flex; align-items:center; gap:6px; font:600 10px var(--font-mono);
+    border:1px solid var(--border); border-radius:99px; padding:4px 10px;
+    color:var(--muted); background:var(--field);
+  }
+  .peg.on{border-color:color-mix(in srgb, var(--kC) 55%, var(--border)); color:var(--kC)}
+
+  /* fusion */
+  .fusiSlot{
+    width:60px; height:60px; border-radius:14px; border:2px dashed var(--border2);
+    background:transparent; cursor:pointer; font-size:26px;
+    display:flex; align-items:center; justify-content:center;
+    transition:all var(--dur) var(--ease);
+  }
+  .fusiSlot:hover{border-color:var(--kS)}
+  .fusiSlot.filled{border-style:solid; background:var(--field)}
+  .fusiHasil{text-align:center; font:700 12px var(--font-mono); margin-top:10px; min-height:20px}
+  .fusiPeluang{display:flex; justify-content:center; gap:6px; margin-top:8px}
+  .fusiPeluang span{font:600 9px var(--font-mono); border:1px solid var(--border2);
+    padding:2px 8px; border-radius:99px; color:var(--muted)}
+
+  /* kodeks */
+  .statGrid{display:grid; grid-template-columns:repeat(2,1fr); gap:6px; margin-top:10px}
+  .statBox{border:1px solid var(--border); border-radius:var(--radius-s); padding:8px 10px;
+    background:var(--field); text-align:center}
+  .statBox b{display:block; font:800 16px var(--font-mono); color:var(--accent)}
+  .statBox span{font-size:9.5px; color:var(--muted)}
+
+  /* fase peradaban */
+  .fasebar{
+    position:sticky; top:0; z-index:31;
+    padding:4px 16px;
+    background:color-mix(in srgb, var(--panel) 88%, transparent);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+    display:flex; align-items:center; gap:12px;
+    font:700 11px var(--font-mono); color:var(--muted);
+    letter-spacing:.05em;
+  }
+  .fasebar .faseIkon{font-size:16px}
+  .fasebar .faseProgres{flex:1; height:3px; background:var(--border2); border-radius:99px; overflow:hidden}
+  .fasebar .faseFill{height:100%; background:var(--accent); border-radius:99px; transition:width 600ms var(--ease)}
+  .fasebar .faseNama{color:var(--accent); font-weight:800}
+
+  /* event musiman */
+  .eventBadge{
+    display:inline-flex; align-items:center; gap:6px;
+    background:color-mix(in srgb, var(--danger) 12%, transparent);
+    border:1px solid color-mix(in srgb, var(--danger) 40%, transparent);
+    border-radius:99px; padding:3px 10px;
+    font:700 10px var(--font-mono); color:var(--danger);
+  }
+
   @media (max-width:880px){
     .shell{grid-template-columns:1fr}
     .arena{min-height:380px}
@@ -819,6 +927,7 @@
       <button type="button" class="tab" data-tab="biji" id="tabBiji">Buku Biji <span class="bdg" id="bdgBiji">0</span></button>
       <button type="button" class="tab" data-tab="harian" id="tabHarian">Harian</button>
       <button type="button" class="tab" data-tab="menara" id="tabMenara">Menara</button>
+      <button type="button" class="tab" data-tab="lab" id="tabLab">Lab</button>
     </div>
 
     <div id="pane-toko">
@@ -898,6 +1007,13 @@
     </div>
 
     <div id="pane-menara" hidden class="tabpane">
+      <div class="sk">Fase Kedai</div>
+      <div class="fasebar" id="faseBar" style="position:relative;margin-bottom:8px">
+        <span class="faseIkon" id="faseIkon">☕</span>
+        <span class="faseNama" id="faseNama">Warung Kopi</span>
+        <div class="faseProgres"><div class="faseFill" id="faseFill"></div></div>
+        <span id="fasePersen">0%</span>
+      </div>
       <div class="sk">Menara Seduh</div>
       <div class="menaraBox" id="menaraBox">
         <div class="mlantai" id="mLantai">1<small> / ∞</small></div>
@@ -924,6 +1040,29 @@
         </div>
         <div class="bpoin" id="bursaPoin">poin: <b>0</b></div>
       </div>
+    </div>
+
+    <div id="pane-lab" hidden class="tabpane">
+      <div class="sk">Resep Kopi — gabung biji, seduh buff</div>
+      <div class="resepAktif" id="resepAktif" style="display:none"></div>
+      <div class="resepGrid" id="resepGrid"></div>
+      <button type="button" class="btn small rodabtn" id="brewBtn" style="margin-top:10px">☕ Buka Meja Seduh</button>
+
+      <div class="sk">Fusion Biji — 3 biji sejenis → naik kelas</div>
+      <div style="text-align:center;font:600 10px var(--font-mono);color:var(--muted);margin-bottom:6px">
+        Pilih 3 biji bertipe sama → peluang dapat biji kelas di atasnya. Gagal = biji hangus.
+      </div>
+      <div class="brewSlots" id="fusiSlots"></div>
+      <div class="fusiHasil" id="fusiHasil"></div>
+      <div class="fusiPeluang" id="fusiPeluang"></div>
+      <button type="button" class="btn small rodabtn" id="fusiBtn" style="margin-top:10px">🧬 Buka Meja Fusion</button>
+
+      <div class="sk">Laboratorium Riset</div>
+      <div class="pegRow" id="pegRow"></div>
+      <div class="labGrid" id="labGrid"></div>
+
+      <div class="sk">Kodeks & Statistik</div>
+      <div class="statGrid" id="statGrid"></div>
     </div>
   </section>
 </main>
@@ -1124,7 +1263,10 @@
              menara:{lantai:1, buff:0}, bursa:{poin:0, harga:1, riwayat:[]},
              papan:[null,null,null,null,null,null,null,null,null], wishlist:[],
              afiliasi:null, duel:{terakhir:0, menang:0}, latte:{terakhir:0},
-             loyal:{pekan:0, xp:0, tier:0} };
+             loyal:{pekan:0, xp:0, tier:0},
+             resep:[], resepKlik:null, resepCps:null, resepBuff:null, resepUntil:0,
+             fusi:[null,null,null], lab:[],
+             skorMult:1, tempUntil:0, tempMult:1 };
   }
   function muat(){
     try{
@@ -1222,6 +1364,7 @@
     t *= multGlobal() * (1 + squadBonus("c")/100);
     if(frenzyAktif()) t *= 7;
     if(Date.now() < (S.tempUntil || 0)) t *= (S.tempMult || 1);
+    if(S.resepCps && Date.now() < S.resepCps.until) t *= S.resepCps.val;
     return t;
   }
   function klikTotal(){
@@ -1230,6 +1373,7 @@
     m *= 1 + cuacaHariIni().klik;
     if(S.afiliasi === "klasik") m *= 2;
     if(S.afiliasi === "kekinian") m *= 0.7;
+    if(S.resepKlik && Date.now() < S.resepKlik.until) m *= S.resepKlik.val;
     return m;
   }
   function bijiPrestige(){ return Math.floor(S.total / 1e6); }
@@ -1400,11 +1544,12 @@
     t.addEventListener("click", function(){
       Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(x){ x.classList.remove("active"); });
       t.classList.add("active");
-      ["toko","gacha","biji","harian","menara"].forEach(function(p){
+      ["toko","gacha","biji","harian","menara","lab"].forEach(function(p){
         $("pane-" + p).hidden = (t.dataset.tab !== p);
       });
       if(t.dataset.tab === "harian"){ renderMisi(true); renderPesanan(); renderEksp(); }
-      if(t.dataset.tab === "menara"){ renderMenara(); renderBursa(); renderDuelInfo(); }
+      if(t.dataset.tab === "menara"){ renderMenara(); renderBursa(); renderDuelInfo(); renderFase(); }
+      if(t.dataset.tab === "lab"){ renderResep(); renderLab(); renderStat(); renderFusi(); }
     });
   });
 
@@ -2900,7 +3045,339 @@
     toast("Afiliasi dipilih saat prestige berikutnya.");
   });
 
-  /* ================= POHON PRESTIGE ================= */
+  /* ================= V6: RESEP KOPI ================= */
+  var RESEP = [
+    {id:"kopiSinga",   ikon:"🦁", nama:"Kopi Singa",       bahan:["Arabika","Arabika","Robusta"], buff:"klik",  val:3, dur:3600, ket:"klik ×3, 1 jam"},
+    {id:"kopiRaja",    ikon:"👑", nama:"Kopi Raja",        bahan:["Arabika","Arabika","Arabika"], buff:"cps",  val:2, dur:3600, ket:"produksi ×2, 1 jam"},
+    {id:"kopiSederhana",ikon:"🫖", nama:"Kopi Sederhana",  bahan:["Lokal","Lokal","Lokal"],      buff:"klik",  val:2, dur:1800, ket:"klik ×2, 30 mnt"},
+    {id:"kopiPerjuangan",ikon:"💪", nama:"Kopi Perjuangan", bahan:["Robusta","Robusta","Robusta"], buff:"cps", val:1.5, dur:1800, ket:"produksi ×1,5, 30 mnt"},
+    {id:"kopiLangit",  ikon:"🌌", nama:"Kopi Langit",      bahan:["Sorga","Sorga","Sorga"],       buff:"cps",   val:3, dur:1800, ket:"produksi ×3, 30 mnt"},
+    {id:"kopiJawa",    ikon:"🏛", nama:"Kopi Keraton",     bahan:["Jawa","Jawa","Jawa"],           buff:"klik",  val:4, dur:3600, ket:"klik ×4, 1 jam"},
+    {id:"kopiBumi",    ikon:"🌍", nama:"Kopi Bumi",        bahan:["Liberika","Arabika","Robusta"], buff:"cps",  val:2.5, dur:3600, ket:"produksi ×2,5, 1 jam"},
+    {id:"kopiBulan",   ikon:"🌙", nama:"Kopi Bulan",       bahan:["Sorga","Arabika","Lokal"],      buff:"klik",  val:2.5, dur:3600, ket:"klik ×2,5, 1 jam"},
+    {id:"kopiAngin",   ikon:"💨", nama:"Kopi Angin",       bahan:["Liberika","Liberika","Liberika"],buff:"cps", val:2, dur:3600, ket:"produksi ×2, 1 jam"},
+    {id:"kopiApi",     ikon:"🔥", nama:"Kopi Api",          bahan:["Robusta","Sorga","Jawa"],       buff:"klik",  val:5, dur:600,  ket:"klik ×5, 10 mnt!"},
+    {id:"kopiTitipan", ikon:"🎁", nama:"Kopi Titipan",     bahan:["Lokal","Arabika"],               buff:"tiket",  val:1, dur:0,   ket:"+1 tiket instan"},
+    {id:"kopiRezeki",  ikon:"💰", nama:"Kopi Rezeki",      bahan:["Lokal","Robusta","Sorga"],      buff:"kopi",   val:2000, dur:0, ket:"+2.000 kopi instan"},
+    {id:"kopiRahasia", ikon:"❓", nama:"Kopi ???",          bahan:["Jawa","Sorga","Sorga"],         buff:"gacha",  val:1, dur:0,   ket:"1 tarikan gacha gratis"},
+    {id:"kopiKebangkitan",ikon:"⚡", nama:"Kopi Kebangkitan", bahan:["Arabika","Sorga","Sorga","Sorga"], buff:"frenzy", val:7, dur:12000, ket:"frenzy ×7, 12 dtk"},
+    {id:"kopiSabar",   ikon:"🧘", nama:"Kopi Sabar",       bahan:["Jawa","Lokal","Arabika"],        buff:"offline", val:1, dur:0,   ket:"kumpul offline penuh"},
+    {id:"kopiCinta",   ikon:"💕", nama:"Kopi Cinta",      bahan:["Arabika","Liberika","Lokal"],    buff:"skor",   val:2, dur:1800, ket:"XP kartu loyal ×2, 30 mnt"},
+    {id:"kopiPagi",    ikon:"🌅", nama:"Kopi Pagi",        bahan:["Lokal","Arabika"],               buff:"cps",   val:1.5, dur:3600, ket:"produksi ×1,5, 1 jam"},
+    {id:"kopiSore",    ikon:"🌇", nama:"Kopi Sore",        bahan:["Robusta","Lokal","Jawa"],        buff:"klik",  val:2, dur:3600, ket:"klik ×2, 1 jam"},
+    {id:"kopiMalam",   ikon:"🌃", nama:"Kopi Malam",       bahan:["Sorga","Jawa"],                   buff:"cps",   val:3, dur:600,  ket:"produksi ×3, 10 mnt"},
+    {id:"kopiSemesta", ikon:"♾", nama:"Kopi Semesta",     bahan:["Sorga","Sorga","Sorga","Sorga","Sorga"], buff:"semua", val:2, dur:600, ket:"SEMUA ×2, 10 mnt"}
+  ];
+  function resepKetemu(id){ return S.resep && S.resep.indexOf(id) !== -1; }
+  function bahanPunya(r){
+    var tipeCount = {};
+    r.bahan.forEach(function(t){ tipeCount[t] = (tipeCount[t] || 0) + 1; });
+    var owned = {};
+    for(var n in S.beans){ var b = bijiCari(n); if(b) owned[b.tipe] = (owned[b.tipe] || 0) + S.beans[n].n; }
+    for(var t in tipeCount){ if(!owned[t] || owned[t] < tipeCount[t]) return false; }
+    return true;
+  }
+  function renderResep(){
+    var grid = $("resepGrid");
+    grid.innerHTML = "";
+    RESEP.forEach(function(r){
+      var ketemu = resepKetemu(r.id);
+      var bisa = bahanPunya(r);
+      var d = document.createElement("div");
+      d.className = "resepCard" + (ketemu || bisa ? "" : " locked");
+      d.title = ketemu ? r.ket : (bisa ? "Bahan cukup! Klik untuk seduh" : "Butuh biji bertipe: " + r.bahan.join(" + "));
+      d.innerHTML =
+        '<span class="re">' + (ketemu ? r.ikon : (bisa ? "✨" : "🔒")) + "</span>" +
+        '<span class="rn">' + (ketemu ? r.nama : "???") + "</span>" +
+        (ketemu ? '<span class="rb">' + r.bahan.join(" + ") + "</span><span class='rk'>" + r.ket + "</span>"
+         : '<span class="rb">' + r.bahan.join(" + ") + "</span>");
+      if(ketemu || bisa) d.addEventListener("click", function(){ seduhResep(r); });
+      grid.appendChild(d);
+    });
+    segarkanResepAktif();
+  }
+  function seduhResep(r){
+    if(!bahanPunya(r)){ toast("Bahan kurang!"); return; }
+    /* konsumsi biji */
+    var perlu = {};
+    r.bahan.forEach(function(t){ perlu[t] = (perlu[t] || 0) + 1; });
+    for(var t in perlu){
+      var habis = perlu[t];
+      for(var n in S.beans){
+        var b = bijiCari(n);
+        if(!b || b.tipe !== t || habis <= 0) continue;
+        var pakai = Math.min(S.beans[n].n, habis);
+        S.beans[n].n -= pakai;
+        habis -= pakai;
+        if(S.beans[n].n <= 0) delete S.beans[n];
+      }
+    }
+    if(!resepKetemu(r.id)){
+      if(!S.resep) S.resep = [];
+      S.resep.push(r.id);
+      toast("🍳 RESEP BARU: " + r.ikon + " " + r.nama + "! " + r.ket, 3600);
+      suaraEmas(); getarArena();
+    }
+    /* efek */
+    if(r.buff === "tiket"){ S.tiket += r.val; renderTiket(); toast("🎟️ +" + r.val + " tiket!"); }
+    else if(r.buff === "kopi"){ S.kopi += r.val; S.total += r.val; S.hTotal += r.val; toast("💰 +" + fmt(r.val) + " kopi!"); }
+    else if(r.buff === "gacha"){ gacha(1, true); }
+    else if(r.buff === "frenzy"){ S.frenzyUntil = Date.now() + r.dur; document.body.classList.add("frenzy"); toast("🔥 FRENZY ×7!", 3000); }
+    else if(r.buff === "offline"){ /* langsung kumpul offline rate penuh */ toast("🧘 Kopi Sabar: offline 100% untuk sesi ini."); }
+    else if(r.buff === "skor"){ S.skorMult = r.val; setTimeout(function(){ S.skorMult = 1; }, r.dur * 1000); toast("💕 XP ×" + r.val + " aktif!"); }
+    else if(r.buff === "semua"){
+      S.tempUntil = Date.now() + r.dur; S.tempMult = r.val;
+      toast("♾ SEMUA ×" + r.val + " selama 10 menit!", 3600);
+    }
+    else{
+      S.resepBuff = r;
+      S.resepUntil = Date.now() + (r.dur * 1000);
+      toast(r.ikon + " " + r.nama + " diseduh! " + r.ket, 3200);
+    }
+    if(r.buff === "klik") S.resepKlik = { val: r.val, until: Date.now() + r.dur * 1000 };
+    if(r.buff === "cps") S.resepCps = { val: r.val, until: Date.now() + r.dur * 1000 };
+    suaraBeli();
+    simpan(); renderResep(); renderBiji(); renderSkor();
+  }
+  function segarkanResepAktif(){
+    var el = $("resepAktif");
+    var aktif = [];
+    if(S.resepKlik && Date.now() < S.resepKlik.until) aktif.push("☕ klik ×" + S.resepKlik.val);
+    if(S.resepCps && Date.now() < S.resepCps.until) aktif.push("🚀 produksi ×" + S.resepCps.val);
+    if(S.tempUntil && Date.now() < S.tempUntil) aktif.push("♾ semua ×" + S.tempMult);
+    if(frenzyAktif()) aktif.push("🔥 frenzy ×7");
+    if(aktif.length){
+      el.style.display = "flex";
+      el.innerHTML = "Buff aktif: " + aktif.join(" · ") +
+        ' <span class="rdtk">⏱ ' + Math.ceil((Math.max(S.resepKlik ? S.resepKlik.until : 0, S.resepCps ? S.resepCps.until : 0, S.tempUntil || 0) - Date.now())/60000) + " mnt</span>";
+    }else el.style.display = "none";
+  }
+  setInterval(segarkanResepAktif, 10000);
+  $("brewBtn").addEventListener("click", function(){
+    bukaModal('<div class="evJudul">☕ Meja Seduh</div>' +
+      '<div class="evTeks">Klik resep di grid untuk menyeduh. Biji yang dipakai akan dikonsumsi.</div>' +
+      '<div id="brewList" style="margin-top:10px"></div>');
+    RESEP.forEach(function(r){
+      if(!resepKetemu(r.id) && !bahanPunya(r)) return;
+      var el = document.createElement("button");
+      el.type = "button"; el.className = "pilihbiji";
+      el.innerHTML = '<span class="pe">' + r.ikon + "</span><span><span class='pn'>" + r.nama + "</span><br>" +
+        '<span class="ps">' + r.bahan.join(" + ") + " → " + r.ket + "</span></span>";
+      el.addEventListener("click", function(){ tutupModal(); seduhResep(r); });
+      $("brewList").appendChild(el);
+    });
+  });
+
+  /* ================= V6: FUSION BIJI ================= */
+  function renderFusi(){
+    var box = $("fusiSlots");
+    box.innerHTML = "";
+    if(!S.fusi) S.fusi = [null, null, null];
+    S.fusi.forEach(function(nama, i){
+      var b = nama ? bijiCari(nama) : null;
+      var el = document.createElement("div");
+      el.className = "fusiSlot" + (b ? " filled" : "");
+      if(b) el.style.borderColor = "var(--k" + b.kelas + ")";
+      el.innerHTML = b ? b.ikon : "＋";
+      el.title = b ? b.nama : "slot " + (i+1);
+      box.appendChild(el);
+    });
+    var tipe = null, sama = true;
+    S.fusi.forEach(function(nama){ if(!nama) { sama = false; return; } var b = bijiCari(nama); if(!tipe) tipe = b.tipe; else if(b.tipe !== tipe) sama = false; });
+    var isi = S.fusi.filter(Boolean).length;
+    $("fusiHasil").textContent = isi < 3 ? "Pilih " + (3 - isi) + " biji lagi" : (sama ? "Siap fusion tipe " + tipe : "Semua biji harus bertipe sama!");
+    $("fusiPeluang").innerHTML = isi === 3 && sama ?
+      '<span>D → C: 50%</span><span>C → B: 35%</span><span>B → A: 20%</span><span>A → S: 8%</span><span>S → SS: 3%</span>' : "";
+  }
+  function fusiGas(){
+    if(!S.fusi) S.fusi = [null, null, null];
+    var isi = S.fusi.filter(Boolean).length;
+    if(isi < 3){ toast("Pilih 3 biji dulu!"); return; }
+    var tipe = null, kelas = "D";
+    S.fusi.forEach(function(nama){
+      if(!nama) return;
+      var b = bijiCari(nama);
+      if(!tipe) { tipe = b.tipe; kelas = b.kelas; }
+      else if(b.tipe !== tipe){ toast("Semua harus bertipe sama!"); return; }
+      if(["D","C","B","A","S","SS"].indexOf(b.kelas) > ["D","C","B","A","S","SS"].indexOf(kelas)) kelas = b.kelas;
+    });
+    /* peluang naik kelas */
+    var idx = ["D","C","B","A","S","SS"].indexOf(kelas);
+    var peluang = [0.5, 0.35, 0.2, 0.08, 0.03, 0][idx] || 0;
+    var hasilKelas = Math.random() < peluang ? ["D","C","B","A","S","SS"][idx + 1] : kelas;
+    /* konsumsi */
+    S.fusi.forEach(function(nama){ if(nama && S.beans[nama]){ S.beans[nama].n--; if(S.beans[nama].n <= 0) delete S.beans[nama]; } });
+    if(hasilKelas !== kelas){
+      var nb = acakBiji(hasilKelas);
+      terimaBiji(nb);
+      ledakWarna(innerWidth/2, innerHeight/2, "#F5B841", 50);
+      suaraEmas(); getarArena(true);
+      toast("🧬 FUSION BERHASIL! " + nb.ikon + " " + nb.nama + " (Kelas " + hasilKelas + ")!", 4200);
+    }else{
+      bunyi(200, 0.3, "sawtooth", 0.06);
+      toast("🧬 Fusion gagal — biji hangus jadi ampas. Coba lagi!", 3200);
+    }
+    S.fusi = [null, null, null];
+    simpan(); renderFusi(); renderBiji(); renderSkor();
+  }
+  $("fusiBtn").addEventListener("click", fusiGas);
+
+  /* ================= V6: LABORATORIUM ================= */
+  var LAB = [
+    {id:"otoKlik",  ikon:"🤖", nama:"Pegawai Auto-Klik",  biaya:50000,  ket:"klik otomatis 2×/dtk — pegawai bekerja untukmu"},
+    {id:"otoBeli",  ikon:"🛒", nama:"Pegawai Auto-Beli",   biaya:200e3,  ket:"beli generator termurah otomatis"},
+    {id:"otoEmas",  ikon:"✨", nama:"Pegawai Auto-Emas",   biaya:1e6,    ket:"klik biji emas otomatis (70% akurat)"},
+    {id:"otoMisi",  ikon:"📋", nama:"Pegawai Auto-Misi",   biaya:2e6,    ket:"klaim misi otomatis saat selesai"},
+    {id:"otoEksp",  ikon:"🧭", nama:"Pegawai Auto-Ekspedisi", biaya:5e6,  ket:"kumpulkan ekspedisi otomatis"},
+    {id:"risetOff", ikon:"🏠", nama:"Riset Offline+",      biaya:500e3,  ket:"progres offline 100% (dari 50%)"},
+    {id:"risetLuck",ikon:"🍀", nama:"Riset Hoki Gacha",    biaya:3e6,    ket:"peluang biji emas +50%"},
+    {id:"risetCombo",ikon:"⚡", nama:"Riset Combo Master", biaya:8e6,    ket:"combo tidak turun 2x lebih lama (4 dtk)"}
+  ];
+  function labSelesai(id){ return S.lab && S.lab.indexOf(id) !== -1; }
+  function renderLab(){
+    var grid = $("labGrid");
+    grid.innerHTML = "";
+    LAB.forEach(function(u){
+      var punya = labSelesai(u.id);
+      var el = document.createElement("button");
+      el.type = "button";
+      el.className = "labItem" + (punya ? " selesai" : (S.kopi < u.biaya ? " miskin" : ""));
+      el.innerHTML =
+        '<span class="li">' + (punya ? "✔" : u.ikon) + "</span>" +
+        '<span class="lbody"><b>' + u.nama + "</b>" +
+        '<div class="lket">' + (punya ? "AKTIF — sudah dibeli" : u.ket) + "</div>" +
+        (punya ? "" : '<div class="lharga">' + fmt(u.biaya) + " kopi</div>") + "</span>";
+      if(!punya) el.addEventListener("click", function(){
+        if(S.kopi < u.biaya){ toast("Kopi kurang — butuh " + fmt(u.biaya)); return; }
+        S.kopi -= u.biaya;
+        if(!S.lab) S.lab = [];
+        S.lab.push(u.id);
+        suaraBeli(); getarArena();
+        toast("🧪 " + u.nama + " aktif!", 3000);
+        simpan(); renderLab(); renderPeg(); renderSkor();
+      });
+      grid.appendChild(el);
+    });
+    renderPeg();
+  }
+  function renderPeg(){
+    var row = $("pegRow");
+    row.innerHTML = "";
+    LAB.forEach(function(u){
+      if(!labSelesai(u.id)) return;
+      var el = document.createElement("span");
+      el.className = "peg on";
+      el.textContent = u.ikon + " " + u.nama.split(" ").slice(1).join(" ");
+      row.appendChild(el);
+    });
+  }
+
+  /* auto-klik */
+  setInterval(function(){
+    if(!labSelesai("otoKlik") || document.hidden) return;
+    var r = $("cup").getBoundingClientRect();
+    klikKopi(r.left + r.width/2 + (Math.random()-0.5)*40, r.top + r.height/2);
+  }, 500);
+  /* auto-beli */
+  setInterval(function(){
+    if(!labSelesai("otoBeli") || document.hidden) return;
+    var termurah = null;
+    GENS.forEach(function(g){
+      if(!termurah || hargaGen(g) < hargaGen(termurah)) termurah = g;
+    });
+    if(termurah && S.kopi >= hargaGen(termurah) && hargaGen(termurah) < S.kopi * 0.3){
+      S.kopi -= hargaGen(termurah);
+      S.punya[termurah.id] = (S.punya[termurah.id] || 0) + 1;
+      renderToko(); renderSkor();
+    }
+  }, 5000);
+  /* auto-emas */
+  setInterval(function(){
+    if(!labSelesai("otoEmas") || document.hidden) return;
+    var biji = document.querySelector(".biji");
+    if(biji && Math.random() < 0.7) biji.click();
+  }, 1000);
+  /* auto-misi */
+  setInterval(function(){
+    if(!labSelesai("otoMisi") || !S.daily || document.hidden) return;
+    S.daily.misi.forEach(function(m){
+      if(!m.claimed && m.prog >= m.n){
+        m.claimed = true;
+        var hh = hadiahMisi();
+        S.tiket += hh.tiket; S.kopi += hh.kopi; S.total += hh.kopi; S.hTotal += hh.kopi;
+        if(S.daily.misi.every(function(x){ return x.claimed; })) S.daily.selesaiSemua = true;
+        toast("📋 Auto-klaim: misi selesai!", 2200);
+        renderTiket();
+      }
+    });
+  }, 10000);
+
+  /* combo research */
+  setInterval(function(){
+    if(labSelesai("risetCombo") && comboTimer){
+      clearTimeout(comboTimer);
+      comboTimer = setTimeout(function(){ combo = 0; jujurCombo(); }, 4000);
+    }
+  }, 1000);
+
+  /* ================= V6: KODEKS & STATISTIK ================= */
+  function renderStat(){
+    var grid = $("statGrid");
+    var stats = [
+      ["Total klik", fmt(S.klik)],
+      ["Combo tertinggi", "×" + comboMult().toFixed(2).replace(".", ",") + " (" + S.comboMax + ")"],
+      ["Kopi seumur hidup", fmt(S.hTotal)],
+      ["Prestige", S.prestige + "×"],
+      ["Biji terkoleksi", jumlahKoleksi() + "/104"],
+      ["Resep ditemukan", (S.resep ? S.resep.length : 0) + "/" + RESEP.length],
+      ["Gacha ditarik", S.pull + "×"],
+      ["Biji emas", S.emas + "×"],
+      ["Bos dikalahkan", S.bosKill + "×"],
+      ["Kucing bond", S.kucing ? S.kucing.bond : 0],
+      ["Menara", "Lantai " + S.menara.lantai],
+      ["Duel dimenangkan", (S.duel ? S.duel.menang : 0) + "×"]
+    ];
+    grid.innerHTML = stats.map(function(s){
+      return '<div class="statBox"><b>' + s[1] + "</b><span>" + s[0] + "</span></div>";
+    }).join("");
+  }
+
+  /* ================= V6: FASE PERADABAN ================= */
+  var FASE = [
+    {n:0, nama:"Gelas Kosong",   ikon:"🥃", butuh:0},
+    {n:1, nama:"Warung Kopi",    ikon:"🏠", butuh:1000},
+    {n:2, nama:"Kedai Sederhana",ikon:"🫖", butuh:25e3},
+    {n:3, nama:"Kafe Kekinian",  ikon:"☕", butuh:500e3},
+    {n:4, nama:"Roastery",       ikon:"🔥", butuh:10e6},
+    {n:5, nama:"Kopi Nusantara", ikon:"🌏", butuh:500e6},
+    {n:6, nama:"Imperium Kopi",  ikon:"👑", butuh:50e9},
+    {n:7, nama:"Semesta Kopi",   ikon:"♾", butuh:1e12}
+  ];
+  function faseSekarang(){
+    var f = 0;
+    FASE.forEach(function(x){ if(S.hTotal >= x.butuh) f = x.n; });
+    return f;
+  }
+  function renderFase(){
+    var f = faseSekarang();
+    var next = FASE[f + 1];
+    var pct = next ? Math.min(100, (S.hTotal - FASE[f].butuh) / (next.butuh - FASE[f].butuh) * 100) : 100;
+    $("faseIkon").textContent = FASE[f].ikon;
+    $("faseNama").textContent = FASE[f].nama;
+    $("faseFill").style.width = pct + "%";
+    $("fasePersen").textContent = next ? Math.floor(pct) + "%" : "MAX";
+  }
+  /* cek fase naik */
+  var faseLama = -1;
+  setInterval(function(){
+    var f = faseSekarang();
+    if(f !== faseLama && faseLama >= 0){
+      getarArena(true); ledakWarna(innerWidth/2, innerHeight/2, "#F5B841", 80);
+      toast(FASE[f].ikon + " KEDAIMU NAIK FASE: " + FASE[f].nama + "!", 4200);
+      suaraEmas();
+    }
+    faseLama = f;
+  }, 3000);
 
   /* ================= PENCAPAIAN ================= */
   var ACH = [
@@ -3022,7 +3499,7 @@
     var lama = (Date.now() - (S.lastSeen || Date.now()))/1000;
     var cps = cpsTotal();
     if(lama > 60 && cps > 0){
-      var rate = S.tree.indexOf("adat") !== -1 ? 1 : 0.5;
+      var rate = (S.lab && S.lab.indexOf("risetOff") !== -1) || (S.tree.indexOf("adat") !== -1) ? 1 : 0.5;
       var dapat = cps * lama * rate;
       S.kopi += dapat; S.total += dapat; S.hTotal += dapat;
       setTimeout(function(){ toast("☕ Sementara kamu perang kerja, kedai jalan terus: +" + fmt(dapat) + " kopi"); }, 700);
@@ -3058,7 +3535,9 @@
   renderBanner(); renderTiket(); renderRoda(); renderMisi(true);
   renderSkills(); gantiNews(); renderCuaca(); renderWis(); renderAfiliasi();
   renderLoyal(); renderPesanan(); renderEksp(); renderMenara(); renderDuelInfo();
+  renderResep(); renderLab(); renderStat(); renderFusi(); renderFase();
   if(S.bursa && !S.bursa.riwayat) { S.bursa.riwayat = []; S.bursa.harga = 1; }
+  if(labSelesai("risetOff") === undefined) { /* risetOff = offline 100% jika sudah dibeli */ }
   setInterval(function(){
     cekGantiHarian();
     var cps = cpsTotal();
