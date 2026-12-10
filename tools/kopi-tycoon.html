@@ -404,7 +404,23 @@
   }
   .gcard.besar .gc-rays{opacity:1}
   @keyframes raysPutar{to{transform:rotate(360deg)}}
-  .gcard .gc-e{font-size:44px; line-height:1.15; filter:drop-shadow(0 6px 12px color-mix(in srgb, var(--kw) 45%, transparent))}
+  .gcard .gc-e{
+    font-size:44px; line-height:1.15;
+    filter:drop-shadow(0 6px 12px color-mix(in srgb, var(--kw) 45%, transparent));
+    width:80px; height:80px; margin:0 auto; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-size:40px;
+  }
+  .gcard.kelas-S .gc-e{
+    background:url('../assets/bean-S.jpg') center/cover no-repeat;
+    border:2px solid var(--kS); border-radius:50%;
+    box-shadow:0 0 20px color-mix(in srgb, var(--kS) 40%, transparent);
+  }
+  .gcard.kelas-SS .gc-e{
+    background:url('../assets/bean-GOD.jpg') center/cover no-repeat;
+    border:2px solid var(--kSS); border-radius:50%;
+    box-shadow:0 0 25px color-mix(in srgb, var(--kSS) 50%, transparent);
+    animation:ssShimmer 2s ease-in-out infinite alternate;
+  }
   .gcard .gc-nama{font:800 13px/1.25 var(--font-ui); margin-top:7px; letter-spacing:-0.01em}
   .gcard .gc-kelas{font:800 9px var(--font-mono); color:var(--kw); letter-spacing:.12em; margin-top:5px}
   .gcard .gc-tipe{font:600 9px var(--font-mono); color:var(--muted); margin-top:2px}
@@ -550,8 +566,12 @@
     background:color-mix(in srgb, var(--bg) 30%, transparent); backdrop-filter:blur(2px);
   }
   .bos[hidden]{display:none}
-  .bos .bosImg{
-    display:block; animation:bosLoncat 700ms ease-in-out infinite alternate;
+  .bos .bosBadan{
+    width:170px; height:170px; border-radius:50%;
+    background:url('../assets/sprite-bos.jpg') center/cover no-repeat;
+    animation:bosLoncat 700ms ease-in-out infinite alternate;
+    border:3px solid color-mix(in srgb, var(--danger) 50%, transparent);
+    box-shadow:0 0 30px color-mix(in srgb, var(--danger) 30%, transparent), inset 0 0 20px rgba(0,0,0,.3);
   }
   @keyframes bosLoncat{from{transform:translateY(-8px) rotate(-3deg)} to{transform:translateY(6px) rotate(3deg)}}
   .bos .bosNama{font:800 13px var(--font-ui); letter-spacing:.03em}
@@ -664,9 +684,15 @@
   .bursa .bpoin{font:600 10.5px var(--font-mono); color:var(--muted); margin-top:8px}
   .bursa .bpoin b{color:var(--accent)}
 
-  .kucing{font-size:34px; cursor:pointer; user-select:none; z-index:2; position:relative;
-    animation:kucingBob 3s ease-in-out infinite; filter:drop-shadow(0 8px 14px rgba(0,0,0,.35));
-    transition:transform 150ms var(--ease)}
+  .kucing{
+    width:56px; height:56px; border-radius:50%;
+    background:url('../assets/sprite-cat.jpg') center/cover no-repeat;
+    border:2px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    cursor:pointer; user-select:none; z-index:2; position:relative;
+    animation:kucingBob 3s ease-in-out infinite;
+    box-shadow:0 8px 16px rgba(0,0,0,.3), 0 0 12px color-mix(in srgb, var(--accent) 15%, transparent);
+    transition:transform 150ms var(--ease);
+  }
   .kucing:active{transform:scale(0.9)}
   @keyframes kucingBob{0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-6px) rotate(2deg)}}
   .arenaval{display:flex; gap:8px; margin-top:14px; z-index:2; flex-wrap:wrap; justify-content:center}
@@ -822,6 +848,20 @@
     font:700 10px var(--font-mono); color:var(--danger);
   }
 
+  .bcell.kelas-S .be{
+    width:36px; height:36px; margin:0 auto; border-radius:50%;
+    background:url('../assets/bean-S.jpg') center/cover no-repeat;
+    display:block; border:1.5px solid var(--kS);
+    box-shadow:0 0 10px color-mix(in srgb, var(--kS) 30%, transparent);
+    font-size:0;
+  }
+  .bcell.kelas-SS .be{
+    width:36px; height:36px; margin:0 auto; border-radius:50%;
+    background:url('../assets/bean-GOD.jpg') center/cover no-repeat;
+    display:block; border:1.5px solid var(--kSS);
+    box-shadow:0 0 14px color-mix(in srgb, var(--kSS) 40%, transparent);
+    font-size:0;
+  }
   /* mutasi pada grid biji */
   .bcell .mutl{position:absolute; top:3px; left:5px; font:800 7px var(--font-mono); letter-spacing:.03em}
   .bcell.mut-1{box-shadow:0 0 6px rgba(184,115,51,.35)} .bcell.mut-1 .mutl{color:#B87333}
@@ -932,7 +972,7 @@
     </div>
     <div class="slogan" id="slogan">Klik kopinya. Bangun kerajaannya.<br>Kumpulkan bijinya.</div>
 
-    <div class="kucing" id="kucing" title="Kucing Kedai — klik untuk menyuapi">🐈</div>
+    <div class="kucing" id="kucing" title="Kucing Kedai — klik untuk menyuapi"></div>
 
     <div class="galeri" id="galeri"></div>
     <div class="galeri-label" id="galeriLabel">☕ Galeri kedaimu</div>
@@ -953,7 +993,7 @@
 
     <div class="bos" id="bos" hidden>
       <div class="bosNama">👹 BOS KOPI KENYANG</div>
-      <div class="bosBadan">☕</div>
+      <div class="bosBadan"></div>
       <div class="bosHpwrap"><div class="bosHp" id="bosHp"></div></div>
       <div class="bosWaktu" id="bosWaktu">30</div>
       <div style="font:600 10px var(--font-mono); color:var(--muted)">klik cepat! dia tumpahkan kopinya!</div>
