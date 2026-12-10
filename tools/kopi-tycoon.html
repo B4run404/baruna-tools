@@ -144,17 +144,11 @@
          display:grid; grid-template-columns:1fr minmax(320px,380px); gap:16px; align-items:start}
   .arena{
     background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
-    padding:14px; position:relative; overflow:hidden;
+    padding:12px; position:relative; overflow:hidden;
     box-shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 2px 6px rgba(0,0,0,.14), 0 16px 32px -18px rgba(0,0,0,.35);
     display:flex; flex-direction:column; align-items:center; justify-content:center;
-    min-height:440px;
+    min-height:400px;
   }
-  .arena .arenaBg{
-    position:absolute; inset:0; z-index:0; pointer-events:none;
-    background:url('../assets/kedai-bg.jpg') center/cover no-repeat;
-    opacity:.14; border-radius:var(--radius);
-  }
-  [data-theme="light"] .arena .arenaBg{opacity:.10}
   .arena::before{
     content:""; position:absolute; inset:0; pointer-events:none;
     background:radial-gradient(420px circle at 50% 38%, var(--accent-soft), transparent 70%);
@@ -254,13 +248,13 @@
   /* ---------- Panel kanan: tab ---------- */
   .toko{
     background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
-    padding:14px;
+    padding:10px;
     box-shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 2px 6px rgba(0,0,0,.14), 0 16px 32px -18px rgba(0,0,0,.35);
   }
-  .tabs{display:flex; gap:6px; margin-bottom:12px}
+  .tabs{display:flex; gap:4px; margin-bottom:8px}
   .tab{
     flex:1; border:1px solid var(--border); background:transparent; color:var(--muted);
-    font:700 11.5px var(--font-ui); padding:7px 4px; border-radius:var(--radius-s); cursor:pointer;
+    font:700 10px var(--font-ui); padding:5px 2px; border-radius:var(--radius-s); cursor:pointer;
     transition:all var(--dur) var(--ease); letter-spacing:.02em;
   }
   .tab:hover{color:var(--text); border-color:var(--border2)}
@@ -275,7 +269,7 @@
   .item{
     display:flex; align-items:center; gap:10px;
     background:var(--field); border:1px solid var(--border); border-radius:var(--radius-s);
-    padding:9px 11px; cursor:pointer; text-align:left;
+    padding:6px 8px; cursor:pointer; text-align:left;
     transition:border-color var(--dur) var(--ease), background var(--dur) var(--ease), transform 100ms var(--ease), opacity var(--dur) var(--ease);
     width:100%; color:var(--text); font-family:var(--font-ui);
   }
@@ -598,7 +592,7 @@
   .toastItem.show{opacity:1; transform:none}
 
   /* ================= V5 ================= */
-  .sk{margin:14px 0 10px; font:700 10.5px var(--font-ui); color:var(--muted);
+  .sk{margin:10px 0 6px; font:700 9.5px var(--font-ui); color:var(--muted);
       letter-spacing:.08em; text-transform:uppercase; display:flex; align-items:center; gap:7px}
   .sk::after{content:""; flex:1; height:1px; background:var(--border)}
 
@@ -883,7 +877,7 @@
     <span class="backlabel">Menu tools</span>
   </a>
   <a class="brand" href="../index.html" title="Kembali ke Beranda Baruna tools">
-    <img src="../assets/kopi-logo.jpg" alt="Kopi Tycoon" style="width:26px;height:26px;border-radius:8px;flex:none">
+    <svg class="brandlogo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="var(--accent)"/><text x="32" y="45" text-anchor="middle" style="font-family:var(--font-ui)" font-size="36" font-weight="800" fill="var(--accent-text)">K</text></svg>
     <span class="name">Kopi<span class="accent">Tycoon</span></span>
     <small>gacha edition</small>
   </a>
@@ -921,17 +915,24 @@
 
 <main class="shell">
   <section class="arena" id="arena" aria-label="Area klik kopi">
-    <div class="arenaBg"></div>
     <div class="cup" id="cup" role="button" aria-label="Klik untuk membuat kopi" tabindex="0">
-      <img src="../assets/cup-hero.jpg" alt="Cangkir kopi" loading="eager" draggable="false">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <path class="uap" d="M78 48 q-8 -14 2 -26 q9 -11 1 -22" fill="none" stroke="var(--muted)" stroke-width="5" stroke-linecap="round"/>
+        <path class="uap" d="M100 44 q-9 -15 1 -27 q9 -11 2 -21" fill="none" stroke="var(--muted)" stroke-width="5" stroke-linecap="round"/>
+        <path class="uap" d="M122 48 q-8 -14 2 -26 q9 -11 1 -22" fill="none" stroke="var(--muted)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M42 74 h116 v58 a34 34 0 0 1 -34 34 h-48 a34 34 0 0 1 -34 -34 z" fill="var(--accent)"/>
+        <path d="M158 88 h12 a20 20 0 0 1 0 40 h-14" fill="none" stroke="var(--accent)" stroke-width="11" stroke-linecap="round"/>
+        <ellipse cx="100" cy="74" rx="58" ry="12" fill="color-mix(in srgb, var(--accent) 80%, #fff)"/>
+        <g class="isi" id="isi">
+          <ellipse cx="100" cy="74" rx="44" ry="8" fill="#3A2410"/>
+          <ellipse cx="86" cy="72" rx="14" ry="3.4" fill="#7A4A22" opacity=".85"/>
+          <ellipse cx="112" cy="76" rx="10" ry="2.6" fill="#7A4A22" opacity=".7"/>
+        </g>
+      </svg>
     </div>
     <div class="slogan" id="slogan">Klik kopinya. Bangun kerajaannya.<br>Kumpulkan bijinya.</div>
 
-    <img id="kucingImg" src="../assets/kucing-kedai.jpg" alt="Kucing Kedai"
-         style="width:70px;height:70px;border-radius:16px;cursor:pointer;user-select:none;
-                filter:drop-shadow(0 8px 14px rgba(0,0,0,.35));transition:transform 150ms var(--ease);
-                animation:kucingBob 3s ease-in-out infinite"
-         title="Kucing Kedai — klik untuk menyuapi" draggable="false">
+    <div class="kucing" id="kucing" title="Kucing Kedai — klik untuk menyuapi">🐈</div>
 
     <div class="galeri" id="galeri"></div>
     <div class="galeri-label" id="galeriLabel">☕ Galeri kedaimu</div>
@@ -952,8 +953,7 @@
 
     <div class="bos" id="bos" hidden>
       <div class="bosNama">👹 BOS KOPI KENYANG</div>
-      <img class="bosImg" src="../assets/bos-kopi.jpg" alt="Bos Kopi Kenyang" draggable="false"
-           style="width:min(200px,45vw);border-radius:20px;filter:drop-shadow(0 12px 24px rgba(0,0,0,.5))">
+      <div class="bosBadan">☕</div>
       <div class="bosHpwrap"><div class="bosHp" id="bosHp"></div></div>
       <div class="bosWaktu" id="bosWaktu">30</div>
       <div style="font:600 10px var(--font-mono); color:var(--muted)">klik cepat! dia tumpahkan kopinya!</div>
@@ -1565,6 +1565,8 @@
     suaraKlik();
     var cup = $("cup");
     cup.classList.remove("boing"); void cup.offsetWidth; cup.classList.add("boing");
+    var isi = $("isi");
+    isi.classList.remove("ciplok"); void isi.getBoundingClientRect(); isi.classList.add("ciplok");
     renderSkor();
     if(S.klik % 37 === 0) toast("“" + SLOGAN_KLIK[(S.klik/37|0) % SLOGAN_KLIK.length] + "”");
     cekAch();
@@ -2497,7 +2499,7 @@
     }
     simpan(); renderSkor();
   }
-  $("kucingImg").addEventListener("pointerdown", suapiKucing);
+  $("kucing").addEventListener("pointerdown", suapiKucing);
 
   /* ================= V5: PESANAN PELANGGAN ================= */
   var PELANGGAN = [
